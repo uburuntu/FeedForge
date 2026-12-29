@@ -1,0 +1,7 @@
+--- a/src/feedforgec/emit_cpp.cpp
++++ b/src/feedforgec/emit_cpp.cpp
+@@ -986,0 +987,2 @@
++#include "dense.inc"
++
+@@ -999,0 +1002 @@
++    append_dense(output, ir);
