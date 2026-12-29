@@ -1,0 +1,11 @@
+--- a/src/feedforgec/emit_cpp.cpp
++++ b/src/feedforgec/emit_cpp.cpp
+@@ -986,0 +987,2 @@
++#include "skip.inc"
++
+@@ -995,0 +998 @@
++    append_skip_lengths(output, ir);
+@@ -1000,0 +1004 @@
++    append_skip_run(output);
+@@ -1065,0 +1070 @@
++    append_skip_gate(output);
