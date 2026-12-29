@@ -1,0 +1,59 @@
+name: Dispatch conformance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "research/itch-comparison/**"
+      - ".github/workflows/dispatch.yml"
+  pull_request:
+    paths:
+      - "research/itch-comparison/**"
+      - ".github/workflows/dispatch.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dispatch-${{ github.ref }}
+  cancel-in-progress: true
+
+# The study pins compiler inputs to its publication revision. Keep this separate
+# from release CI. No timing samples or speed thresholds on shared runners.
+jobs:
+  conformance:
+    name: Replay / ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GCC 14 on Linux
+            os: ubuntu-24.04
+            cxx: g++-14
+          - name: AppleClang on arm64
+            os: macos-15
+            cxx: clang++
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: research/itch-comparison
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Check platform and offline evidence
+        run: |
+          uname -sm
+          "$CXX" --version
+          python3 -m unittest -q
+          python3 -m unittest discover -s dispatch -q
+          python3 dispatch/lab.py verify
+      - name: Verify generated streams, replay semantics and sanitized traces
+        run: python3 -u dispatch/lab.py check --work "$RUNNER_TEMP/dispatch" --jobs 2
