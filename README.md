@@ -8,15 +8,18 @@
 
 ![FeedForge: schema to deterministic C++20 to checked decode](assets/feedforge-social-preview.png)
 
-FeedForge is an ahead-of-time compiler for checked market-data decode
-pipelines. Its scope is deliberately narrow: compile a declarative
-Nasdaq TotalView-ITCH 5.0 projection into strict C++20, then replay Nasdaq
-BinaryFILE data through a statically bound sink.
+FeedForge compiles a description of Nasdaq TotalView-ITCH 5.0 messages and
+a list of fields into a C++20 decoder. During offline replay it checks each
+record's length, reads the requested fields and delivers typed events to your
+code. The decoder allocates no heap memory per message.
 
-FeedForge 1.0.0 is an **offline checked decoder**, not a feed handler or trading
-platform. The 1.0 designation establishes documented source, CMake, and CLI
-compatibility; it does not mean exchange certification or suitability as
-production trading infrastructure.
+**[Compare six C++ decoder paths](research/itch-comparison/README.md)** ·
+[Inspect the assembly experiment](research/itch-comparison/README.md#a-compiler-result-worth-following-up) ·
+[Run the demo](#from-schema-to-decoded-events)
+
+FeedForge 1.0 covers offline BinaryFILE decoding. Its compatibility policy
+applies to the public C++ source, CMake and CLI interfaces. Live networking,
+order books and exchange certification are outside its scope.
 
 ## From schema to decoded events
 
@@ -68,7 +71,29 @@ flowchart LR
     Sink --> Output[Decoded values and replay summary]
 ```
 
-## Measured specialization
+## What does specialization buy?
+
+With an inlined consumer that reads four fields from three message types,
+GCC 14.2 on Linux x86-64 produced **byte-identical assembly** from the
+four-field and all-field projections. Changing the field order changed the
+instruction schedule. [Reproduce the experiment](research/itch-comparison/README.md#a-compiler-result-worth-following-up)
+to see which loads survive on your compiler.
+
+The [cross-project study](research/itch-comparison/README.md) compares
+FeedForge with groovg/itch-book, JumpCodeFrog/itch50-decoder and the eager
+and lazy APIs of itchcpp. All six paths must produce the same field values
+in the same order. Two workloads exercise different selectivity.
+
+| Consumer | Events emitted per 1,048,576 synthetic frames¹ |
+|---|---:|
+| Add, modify, execute and trade events | 1,031,860 (98.41%) |
+| Executions and non-cross trades | 27,474 (2.62%) |
+
+¹ The December mix uses [published type counts](research/itch-comparison/mixes.json).
+The messages and their order are synthetic. The optional C++23 study tools
+are separate from the C++20 runtime and release benchmarks.
+
+## Archived optimization results
 
 The generated decoder contains four retained structural optimizations evaluated
 under the archived benchmark contract 1.0.0. On one recorded Apple M4 Max and

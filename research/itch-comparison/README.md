@@ -4,9 +4,9 @@
 
 Start with [groovg/itch-book](https://github.com/groovg/itch-book/blob/b502b002abf650760b79c010b3ae3a8f82896ae8/include/itch/parser.hpp#L22-L138). Its compile-time handler selection already lets the optimizer eliminate work. That makes it a demanding baseline. Compare [JumpCodeFrog](https://github.com/JumpCodeFrog/itch50-decoder/blob/29fd32243fa63835f4ccdb9446450c4098a397ca/include/itch/decoder.hpp#L114-L193) to study a different dispatch design and include both ways to use itchcpp.
 
-**What has been tested** · The six C++ paths below produced exactly the expected order events across 4,194,304 synthetic input frames per path. A separate experiment found that GCC eliminated unused fields even without an explicit four-field projection. There are no throughput results yet.
+**What has been tested** · The six C++ paths below produced exactly the expected order events across 4,194,304 synthetic input frames per path. A separate experiment found that GCC eliminated unused fields even without an explicit four-field projection. The [timing harness](#run-the-comparison) measures both the broad order workload and a sparse execution workload.
 
-[Proposed benchmark protocol](PROTOCOL.md) · [Pinned revisions](sources.json) · [Correctness evidence](evidence/preflight-linux.json) · [Compiler evidence](evidence/codegen-linux.json) · [Run order](schedule.csv)
+[Benchmark protocol](PROTOCOL.md) · [Pinned revisions](sources.json) · [Correctness evidence](evidence/preflight-linux.json) · [Compiler evidence](evidence/codegen-linux.json) · [Run order](schedule.csv)
 
 ## Which comparisons answer which questions?
 
@@ -56,20 +56,56 @@ An initial layout put the match number before quantity. Keeping that layout as a
 
 The next experiment is to inspect the same generated functions under AppleClang on the M5. If those paths also compile identically, focus profiling on framing, dispatch and the six-byte timestamp. GCC's emitted code here used one four-byte load plus two byte loads for the timestamp. [JumpCodeFrog's loader](https://github.com/JumpCodeFrog/itch50-decoder/blob/29fd32243fa63835f4ccdb9446450c4098a397ca/include/itch/load_be.hpp#L41-L73) uses a two-byte and a four-byte load. A controlled change to the load primitive inside one decoder would separate that question from handler overhead.
 
-## Reproduce the checks on the M5 Air
+## Run the comparison
 
-Use a native arm64 terminal, recent Xcode command-line tools with C++23 library support including `std::expected`, Git, Python 3.11+ and GitHub access. From this directory use fresh output paths.
+Work from a **clean Git clone**. Use a recent C++23 compiler and standard library with `std::expected`, Python 3.11+, and Git with GitHub access. The scripts use Python's standard library. Preparation fetches the exact upstream revisions in [sources.json](sources.json) and [codegen.py](codegen.py), including the FeedForge baseline. This keeps the comparison reproducible when other commits land on `main`. Prepare your own build locally. Collection runs those binaries. Use `validate` to inspect someone else’s archive offline.
+
+### MacBook Air with Apple silicon
+
+Open a native arm64 terminal with current Xcode command-line tools. Connect AC power, turn off Low Power Mode, and close heavy applications. Run these commands from the repository root.
 
 ```sh
+cd research/itch-comparison
 export CXX="$(xcrun --find clang++)"
+export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+export MACOSX_DEPLOYMENT_TARGET="$(sw_vers -productVersion)"
+mkdir -p results
+{ "$CXX" --version; xcrun --show-sdk-version; sw_vers; } > results/toolchain.txt
+python3 -m unittest -q
+python3 prepare.py --out results/build --jobs 2
+python3 run.py collect --build results/build --out results/pilot \
+  --mode pilot --suite matrix --projection both
+python3 run.py validate results/pilot
+```
+
+Use the same terminal and Xcode version for preparation and collection. Keep `results/toolchain.txt` for build-time provenance. On Linux x86-64, skip the Apple environment setup and use `export CXX=g++` with GCC 14 or newer. To restrict the collector and its children to one available logical CPU, add `--cpu N` to `collect`. The M5 uses OS scheduling. The harness has been exercised on Linux. Native M5 verification is pending.
+
+### What runs
+
+1. **Prepare once.** Compile the FeedForge schema compiler and generate the sparse [match projection](narrow.toml). Build each of the six paths separately for both projections, with four executables per path and projection. Generate and verify the input bytes. Run optimized and sanitized trace checks, probe replaceable C++ allocations, then check the exact timed executable's observer against [an independent Python reader](reference.py). Only a successful preparation writes `build.json`.
+2. **Collect.** Reuse that build directory with a fresh output directory for each attempt. The full pilot runs eight comparisons, each with 108 fresh processes. Shorter pilot batches accelerate iteration. No compilation, Python work, terminal output or input-file reads occur inside a timed batch. To try a single comparison first, use `--mode smoke --suite primary --projection orders`.
+3. **Inspect.** Open `results/pilot/report.md`. Time per input frame is the primary metric. `summary.json` lists per-session estimates, paired intervals and every quality flag. A lower time on a grouped input can motivate a branch-counter experiment. Grouping changes alignment too, so elapsed time alone cannot establish the cause.
+4. **Verify.** The validator checks artifact hashes, code and executable identities, observer words, calibration, schedule and environment records. It reconstructs the summary and report from `raw.jsonl`. For an archived run use the revision recorded in `plan.json`. Keep all six files together, including `SHA256SUMS`. The checks detect drift and do not authenticate the origin of a dataset.
+
+| Option | Choices and scope |
+|---|---|
+| `--suite` | `primary` uses December shuffled. `replicate` adds August shuffled. `matrix` adds both grouped inputs. |
+| `--projection` | `orders` emits eight event types. `matches` emits three types and four fields. `both` runs orders first. |
+| `--mode` | `smoke` tests the pipeline. `pilot` runs the balanced sequence without idle periods. `study` uses longer batches and includes at least 30 minutes of idle time per comparison. |
+
+For a cooled primary run after the pilot, use `python3 run.py collect --build results/build --out results/study --mode study --suite primary --projection orders`. Review the before/after power and thermal snapshots in `environment.jsonl`. The collector records available signals and assumes the foreground process uses the default QoS. The operator must check power transitions, thermal warnings and missing readings. See the [measurement rules](PROTOCOL.md) before reporting any performance claim.
+
+### Smaller independent checks
+
+From this directory, the following commands isolate the broad trace check, compiler experiment and schedule. Use separate new output folders.
+
+```sh
 python3 preflight.py --full --out results/verify --keep-inputs
 python3 codegen.py --out results/assembly
 python3 schedule.py | diff -u schedule.csv -
 ```
 
-On Linux use `export CXX=g++` with GCC 14 or newer. The preflight builds and runs six separate binaries from pinned sources. Omitting `--full` uses 65,536 frames per mix. Omitting `--keep-inputs` avoids retaining about 123 MiB. The assembly experiment builds the pinned FeedForge compiler and its toml++ dependency, then assembles and runs the actual `.s` files. Output folders are separate. The scripts write no changes to any public repository.
-
-Compare the `cases` arrays in `results/verify/preflight.json` and [the Linux reference](evidence/preflight-linux.json). Input hashes, expected output hashes, counts and eligibility must match. Expect toolchain metadata to differ. Inspect `results/assembly/codegen.json` and compare the generated assembly. Both assembly outcomes are informative. These checks never time the trace writer.
+Omitting `--full` uses 65,536 frames per mix. Omitting `--keep-inputs` avoids retaining about 123 MiB. Compare the `cases` array of `results/verify/preflight.json` with [the Linux reference](evidence/preflight-linux.json). Input hashes, expected output hashes, counts and eligibility must match. The assembly experiment assembles and runs the actual `.s` files. Inspect `results/assembly/codegen.json` and the generated assembly for your toolchain.
 
 ## Candidates held out of the first comparison
 
@@ -80,4 +116,4 @@ Compare the `cases` arrays in `results/verify/preflight.json` and [the Linux ref
 | [KareemJandali/itchbook 3c646f9](https://github.com/KareemJandali/itchbook/blob/3c646f9da182136125059243b475f7b8baa53773/include/itchbook/itch/parser.hpp) | Different project from groovg. Its reader and parser feed raw payloads to a handler. Its published type counts are useful inputs. |
 | [bookwright-dev/itch5 4f0f7a1](https://github.com/bookwright-dev/itch5/blob/4f0f7a1bbfeb7d40262af4080bd8f9b4396309fa/src/lib.rs#L532-L709) | Best later Rust control. Use a native binary and numeric E/C/P projection to avoid comparing trimmed text with fixed-width bytes. Read every requested lazy field. |
 
-The [measurement protocol](PROTOCOL.md) separates eligibility, workload construction, collection and interpretation. The timing harness remains to be implemented.
+The [measurement protocol](PROTOCOL.md) separates eligibility, workload construction, collection and interpretation. Keep platform-specific timing artifacts in the ignored results directory.
