@@ -1,0 +1,40 @@
+{
+  "headers": {
+    "cursor/feedforge/generated/nasdaq/itch50_order_events.hpp": "28367473e3a4fd7964dc0ed4d5a60160b912a14f0ef3726626b7e05e740f81f0",
+    "cursor/itch50_matches.hpp": "2ebd34670dcfafc631fa67d36fad2e5148a8926d93bc24061e4593a9d5c6f4e3",
+    "gate/feedforge/generated/nasdaq/itch50_order_events.hpp": "1aa0d309e9873a743230b994259c7634a8d1c97f501b4e6b18c749f446c98484",
+    "gate/itch50_matches.hpp": "5cc307faada0639f6aa3319bb55a50318ab985a0ff0f32d9556a76d9ae526a37",
+    "hot/feedforge/generated/nasdaq/itch50_order_events.hpp": "3e1e8ea63255085f9cddcc02f7fee84c33e96af33b1efbf5895c498fd8270699",
+    "hot/itch50_matches.hpp": "a98e7df3a68b80f4c810c55a4c22789acf649edbeffbcf83b663b0f9a5739ed1",
+    "offset/feedforge/generated/nasdaq/itch50_order_events.hpp": "095b3a909d8faafeaf6aa74cc216099c0b1cd61c407f4f145ee4e9dbfee26bca",
+    "offset/itch50_matches.hpp": "7c65b24650a179b26d0d21cc477c37bfad4907f2a48ce810a298039af0370906",
+    "run/feedforge/generated/nasdaq/itch50_order_events.hpp": "8173034a97e0a98cf829ff57739793c8f909485d86b1c0a7b901be804d537dc1",
+    "run/itch50_matches.hpp": "e1f90bbfc81e38d2cf0f4f97af0e0bc52632eb0b395e02c7010a7c17988eaa23",
+    "run_simd/feedforge/generated/nasdaq/itch50_order_events.hpp": "5f45289190c38fd33a9dc70e356a1a5a0a078021b74738c8abe40b080d173633",
+    "run_simd/itch50_matches.hpp": "1b211b11ce0f4602e7e56a5cd9f927f31e063b6a7399e3bc23a4935f92073ca9",
+    "simd/feedforge/generated/nasdaq/itch50_order_events.hpp": "2e2e84638435fed2e0fb98e65cccc251275f4a5379a3f06b0550b0546c533eb3",
+    "simd/itch50_matches.hpp": "ef1a504c689799af067522fc598b40655264829b8a3325ede2c1d9ad553ef06b",
+    "switch/feedforge/generated/nasdaq/itch50_order_events.hpp": "5f00a272f1841fb229939dd07d30751287e87c561ecfbaa75664be463a759f00",
+    "switch/itch50_matches.hpp": "5b6d6ffab3b9c9b39df7abf69f441fb88e7ac0169ff556a983e75e79fcd06361",
+    "table/feedforge/generated/nasdaq/itch50_order_events.hpp": "ea96e15de0a31df78d626c769c840759b38e20f3a956ed0e95ad8bcede3f3cd4",
+    "table/itch50_matches.hpp": "1217f04c0e42751e0309a8035fd8961311daaac859ca025aa6de7bd654704078",
+    "unified/feedforge/generated/nasdaq/itch50_order_events.hpp": "412dda3d0ad8f1776fc8c20b65cee7d65a926fa9b0f76765ffdb201a45c9cc6e",
+    "unified/itch50_matches.hpp": "bfb37ad9bf094652c19d54abc48cad0d42a540d7d592495aea708caf2c4d2990",
+    "window/feedforge/generated/nasdaq/itch50_order_events.hpp": "54e8be823a137a64bce623365a2f76acb925cf51c85fd33ef5bc71fa24ad4123",
+    "window/itch50_matches.hpp": "b36be51ace890104917353531317bbb7f8f1174042ae1ad07185137c9c5c0f57"
+  },
+  "policies": {
+    "run": {
+      "all": "790dd686ecdb3b9002c7590b61a4fd8f884dc1a29e2abfb790be9a401a0ed9f8",
+      "skip": "9bfdde0c158313936caef416a5c411782093b5af68ee6897701cc4efe9e0ff19",
+      "wide": "5728ed5a64e755f15a690d79dbeef0e75cc7afb85fb5e0a35790db01a4e49077",
+      "result": "policy checks passed"
+    },
+    "window": {
+      "all": "790dd686ecdb3b9002c7590b61a4fd8f884dc1a29e2abfb790be9a401a0ed9f8",
+      "skip": "6e067ad0f64e764cb8e0826e8270d7633e6c9fc5d509d030ddf15e1406499fe7",
+      "wide": "8505fa810233911a54af1351db95cce120d3d17e924a4373670d1f6ca0553fe6",
+      "result": "policy checks passed"
+    }
+  }
+}

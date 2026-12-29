@@ -1,0 +1,40 @@
+--- a/src/feedforgec/emit_cpp.cpp
++++ b/src/feedforgec/emit_cpp.cpp
+@@ -986,0 +987,2 @@
++#include "adaptive.inc"
++
+@@ -1000 +1002,2 @@
+-    append_line(output, 1U, "for (;;) {");
++    append_adaptive_start(output, ir);
++    const auto body_start = output.size();
+@@ -1007 +1010 @@
+-    append_line(output, 3U, "return summary;");
++    append_line(output, 3U, terminal_return);
+@@ -1018 +1021 @@
+-    append_line(output, 3U, "return summary;");
++    append_line(output, 3U, terminal_return);
+@@ -1045 +1048 @@
+-    append_line(output, 4U, "return summary;");
++    append_line(output, 4U, terminal_return);
+@@ -1050 +1053 @@
+-    append_line(output, 3U, "return summary;");
++    append_line(output, 3U, terminal_return);
+@@ -1063 +1066 @@
+-    append_line(output, 3U, "return summary;");
++    append_line(output, 3U, terminal_return);
+@@ -1086,0 +1090,5 @@
++    if (!use_window) {
++      const auto start = output.size();
++      append_skip_run(output);
++      indent_adaptive_body(output, start);
++    }
+@@ -1101 +1109 @@
+-    append_line(output, 3U, "return summary;");
++    append_line(output, 3U, terminal_return);
+@@ -1108,2 +1116,4 @@
+-    append_line(output, 2U, "return summary;");
+-    append_line(output, 1U, "}");
++    append_line(output, 2U, terminal_return);
++    if (use_window)
++      indent_adaptive_body(output, body_start);
++    append_adaptive_end(output);
