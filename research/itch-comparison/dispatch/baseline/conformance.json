@@ -1,0 +1,10 @@
+{
+  "orders": {
+    "totals": "1274 one-shot cases, 5387 chunk schedules, 977670 pushes per strategy.",
+    "sha256": "7489bac56ea4f1f347a121ff4910e4651e9f90347eacc62e683593f0917bfbe0"
+  },
+  "matches": {
+    "totals": "1269 one-shot cases, 5372 chunk schedules, 969922 pushes per strategy.",
+    "sha256": "33875a7093e4f7f916c898ac739cb3a672b91b9ca22884000fee1ac3d04fe792"
+  }
+}

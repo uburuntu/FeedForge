@@ -64,6 +64,8 @@ Work from a **clean Git clone**. Use a recent C++23 compiler and standard librar
 
 ### MacBook Air with Apple silicon
 
+For the combined M5 pilot, follow the [single-command collection guide](dispatch/WORKFLOW.md#collect-on-an-m5). It runs the dispatch experiment and the six paths below, then verifies one evidence archive. The separate six-path workflow remains available here.
+
 Open a native arm64 terminal with current Xcode command-line tools. Connect AC power, turn off Low Power Mode, and close heavy applications. Run these commands from the repository root.
 
 ```sh

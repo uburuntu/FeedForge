@@ -30,7 +30,14 @@ were 40% and 81%. Every pass covered exactly 131,072 frames and 4,718,592 bytes.
 These are paired throughput measurements on a noisy Linux VM. The experimental
 generators live under `research/`. The shipped decoder is unchanged.
 
-[See all four strategies and the compiler control](research/itch-comparison/dispatch/README.md) ·
+**Audit the charts offline.** From a checkout, Python 3.11+ can recompute all
+220 estimates from 2,200 raw process records and check both SVGs byte for byte.
+
+```sh
+python3 research/itch-comparison/dispatch/lab.py verify
+```
+
+[Check the streaming decoder](research/itch-comparison/dispatch/WORKFLOW.md#check-the-decoder) ·
 [Inspect the assembly](research/itch-comparison/dispatch/README.md#what-the-compilers-did) ·
 [Reproduce the experiment](research/itch-comparison/dispatch/README.md#reproduce-the-linux-pilot)
 

@@ -1,6 +1,6 @@
 # How much does it cost to skip a message?
 
-[Protocol](PROTOCOL.md) · [Reproduce on Linux](#reproduce-the-linux-pilot) · [C++ generation](generator/dispatch.inc) · [Measurement code](study.py) · [Back to FeedForge](../../../README.md)
+[Protocol](PROTOCOL.md) · [Audit the charts](WORKFLOW.md) · [Reproduce on Linux](#reproduce-the-linux-pilot) · [Apple silicon](WORKFLOW.md#collect-on-an-m5) · [C++ generation](generator/dispatch.inc) · [Back to FeedForge](../../../README.md)
 
 When only about one in 38 messages produces an event, most of the decoder's work is deciding what it can safely ignore. **A 512-byte size table was the most promising change to carry forward.** It preserves length checks and beat the original switch in all 40 paired comparisons on two shuffled, sparse historical-frequency workloads across two compilers. On the broad order workload, the direction changed between inputs.
 
@@ -95,6 +95,8 @@ Every simulated three-pass profile recorded at most 55 first-level instruction-c
 
 ## Correctness before timing
 
+The [streaming conformance test](conformance/replay.cpp) added after this pilot compares the four generated decoders against an independent wire reader. It overwrites the caller's buffer after each push, splits the two-byte length prefix, tries short scratch buffers and checks which error or consumer stop takes precedence. [Run the tests on one compiler](WORKFLOW.md#check-the-decoder).
+
 Each of the 20 builds was checked against an independent expectation for **33,280 combinations** of message tag, payload length and sink decision. It checks status, observed tag, expected size, actual size and callback count, including invalid lengths on skipped records. Across 220 applicable compiler, strategy, projection and input combinations, sanitizer traces and timed observer words matched the references. The separate allocation probe saw zero calls to replaceable global C++ allocation functions during replay. This probe does not intercept direct `malloc` or private allocators.
 
 A preliminary collection stopped on its 26th process because the six-path validator required a positive event count. A [regression test](test_study.py) covers the explicit opt-in for the two zero-selection inputs. The full schedule restarted from the first process. No measurements from the interrupted attempt entered the plots.
@@ -148,4 +150,4 @@ python3 dispatch/report.py --run "$WORK/run" --simulation "$WORK/model" \
 
 Set the two chart titles to your actual compiler versions. `report.py` checks the native archive and, if supplied, reconciles every profile with the input, executable and raw Callgrind counts. The output contains SVG charts and CSV tables. The run directory holds raw process records, per-pair ratios, all warnings, environment details, build commands, source fingerprints and checksums. Keep full archives outside Git.
 
-The [original cross-project comparison](../README.md#run-the-comparison) has separate native Apple silicon instructions. This ELF inspection and Linux affinity workflow targets x86-64 Linux.
+For AppleClang, use the [native arm64 workflow](WORKFLOW.md#collect-on-an-m5). It pairs the dispatch pilot with the [original cross-project comparison](../README.md#run-the-comparison) and records Mach-O evidence. The commands above target x86-64 Linux.
