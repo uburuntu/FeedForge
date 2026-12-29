@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="820" viewBox="0 0 1320 820" aria-labelledby="panel2-t panel2-d">
+<title id="panel2-t">Keep the messages. Change their order.</title>
+<desc id="panel2-d">100% selected   /   five populations of 131,072 frames   /   ns per frame   /   lower is better</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="820.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      DENSE MATCHES   /   02</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">Keep the messages. Change their order.</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">100% selected   /   five populations of 131,072 frames   /   ns per frame   /   lower is better</text>
+<text x="44.00" y="207.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">TIME</text>
+<circle cx="247.00" cy="200.00" r="8" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="263.00" y="207.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">itch-book</text>
+<circle cx="453.00" cy="200.00" r="8" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<text x="469.00" y="207.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Run + SSSE3</text>
+<circle cx="659.00" cy="200.00" r="8" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<text x="675.00" y="207.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Split</text>
+<circle cx="865.00" cy="200.00" r="8" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<text x="881.00" y="207.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Shared</text>
+<circle cx="1071.00" cy="200.00" r="8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1087.00" y="207.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Fused</text>
+<rect x="261.00" y="235.00" width="487.00" height="40.00" rx="6" fill="#112338"/>
+<text x="505.00" y="263.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">Clang 19.1</text>
+<polyline points="273.00,309.00 273.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="273.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0</text>
+<polyline points="365.00,309.00 365.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="365.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">2.8</text>
+<polyline points="457.00,309.00 457.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="457.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">5.6</text>
+<polyline points="549.00,309.00 549.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="549.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">8.4</text>
+<polyline points="641.00,309.00 641.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="641.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">11.2</text>
+<polyline points="733.00,309.00 733.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="733.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">14</text>
+<text x="44.00" y="344.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Original shuffle</text>
+<text x="44.00" y="368.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">4 : 1 : 1 mix</text>
+<polyline points="273.00,325.00 525.79,325.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="525.79" cy="325.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,335.00 614.73,335.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="614.73" cy="335.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,345.00 468.23,345.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="468.23" cy="345.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,355.00 467.75,355.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="467.75" cy="355.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,365.00 397.75,365.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="397.75" cy="365.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="44.00" y="419.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">New shuffle</text>
+<text x="44.00" y="443.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Same counts</text>
+<polyline points="273.00,400.00 515.44,400.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="515.44" cy="400.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,410.00 594.18,410.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="594.18" cy="410.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,420.00 466.96,420.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="466.96" cy="420.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,430.00 466.76,430.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="466.76" cy="430.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,440.00 388.58,440.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="388.58" cy="440.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="44.00" y="494.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Grouped by tag</text>
+<text x="44.00" y="518.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Same records ↑</text>
+<polyline points="273.00,475.00 440.68,475.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440.68" cy="475.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,485.00 500.25,485.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="500.25" cy="485.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,495.00 403.72,495.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="403.72" cy="495.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,505.00 472.41,505.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="472.41" cy="505.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,515.00 394.19,515.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="394.19" cy="515.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="44.00" y="569.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Equal mix</text>
+<text x="44.00" y="593.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">1 : 1 : 1 mix</text>
+<polyline points="273.00,550.00 625.76,550.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="625.76" cy="550.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,560.00 697.28,560.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="697.28" cy="560.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,570.00 538.52,570.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="538.52" cy="570.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,580.00 487.33,580.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="487.33" cy="580.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,590.00 390.16,590.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="390.16" cy="590.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="44.00" y="644.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Trades only</text>
+<text x="44.00" y="668.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Only P</text>
+<polyline points="273.00,625.00 424.80,625.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424.80" cy="625.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,635.00 507.77,635.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.77" cy="635.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,645.00 403.12,645.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="403.12" cy="645.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,655.00 463.70,655.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="463.70" cy="655.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="273.00,665.00 401.74,665.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="401.74" cy="665.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<rect x="779.00" y="235.00" width="487.00" height="40.00" rx="6" fill="#112338"/>
+<text x="1023.00" y="263.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">GCC 14.2</text>
+<polyline points="791.00,309.00 791.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="791.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0</text>
+<polyline points="883.00,309.00 883.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="883.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">2.4</text>
+<polyline points="975.00,309.00 975.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="975.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">4.8</text>
+<polyline points="1067.00,309.00 1067.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1067.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">7.2</text>
+<polyline points="1159.00,309.00 1159.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1159.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">9.6</text>
+<polyline points="1251.00,309.00 1251.00,678.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1251.00" y="301.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">12</text>
+<polyline points="791.00,325.00 1181.46,325.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1181.46" cy="325.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,335.00 1112.14,335.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1112.14" cy="335.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,345.00 1031.89,345.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1031.89" cy="345.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,355.00 1117.76,355.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1117.76" cy="355.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,365.00 1057.60,365.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1057.60" cy="365.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,400.00 1157.01,400.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1157.01" cy="400.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,410.00 1120.85,410.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1120.85" cy="410.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,420.00 1011.02,420.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1011.02" cy="420.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,430.00 1116.67,430.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1116.67" cy="430.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,440.00 1044.80,440.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1044.80" cy="440.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,475.00 1197.20,475.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1197.20" cy="475.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,485.00 950.26,485.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950.26" cy="485.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,495.00 1005.10,495.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1005.10" cy="495.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,505.00 1045.67,505.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1045.67" cy="505.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,515.00 984.44,515.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="984.44" cy="515.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,550.00 1138.37,550.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1138.37" cy="550.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,560.00 1203.17,560.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1203.17" cy="560.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,570.00 1089.22,570.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1089.22" cy="570.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,580.00 1210.45,580.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1210.45" cy="580.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,590.00 1106.27,590.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1106.27" cy="590.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,625.00 1155.65,625.00" stroke="#ffbe7b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1155.65" cy="625.00" r="5.7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,635.00 938.11,635.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="938.11" cy="635.00" r="5.7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,645.00 991.45,645.00" stroke="#c9b2ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="991.45" cy="645.00" r="5.7" fill="#c9b2ff" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,655.00 1029.73,655.00" stroke="#f495be" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1029.73" cy="655.00" r="5.7" fill="#f495be" stroke="#112338" stroke-width="1.5"/>
+<polyline points="791.00,665.00 985.90,665.00" stroke="#66ecd0" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="985.90" cy="665.00" r="5.7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="31.00,388.00 31.00,521.00" stroke="#92b7ff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="727.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="400">Only the new shuffle and its grouped copy contain identical records. Grouping sorts within blocks of 128.</text>
+<polyline points="44.00,752.00 1276.00,752.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="792.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">A fixed tag simplifies dispatch. The trades-only stream also changes payload size and offsets. Compare paths within each row.</text>
+</svg>

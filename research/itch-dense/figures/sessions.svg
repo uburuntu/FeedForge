@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="850" viewBox="0 0 1320 850" aria-labelledby="panel3-t panel3-d">
+<title id="panel3-t">How much changed between sessions?</title>
+<desc id="panel3-d">Fused time divided by control time   /   three paired estimates per comparison   /   lower is better</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="850.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      DENSE MATCHES   /   03</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">How much changed between sessions?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Fused time divided by control time   /   three paired estimates per comparison   /   lower is better</text>
+<text x="43.00" y="205.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Compiler</text>
+<text x="180.00" y="205.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Input</text>
+<text x="331.00" y="205.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Control</text>
+<text x="1044.00" y="205.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Median</text>
+<text x="1175.00" y="205.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Wins</text>
+<polyline points="519.00,222.00 519.00,722.00" stroke="#30435a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="519.00" y="205.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.4×</text>
+<polyline points="640.75,222.00 640.75,722.00" stroke="#30435a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="640.75" y="205.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.6×</text>
+<polyline points="762.50,222.00 762.50,722.00" stroke="#30435a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="762.50" y="205.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.8×</text>
+<polyline points="884.25,222.00 884.25,722.00" stroke="#b1c2d8" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="884.25" y="205.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">1.0×</text>
+<polyline points="1006.00,222.00 1006.00,722.00" stroke="#30435a" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="1006.00" y="205.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">1.2×</text>
+<text x="43.00" y="251.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Clang 19.1</text>
+<text x="180.00" y="251.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dense</text>
+<text x="331.00" y="251.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,233.00 853.81,257.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="582.80,238.00 572.77,245.00 589.69,252.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582.80" cy="238.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="572.77" cy="245.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="589.69" cy="252.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="251.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.505×</text>
+<text x="1176.00" y="251.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">24/24</text>
+<text x="180.00" y="285.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="285.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,267.00 853.81,291.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="723.69,272.00 688.99,279.00 694.90,286.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="723.69" cy="272.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="688.99" cy="279.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="694.90" cy="286.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="285.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.689×</text>
+<text x="1176.00" y="285.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">24/24</text>
+<text x="180.00" y="319.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="319.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,301.00 853.81,325.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="756.21,306.00 698.53,313.00 703.30,320.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="756.21" cy="306.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="698.53" cy="313.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="703.30" cy="320.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="319.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.703×</text>
+<text x="1176.00" y="319.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">22/24</text>
+<text x="180.00" y="353.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="353.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Run + SSSE3</text>
+<polyline points="914.69,335.00 914.69,359.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="860.42,340.00 810.16,347.00 812.21,354.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="860.42" cy="340.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="810.16" cy="347.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="812.21" cy="354.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="353.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.882×</text>
+<text x="1176.00" y="353.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">18/24</text>
+<text x="180.00" y="387.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="387.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Run + SSSE3</text>
+<polyline points="914.69,369.00 914.69,393.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="894.49,374.00 834.18,381.00 838.23,388.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="894.49" cy="374.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="834.18" cy="381.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="838.23" cy="388.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="387.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.924×</text>
+<text x="1176.00" y="387.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">15/24</text>
+<text x="180.00" y="421.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="421.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Sparse cursor</text>
+<polyline points="914.69,403.00 914.69,427.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="828.38,408.00 835.17,415.00 814.10,422.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="828.38" cy="408.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="835.17" cy="415.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="814.10" cy="422.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="421.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.908×</text>
+<text x="1176.00" y="421.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">18/24</text>
+<text x="180.00" y="455.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="455.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Sparse cursor</text>
+<polyline points="914.69,437.00 914.69,461.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="871.84,442.00 838.82,449.00 846.54,456.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="871.84" cy="442.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="838.82" cy="449.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="846.54" cy="456.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="455.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.938×</text>
+<text x="1176.00" y="455.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">18/24</text>
+<text x="43.00" y="511.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">GCC 14.2</text>
+<polyline points="43.00,477.00 1276.00,477.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180.00" y="511.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dense</text>
+<text x="331.00" y="511.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,493.00 853.81,517.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="755.11,498.00 694.31,505.00 654.65,512.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="755.11" cy="498.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="694.31" cy="505.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="654.65" cy="512.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="511.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.688×</text>
+<text x="1176.00" y="511.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">21/24</text>
+<text x="180.00" y="545.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="545.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,527.00 853.81,551.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="759.14,532.00 715.47,539.00 794.49,546.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="759.14" cy="532.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="715.47" cy="539.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="794.49" cy="546.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="545.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.794×</text>
+<text x="1176.00" y="545.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">22/24</text>
+<text x="180.00" y="579.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="579.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">itch-book</text>
+<polyline points="853.81,561.00 853.81,585.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="774.06,566.00 803.36,573.00 704.99,580.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="774.06" cy="566.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="803.36" cy="573.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="704.99" cy="580.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="579.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.819×</text>
+<text x="1176.00" y="579.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">24/24</text>
+<text x="180.00" y="613.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="613.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Run + SSSE3</text>
+<polyline points="914.69,595.00 914.69,619.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="755.93,600.00 825.74,607.00 839.13,614.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="755.93" cy="600.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="825.74" cy="607.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="839.13" cy="614.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="613.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.904×</text>
+<text x="1176.00" y="613.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">19/24</text>
+<text x="180.00" y="647.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="647.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Run + SSSE3</text>
+<polyline points="914.69,629.00 914.69,653.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="760.43,634.00 801.56,641.00 803.23,648.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="760.43" cy="634.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="801.56" cy="641.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="803.23" cy="648.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="647.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.864×</text>
+<text x="1176.00" y="647.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">19/24</text>
+<text x="180.00" y="681.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec sparse</text>
+<text x="331.00" y="681.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Sparse cursor</text>
+<polyline points="914.69,663.00 914.69,687.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="774.72,668.00 827.55,675.00 830.05,682.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="774.72" cy="668.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="827.55" cy="675.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="830.05" cy="682.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="681.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.907×</text>
+<text x="1176.00" y="681.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">22/24</text>
+<text x="180.00" y="715.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug sparse</text>
+<text x="331.00" y="715.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Sparse cursor</text>
+<polyline points="914.69,697.00 914.69,721.00" stroke="#ffbe7b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="809.97,702.00 850.37,709.00 835.40,716.00" stroke="#b1c2d8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="809.97" cy="702.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="850.37" cy="709.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="835.40" cy="716.00" r="4.8" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="1044.00" y="715.00" fill="#66ecd0" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.920×</text>
+<text x="1176.00" y="715.00" fill="#f4f7fc" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">20/24</text>
+<text x="44.00" y="755.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dots run from session A to C, top to bottom. Green rows pass the screen. Amber ticks mark the time limits.</text>
+<polyline points="44.00,782.00 1276.00,782.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="822.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Against itch-book, every session must reach 0.95× or less and at least 18 pairs must win. Other rows require 1.05× or less.</text>
+</svg>

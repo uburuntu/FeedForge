@@ -1,6 +1,6 @@
 # Adaptive dispatch for ITCH replay
 
-[All timings](RESULTS.md) · [Study plan](PROTOCOL.md) · [Measured sources](https://github.com/uburuntu/FeedForge/tree/80e4d27ad520743c8557e61001a133de8e211689/research/itch-adaptive) · [Raw trials](measurements.zip) · [Instruction profiles](PROFILES.md) · [Interactive report](#verify-or-reproduce)
+[Follow-up on dense matches](../itch-dense/README.md) · [All timings](RESULTS.md) · [Study plan](PROTOCOL.md) · [Measured sources](https://github.com/uburuntu/FeedForge/tree/80e4d27ad520743c8557e61001a133de8e211689/research/itch-adaptive) · [Raw trials](measurements.zip) · [Instruction profiles](PROFILES.md) · [Interactive report](#verify-or-reproduce)
 
 **One checked decoder kept the sparse advantage. Dense results depended on the compiler.** Our previous [sparse cursor](../itch-sparse/README.md) checked for a skip before every decode. On orders, almost every frame needed a callback, and this check cost 10–26% over the shipped switch. This experiment asks what happens if the decoder waits for the **first known skip** before scanning for more.
 

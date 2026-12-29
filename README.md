@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Adaptive dispatch](research/itch-adaptive/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Dense matches](research/itch-dense/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -35,6 +35,43 @@ paths stay under `research/`. The public C++20 decoder is unchanged.
 [Full comparison and repeat](research/itch-acceleration/PEERS.md) ·
 [SIMD and software prefetching](research/itch-acceleration/README.md) ·
 [Methods and sources](research/itch-acceleration/PROTOCOL.md)
+
+### What if every message needs a callback?
+
+On the original **100% selected matches** test, the earlier adaptive decoder
+lost every Clang trial to [itch-book](https://github.com/groovg/itch-book).
+Three message types carry the same four requested fields. **Fused** reads
+those fields before choosing the typed callback. Clang can then use two
+conditional moves to distinguish the tags for this consumer.
+
+[![Clang 19.1 on dense and sparse matches. Fused took 3.797 ns per dense frame versus 7.694 for itch-book and 10.400 for Run + SSSE3.](research/itch-dense/figures/overview.svg)](research/itch-dense/README.md)
+
+Fused used **49.5% less paired time than itch-book** on the dense shuffle
+and won **24 of 24** pairs. When we changed the callback arithmetic by
+event type, its advantage fell to **16.1%**. On the two sparse shuffles
+with the original consumer, Fused took
+**7.6–11.8% less time than Run + SSSE3**. At zero selections it narrowly
+missed the 5% session limit. GCC favored the earlier SIMD path on some
+predictable dense inputs.
+
+These figures cover synthetic, in-memory replay on one shared Linux VM.
+The new emitter is experimental. The public decoder is unchanged.
+
+[Dense replay study](research/itch-dense/README.md) ·
+[Generated code and assembly](research/itch-dense/LOWERING.md) ·
+[Different callbacks](research/itch-dense/CONSUMER.md) ·
+[All eight paths](research/itch-dense/RESULTS.md)
+
+Generate the offline report with Python 3.11+ and open
+`out/dense/FeedForge-Dense.html` to inspect individual pairs, change
+compilers or follow the byte offsets for each event.
+
+```sh
+python3 research/itch-dense/publish.py --out out/dense
+```
+
+<details>
+<summary>Earlier experiments with adaptive dispatch, SIMD, prefetching and sparse replay</summary>
 
 ### Can one decoder handle both extremes?
 
@@ -66,8 +103,7 @@ each ratio or change the byte budget in the window simulator.
 python3 research/itch-adaptive/publish.py --out out/adaptive
 ```
 
-<details>
-<summary>Earlier experiments with SIMD, prefetching and sparse replay</summary>
+### SIMD and software prefetching
 
 Recompute the results and open `out/itch/FeedForge-Acceleration.html` to
 compare any two paths, inspect individual trials and see the emitted instructions.
