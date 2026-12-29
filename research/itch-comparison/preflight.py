@@ -36,10 +36,10 @@ def sources(work, pins=PINS):
     return result
 
 
-def compile_all(src, work, cxx):
+def targets(src):
     ff = ["-I", src["ff"] / "include", "-I", src["ff"] / "generated/include", HERE / "feedforge.cpp"]
     cpp = ["-I", src["cpp"] / "include"]
-    targets = {
+    return {
         "ff": ff,
         "all": ["-DALL_FIELDS", *ff],
         "book": ["-I", src["book"] / "include", "-I", src["decimal"] / "cpp/include", HERE / "book.cpp"],
@@ -47,11 +47,15 @@ def compile_all(src, work, cxx):
         "overlay": [*cpp, HERE / "overlay.cpp"],
         "eager": [*cpp, HERE / "eager.cpp", src["cpp"] / "src/parser.cpp"],
     }
+
+
+def compile_all(src, work, cxx):
+    args = targets(src)
     binaries = {}
     for lane in LANES:
         print(f"Building {lane}", flush=True)
         exe = work / f"check-{lane}"
-        sp.run([cxx, *FLAGS, *targets[lane], "-o", exe], check=True)
+        sp.run([cxx, *FLAGS, *args[lane], "-o", exe], check=True)
         binaries[lane] = exe
     return binaries
 

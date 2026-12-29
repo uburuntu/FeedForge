@@ -1,8 +1,8 @@
 # ITCH 5.0 benchmark protocol
 
-**Design 0.1 · Proposed for an M5 MacBook Air · No timed results**
+**Protocol 0.2 · Native Apple silicon and Linux x86-64**
 
-The [research and correctness checks](README.md) establish who can perform the job. This document specifies the experiment to implement next. It is separate from [FeedForge benchmark contract 2.0.0](https://github.com/uburuntu/FeedForge/blob/1bc3877fb9a5c2c166a29360361f994fe0c1f9eb/docs/benchmarking.md), which covers internal comparisons. Preserve its existing cases, thresholds and historical claims.
+The [research and correctness checks](README.md) establish who can perform the job. This document defines the six-way experiment in [run.py](run.py). It is separate from [FeedForge benchmark contract 2.0.0](https://github.com/uburuntu/FeedForge/blob/1bc3877fb9a5c2c166a29360361f994fe0c1f9eb/docs/benchmarking.md), which covers internal comparisons. Preserve its existing cases, thresholds and historical claims.
 
 ## 1 · Commit to one main question
 
@@ -53,11 +53,11 @@ Preserve tag, stock locate and timestamp for every selected event. The table lis
 | U | Old ID, new ID, shares, price |
 | P | Order ID, side, shares, eight stock bytes, price, match ID |
 
-The independent reference concatenates `payload[:3] + payload[5:]` on each selected frame, dropping only the tracking number. Each C++ adapter reconstructs this trace from decoded values. Compare every byte, every count and the original input after replay. Check a rolling digest as well once a timed sink exists. Trace construction and reference checks are untimed.
+The independent reference concatenates `payload[:3] + payload[5:]` on each selected frame, dropping only the tracking number. Each C++ adapter reconstructs this trace from decoded values. Compare every byte, every count and the original input after replay. Check the rolling digest independently against the Python reference. Trace construction and reference checks are untimed.
 
 ### Sparse consumer and controls
 
-For E/C/P consume only the tag, stock locate, nanosecond timestamp, quantity and match number. Preserve this order and normalize executed shares and trade shares to the same width. Other types must incur native framing and validation work. The typed C++ [compiler experiment](codegen.py) already checks this observer in FeedForge. Extend the other adapters and run the exact sparse trace comparison before timing this secondary workload.
+For E/C/P consume only the tag, stock locate, nanosecond timestamp, quantity and match number. Preserve this order and normalize executed shares and trade shares to the same width. Other types must incur native framing and validation work. The typed C++ [compiler experiment](codegen.py) already checks this observer in FeedForge. Each adapter must reproduce the exact 21-byte trace per selected event before timing this secondary workload.
 
 Keep two questions separate.
 
@@ -68,7 +68,7 @@ A strict full-session or malformed-stream comparison is a different experiment. 
 
 ## 3 · Inputs and correctness gates
 
-Run `python3 preflight.py --full --out results/verify --keep-inputs` from this directory. Validate its case records against [the reference](evidence/preflight-linux.json). SHA-256 values identify exact input and expected output. The generated data is structurally valid for the selected operation. It does not simulate valid order lifetimes.
+Run `python3 prepare.py --out results/build` from this directory. Validate its case records against [the reference](evidence/preflight-linux.json). SHA-256 values identify exact input and expected output. The generated data is structurally valid for the selected operation. It does not simulate valid order lifetimes.
 
 - **Fixtures.** The 8, 22 and 23 type probes exercise selection, shared coverage and the known `O` difference. They are too small for the main timing claim.
 - **Two frequency profiles.** [corpus.py](corpus.py) apportions [published counts](mixes.json) by largest remainder, ASCII tie break, then uses a seeded Fisher–Yates permutation. Seeded values exercise wide fields. Rounding drops very rare tags, leaving 14 in each million-frame mix. Keep the small coverage probes.
@@ -93,14 +93,28 @@ Use native arm64 with no extra tuning flags, PGO, sanitizers, tracing or unity b
 
 ### Preventing dead-code elimination
 
-The trace writer is deliberately too expensive to time. Replace it in all adapters with one common, inlinable numeric observer. Before collection, freeze its source and independently computed outputs.
+The trace writer is deliberately too expensive to time. All adapters use a common, inlinable numeric observer during measurement. The build manifest freezes source hashes and independently computed outputs before collection.
 
 1. Map each selected event to a fixed sequence of unsigned words in the table's order. Zero-extend scalars. Pack fixed-width stock and MPID bytes as big-endian words using alignment-safe reads. Hash all characters, never pointer values, padding, trimmed text or unused struct bytes.
 2. Start four unsigned 64-bit lanes at zero per pass. For word index `j` within an event use lane `j % 4` and update `lane = rotl(lane, 13) + word + 1` modulo 2⁶⁴. Reset `j` for each event. Fold the final lanes, output count and status into a per-pass observable result. The digest is an optimization guard. Exact untimed traces remain the correctness criterion.
 3. Make input opaque at each pass boundary and consume each pass result with one shared out-of-line compiler escape. Inspect optimized assembly for hoisted repeats or missing field loads. Do not use a per-event memory barrier.
-4. Measure a predecoded observer-only diagnostic and a minimal count-only path separately. Report their times without subtracting them. Never compare a null handler to a field-consuming handler as peers.
+4. The current experiment includes observer cost. An observer-only or count-only diagnostic belongs in a separate experiment. Never subtract an estimated sink cost or compare a null handler to a field-consuming handler as peers.
 
 Use `std::chrono::steady_clock` once at each batch boundary. After an untimed correctness and page-touch pass, calibrate whole-pass repetitions by doubling from one until a batch takes at least 100 ms. Freeze the count per process. Collect five warm-up and 15 measured batches. Require every measured batch to exceed 50 ms. Save every observation, including warm-ups and calibration.
+
+### Collection profiles
+
+| Mode | Six-process blocks | Calibration target | Warm-ups + samples | Sample floor | Idle periods |
+|---|---:|---:|---:|---:|---|
+| `smoke` | 6 | 2 ms | 1 + 3 | 1 ms | None |
+| `pilot` | 3 × 6 | 15 ms | 2 + 5 | 7.5 ms | None |
+| `study` | 3 × 6 | 100 ms | 5 + 15 | 50 ms | As below |
+
+The timing rules immediately above refer to `study`. The other modes retain the full input size and paired run order with shorter sampling. They are exploratory even if noise is low. Pilot sessions are contiguous schedule groups. Only study sessions include cooling. All six processes run sequentially inside a block. Report all observed sub-floor batches and noise flags. A flagged session stays in the archive. Qualification requires a separate review of all gates.
+
+For the initial **Linux VM pilot**, use `--mode pilot --suite matrix --projection both` with the worker tree pinned to one available virtual CPU. Run the two shuffled inputs first, then grouped, and repeat for the sparse consumer. Keep every attempt. A virtual CPU cannot guarantee exclusive physical core or cache access. Do not combine VM and M5 results.
+
+The preparation step compares complete byte traces with optimized and ASan/UBSan executables. A separate probe checks replaceable C++ allocation calls during replay. It cannot see direct malloc calls or custom arenas. Each timed executable also verifies one-pass observer words against an independently computed reference before collection. Every measured pass must match its untimed result. All adapters are built from pinned revisions and use the same projection-specific observer.
 
 ## 5 · M5 Air collection
 

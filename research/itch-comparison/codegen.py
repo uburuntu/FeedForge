@@ -34,13 +34,23 @@ def reference(templates):
     return bytes(data), [count, total]
 
 
+COMPILER_PINS = {"toml": ["marzer/tomlplusplus", "30172438cee64926dc41fdd9c11fb3ba5b2ba9de"]}
+
+
+def build_compiler(src, cxx, compiler):
+    ff = src["ff"]
+    cli = sorted((ff / "src/feedforgec").glob("*.cpp"))
+    sp.run([cxx, "-std=c++23", "-I", ff / "include", "-I", src["toml"] / "include",
+            "-DTOML_EXCEPTIONS=0", "-DTOML_MAX_NESTED_VALUES=32", *cli, "-o", compiler], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="new output directory")
     out = parser.parse_args().out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     cxx = os.environ.get("CXX", "c++")
-    pins = {"ff": PINS["ff"], "toml": ["marzer/tomlplusplus", "30172438cee64926dc41fdd9c11fb3ba5b2ba9de"]}
+    pins = {"ff": PINS["ff"], **COMPILER_PINS}
     info = dict(compiler=sp.check_output([cxx, "--version"], text=True).splitlines()[0],
                 target=sp.check_output([cxx, "-dumpmachine"], text=True).strip(),
                 flags=FLAGS, sources=pins, results={})
@@ -52,9 +62,7 @@ def main():
         src = sources(work, pins)
         ff = src["ff"]
         compiler = work / "feedforgec"
-        cli = sorted((ff / "src/feedforgec").glob("*.cpp"))
-        sp.run([cxx, "-std=c++23", "-I", ff / "include", "-I", src["toml"] / "include",
-                "-DTOML_EXCEPTIONS=0", "-DTOML_MAX_NESTED_VALUES=32", *cli, "-o", compiler], check=True)
+        build_compiler(src, cxx, compiler)
         data, expected = reference(fixtures(ff))
         check(expected[0] > 0, "empty match projection")
         info.update(input_sha256=digest(data), frames=65536, events=expected[0], checksum=expected[1])
