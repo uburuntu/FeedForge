@@ -8,6 +8,8 @@ Start with [groovg/itch-book](https://github.com/groovg/itch-book/blob/b502b002a
 
 [Benchmark protocol](PROTOCOL.md) · [Pinned revisions](sources.json) · [Correctness evidence](evidence/preflight-linux.json) · [Compiler evidence](evidence/codegen-linux.json) · [Run order](schedule.csv)
 
+**Follow-up study** · [How much does it cost to skip a message?](dispatch/README.md) compares four generated dispatch strategies and a compiler control under GCC and Clang, across nine selection rates.
+
 ## Which comparisons answer which questions?
 
 | ID | Pinned implementation and entry point | Reason to include it | Difference to disclose |

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="404" viewBox="0 0 1280 404" role="img" aria-labelledby="title desc">
+  <title id="title">FeedForge · Nasdaq ITCH 5.0</title>
+  <desc id="desc">A generated C++20 decoder projects a 31-byte Order Executed payload onto four typed fields. The sample values are stock locate 258, timestamp 84281096, shares 34 and match number 51.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="0.4">
+      <stop stop-color="#081321"/><stop offset="1" stop-color="#112437"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#38536c" opacity=".52"/>
+    </pattern>
+    <pattern id="bytes" width="20" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 0V48" stroke="#102234" stroke-width="3"/>
+    </pattern>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif}
+      .code {font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+      .k {font-size:16px;letter-spacing:1.5px}
+      .small {font-size:17px;fill:#b6cbdd}
+    </style>
+  </defs>
+  <rect width="1280" height="404" rx="18" fill="url(#bg)"/>
+  <rect x="535" y="13" width="730" height="378" fill="url(#grid)"/>
+  <g fill="#69efc5" transform="translate(58 56)">
+    <path d="M0 0H51L40 11H0ZM0 17H34L23 28H0ZM0 34H17L6 45H0Z"/>
+  </g>
+  <text x="127" y="85" fill="#8fe8d0" class="code k">NASDAQ  /  ITCH 5.0</text>
+  <text x="53" y="197" font-size="89" fill="#f7f9fd" font-weight="700" letter-spacing="-5">FeedForge</text>
+  <g fill="#d1deeb" font-size="30" letter-spacing="-.55">
+    <text x="58" y="256">Market data decoders</text>
+    <text x="58" y="295">generated in C++20</text>
+  </g>
+  <text x="59" y="354" fill="#94acbf" class="code k">SCHEMA  +  PROJECTION  →  HEADER</text>
+  <path d="M529 48V356" stroke="#2d465a"/>
+  <text x="580" y="70" class="code k" fill="#c8d7e6">E  /  ORDER EXECUTED</text>
+  <text x="1200" y="70" text-anchor="end" class="code k" fill="#94acbf">31 BYTES</text>
+  <g class="code" font-size="14" fill="#a5bcd0" text-anchor="middle">
+    <text x="590" y="109">0</text><text x="690" y="109">5</text>
+    <text x="810" y="109">11</text><text x="970" y="109">19</text>
+    <text x="1050" y="109">23</text><text x="1190" y="109">30</text>
+  </g>
+  <g transform="translate(580 120)">
+    <rect width="620" height="48" rx="4" fill="#344d63"/>
+    <rect width="20" height="48" rx="3" fill="#edf5fc"/>
+    <rect x="20" width="40" height="48" rx="3" fill="#60e5bf"/>
+    <rect x="100" width="120" height="48" rx="3" fill="#79bafa"/>
+    <rect x="380" width="80" height="48" rx="3" fill="#ffc471"/>
+    <rect x="460" width="160" height="48" rx="3" fill="#bbabff"/>
+    <rect width="620" height="48" fill="url(#bytes)"/>
+  </g>
+  <g fill="none" stroke-width="2.4">
+    <path stroke="#60e5bf" d="M620 168V199Q620 213 634 213H639Q652 213 652 227V251"/>
+    <path stroke="#79bafa" d="M740 168V192Q740 206 754 206H797Q811 206 811 220V251"/>
+    <path stroke="#ffc471" d="M1000 168V199Q1000 213 986 213H980Q968 213 968 227V251"/>
+    <path stroke="#bbabff" d="M1120 168V197Q1120 204 1124 210Q1128 216 1128 223V251"/>
+  </g>
+  <g text-anchor="middle">
+    <circle cx="652" cy="251" r="5" fill="#60e5bf"/><circle cx="811" cy="251" r="5" fill="#79bafa"/>
+    <circle cx="968" cy="251" r="5" fill="#ffc471"/><circle cx="1128" cy="251" r="5" fill="#bbabff"/>
+    <g class="small"><text x="652" y="284">Stock locate</text><text x="811" y="284">Timestamp</text>
+      <text x="968" y="284">Shares</text><text x="1128" y="284">Match no.</text></g>
+    <g class="code" font-size="25" font-weight="bold">
+      <text x="652" y="321" fill="#60e5bf">258</text><text x="811" y="321" fill="#79bafa">84281096</text>
+      <text x="968" y="321" fill="#ffc471">34</text><text x="1128" y="321" fill="#bbabff">51</text>
+    </g>
+    <g class="code" font-size="15" fill="#9fb9cd">
+      <text x="652" y="351">16 bits</text><text x="811" y="351">48 bits</text>
+      <text x="968" y="351">32 bits</text><text x="1128" y="351">64 bits</text>
+    </g>
+  </g>
+</svg>

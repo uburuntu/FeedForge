@@ -1,29 +1,42 @@
-# FeedForge
+![FeedForge generates C++20 market data decoders. A 31-byte ITCH Order Executed message projects to stock locate 258, timestamp 84281096, 34 shares and match number 51.](assets/feedforge-map.svg)
 
 [![CI](https://github.com/uburuntu/FeedForge/actions/workflows/ci.yml/badge.svg)](https://github.com/uburuntu/FeedForge/actions/workflows/ci.yml)
-[![Fuzz smoke](https://github.com/uburuntu/FeedForge/actions/workflows/fuzz-smoke.yml/badge.svg)](https://github.com/uburuntu/FeedForge/actions/workflows/fuzz-smoke.yml)
 [![CodeQL](https://github.com/uburuntu/FeedForge/actions/workflows/codeql.yml/badge.svg)](https://github.com/uburuntu/FeedForge/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/uburuntu/FeedForge)](https://github.com/uburuntu/FeedForge/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-![FeedForge: schema to deterministic C++20 to checked decode](assets/feedforge-social-preview.png)
+**FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-FeedForge compiles a description of Nasdaq TotalView-ITCH 5.0 messages and
-a list of fields into a C++20 decoder. During offline replay it checks each
-record's length, reads the requested fields and delivers typed events to your
-code. The decoder allocates no heap memory per message.
+[Run the demo](#from-schema-to-decoded-events) · [Explore dispatch costs](research/itch-comparison/dispatch/README.md) · [Compare six decoder paths](research/itch-comparison/README.md) · [Use the C++ API](docs/generated-api.md)
 
-**[Compare six C++ decoder paths](research/itch-comparison/README.md)** ·
-[Inspect the assembly experiment](research/itch-comparison/README.md#a-compiler-result-worth-following-up) ·
-[Run the demo](#from-schema-to-decoded-events)
+The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
-FeedForge 1.0 covers offline BinaryFILE decoding. Its compatibility policy
-applies to the public C++ source, CMake and CLI interfaces. Live networking,
-order books and exchange certification are outside its scope.
+FeedForge 1.0 supports offline BinaryFILE replay. Its [compatibility policy](docs/compatibility.md) covers the public C++ source, CMake and CLI interfaces. Live networking, order books and exchange certification are outside its scope.
+
+## What does it cost to skip a message?
+
+A decoder that emits one event in 38 still has to check the other 37 records.
+FeedForge normally uses a second switch to validate those skipped messages.
+We tried a 512-byte lookup table and measured how the result changed with
+the compiler, the fraction of messages selected and their order.
+
+[![Across nine selection rates, the lookup cut replay time most on sparse shuffled inputs. At 2.62% selection, the paired ratio on GCC was 0.29 shuffled and 0.62 grouped.](assets/selectivity.svg)](research/itch-comparison/dispatch/README.md)
+
+**Message order mattered.** At 2.62% selection, the lookup took 29% of the
+original replay time with GCC on shuffled records. Grouping those same records
+by type within blocks of 128 raised that ratio to 62%. With Clang the ratios
+were 40% and 81%. Every pass covered exactly 131,072 frames and 4,718,592 bytes.
+
+These are paired throughput measurements on a noisy Linux VM. The experimental
+generators live under `research/`. The shipped decoder is unchanged.
+
+[See all four strategies and the compiler control](research/itch-comparison/dispatch/README.md) ·
+[Inspect the assembly](research/itch-comparison/dispatch/README.md#what-the-compilers-did) ·
+[Reproduce the experiment](research/itch-comparison/dispatch/README.md#reproduce-the-linux-pilot)
 
 ## From schema to decoded events
 
-Run the self-contained showcase with a C++20 compiler, CMake, and Ninja:
+With a C++20 compiler, CMake and Ninja installed, run the self-contained demo.
 
 ```sh
 make demo
@@ -31,7 +44,10 @@ make demo
 
 ![FeedForge synthetic order-event demo](assets/feedforge-demo.gif)
 
-The path is concrete: the audited
+<details>
+<summary>See the generated header, demo output and compiler stages</summary>
+
+The audited
 [`totalview_itch_5_0.toml`](schemas/nasdaq/totalview_itch_5_0.toml) schema and
 [`order_events.toml`](pipelines/order_events.toml) projection produce the
 committed
@@ -42,7 +58,7 @@ C++20 header, which
 The demo replays an embedded, format-valid synthetic BinaryFILE session. It
 contains no captured or licensed exchange data. The projection selects three
 order events from four input frames; the generated decoder validates and skips
-the unselected system event before delivering typed C++ values:
+the unselected system event before delivering typed C++ values.
 
 ```text
 FeedForge synthetic order-event showcase
@@ -71,6 +87,8 @@ flowchart LR
     Sink --> Output[Decoded values and replay summary]
 ```
 
+</details>
+
 ## What does specialization buy?
 
 With an inlined consumer that reads four fields from three message types,
@@ -93,12 +111,12 @@ in the same order. Two workloads exercise different selectivity.
 The messages and their order are synthetic. The optional C++23 study tools
 are separate from the C++20 runtime and release benchmarks.
 
-## Archived optimization results
+### Archived optimization results
 
 The generated decoder contains four retained structural optimizations evaluated
 under the archived benchmark contract 1.0.0. On one recorded Apple M4 Max and
 AppleClang configuration, all three predeclared synthetic targets cleared their
-5% median and 3% uncertainty-adjusted acceptance thresholds:
+5% median and 3% uncertainty-adjusted acceptance thresholds.
 
 | Predeclared target | Median reduction in ns/message |
 |---|---:|
@@ -113,7 +131,7 @@ environment limits, content IDs, and the redacted holdout conclusion.
 
 ## Scope
 
-FeedForge 1.0 provides:
+FeedForge 1.0 includes the following components.
 
 - a header-only C++20 runtime exposed as `FeedForge::runtime`;
 - a C++23 host compiler exposed as `FeedForge::compiler`;
@@ -265,6 +283,8 @@ certification, or production-trading guarantees.
 
 ## Documentation
 
+- [Dispatch experiments and selectivity sweep](research/itch-comparison/dispatch/README.md)
+- [Comparing open-source ITCH decoders](research/itch-comparison/README.md)
 - [Architecture](docs/architecture.md)
 - [Compatibility](docs/compatibility.md)
 - [Compiler CLI](docs/compiler-cli.md)

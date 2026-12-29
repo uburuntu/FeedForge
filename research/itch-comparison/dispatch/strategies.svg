@@ -1,0 +1,746 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1020" viewBox="0 0 1280 1020" role="img" aria-labelledby="t d">
+<title id="t">All dispatch strategies against the original switch</title><desc id="d">Paired time ratio. Teal is faster, amber is slower. Each cell compares the same input and compiler.</desc>
+<rect width="1280" height="1020" rx="18" fill="#0e1d2e"/>
+<text x="47" y="57" font-size="32" font-weight="700" font-family="Arial,Helvetica,sans-serif" text-anchor="start" fill="#f1f6fe">All dispatch strategies against the original switch</text>
+<text x="47" y="92" font-size="20" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="start" fill="#a5bdd3">Paired time ratio. Teal is faster, amber is slower. Each cell compares the same input and compiler.</text>
+<text x="225" y="146" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif" text-anchor="start" fill="#f1f6fe">GCC 14.2</text>
+<text x="285" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">Table</text>
+<text x="410" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">Unified</text>
+<text x="535" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">A/D first</text>
+<text x="660" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">No JT</text>
+<text x="745" y="146" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif" text-anchor="start" fill="#f1f6fe">Clang 19.1</text>
+<text x="805" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">Table</text>
+<text x="930" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">Unified</text>
+<text x="1055" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">A/D first</text>
+<text x="1180" y="182" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#a5bdd3">No JT</text>
+<text x="45" y="182" font-size="15" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="start" fill="#66edc9">SHUFFLED</text>
+<text x="202" y="214" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">0%</text>
+<g><title>3.099 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.27×</text>
+</g>
+<g><title>3.238 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="410" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.27×</text>
+</g>
+<g><title>10.152 ns/frame · 7 of 10 pairs faster</title>
+<rect x="475" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.087"/>
+<text x="535" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.90×</text>
+</g>
+<g><title>10.528 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.089"/>
+<text x="660" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.89×</text>
+</g>
+<g><title>3.481 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="805" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.36×</text>
+</g>
+<g><title>3.405 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="930" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.34×</text>
+</g>
+<g><title>9.717 ns/frame · 5 of 10 pairs faster</title>
+<rect x="995" y="192" width="121" height="29" rx="3" fill="#ffc471" opacity="0.047"/>
+<text x="1055" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.00×</text>
+</g>
+<g><title>8.702 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="192" width="121" height="29" rx="3" fill="#66edc9" opacity="0.072"/>
+<text x="1180" y="213" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.93×</text>
+</g>
+<text x="202" y="246" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">1%</text>
+<g><title>3.586 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.30×</text>
+</g>
+<g><title>3.640 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="410" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.30×</text>
+</g>
+<g><title>10.974 ns/frame · 9 of 10 pairs faster</title>
+<rect x="475" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.069"/>
+<text x="535" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.94×</text>
+</g>
+<g><title>11.093 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.067"/>
+<text x="660" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.94×</text>
+</g>
+<g><title>3.612 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="805" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.37×</text>
+</g>
+<g><title>3.649 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.403"/>
+<text x="930" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.39×</text>
+</g>
+<g><title>11.152 ns/frame · 3 of 10 pairs faster</title>
+<rect x="995" y="224" width="121" height="29" rx="3" fill="#ffc471" opacity="0.059"/>
+<text x="1055" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>9.221 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="224" width="121" height="29" rx="3" fill="#66edc9" opacity="0.064"/>
+<text x="1180" y="245" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.95×</text>
+</g>
+<text x="202" y="278" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">2.62%</text>
+<g><title>3.408 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.29×</text>
+</g>
+<g><title>3.817 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="410" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.32×</text>
+</g>
+<g><title>11.359 ns/frame · 8 of 10 pairs faster</title>
+<rect x="475" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.062"/>
+<text x="535" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.95×</text>
+</g>
+<g><title>10.465 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.060"/>
+<text x="660" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<g><title>3.939 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.392"/>
+<text x="805" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.40×</text>
+</g>
+<g><title>3.970 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="930" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.35×</text>
+</g>
+<g><title>9.953 ns/frame · 7 of 10 pairs faster</title>
+<rect x="995" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.062"/>
+<text x="1055" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<g><title>9.530 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="256" width="121" height="29" rx="3" fill="#66edc9" opacity="0.077"/>
+<text x="1180" y="277" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.92×</text>
+</g>
+<text x="202" y="310" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">10%</text>
+<g><title>4.056 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.37×</text>
+</g>
+<g><title>4.515 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.380"/>
+<text x="410" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.41×</text>
+</g>
+<g><title>10.814 ns/frame · 5 of 10 pairs faster</title>
+<rect x="475" y="288" width="121" height="29" rx="3" fill="#ffc471" opacity="0.049"/>
+<text x="535" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.01×</text>
+</g>
+<g><title>11.638 ns/frame · 3 of 10 pairs faster</title>
+<rect x="600" y="288" width="121" height="29" rx="3" fill="#ffc471" opacity="0.052"/>
+<text x="660" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>4.825 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.350"/>
+<text x="805" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.44×</text>
+</g>
+<g><title>4.930 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.339"/>
+<text x="930" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.46×</text>
+</g>
+<g><title>11.448 ns/frame · 7 of 10 pairs faster</title>
+<rect x="995" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.054"/>
+<text x="1055" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.98×</text>
+</g>
+<g><title>9.551 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="288" width="121" height="29" rx="3" fill="#66edc9" opacity="0.098"/>
+<text x="1180" y="309" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.87×</text>
+</g>
+<text x="202" y="342" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">25%</text>
+<g><title>5.739 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.285"/>
+<text x="285" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.53×</text>
+</g>
+<g><title>6.505 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.259"/>
+<text x="410" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.56×</text>
+</g>
+<g><title>11.245 ns/frame · 6 of 10 pairs faster</title>
+<rect x="475" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.058"/>
+<text x="535" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.97×</text>
+</g>
+<g><title>11.864 ns/frame · 4 of 10 pairs faster</title>
+<rect x="600" y="320" width="121" height="29" rx="3" fill="#ffc471" opacity="0.058"/>
+<text x="660" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>7.592 ns/frame · 9 of 10 pairs faster</title>
+<rect x="745" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.227"/>
+<text x="805" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.62×</text>
+</g>
+<g><title>7.506 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.243"/>
+<text x="930" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.59×</text>
+</g>
+<g><title>12.546 ns/frame · 5 of 10 pairs faster</title>
+<rect x="995" y="320" width="121" height="29" rx="3" fill="#66edc9" opacity="0.057"/>
+<text x="1055" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.97×</text>
+</g>
+<g><title>13.302 ns/frame · 4 of 10 pairs faster</title>
+<rect x="1120" y="320" width="121" height="29" rx="3" fill="#ffc471" opacity="0.056"/>
+<text x="1180" y="341" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.03×</text>
+</g>
+<text x="202" y="374" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">50%</text>
+<g><title>9.648 ns/frame · 9 of 10 pairs faster</title>
+<rect x="225" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.151"/>
+<text x="285" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.75×</text>
+</g>
+<g><title>9.493 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.156"/>
+<text x="410" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.74×</text>
+</g>
+<g><title>11.990 ns/frame · 5 of 10 pairs faster</title>
+<rect x="475" y="352" width="121" height="29" rx="3" fill="#ffc471" opacity="0.050"/>
+<text x="535" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.01×</text>
+</g>
+<g><title>12.136 ns/frame · 5 of 10 pairs faster</title>
+<rect x="600" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.048"/>
+<text x="660" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<g><title>11.273 ns/frame · 9 of 10 pairs faster</title>
+<rect x="745" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.141"/>
+<text x="805" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.78×</text>
+</g>
+<g><title>12.206 ns/frame · 9 of 10 pairs faster</title>
+<rect x="870" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.114"/>
+<text x="930" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.83×</text>
+</g>
+<g><title>16.085 ns/frame · 3 of 10 pairs faster</title>
+<rect x="995" y="352" width="121" height="29" rx="3" fill="#ffc471" opacity="0.054"/>
+<text x="1055" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>13.845 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="352" width="121" height="29" rx="3" fill="#66edc9" opacity="0.071"/>
+<text x="1180" y="373" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.93×</text>
+</g>
+<text x="202" y="406" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">75%</text>
+<g><title>10.594 ns/frame · 7 of 10 pairs faster</title>
+<rect x="225" y="384" width="121" height="29" rx="3" fill="#66edc9" opacity="0.105"/>
+<text x="285" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.85×</text>
+</g>
+<g><title>12.786 ns/frame · 4 of 10 pairs faster</title>
+<rect x="350" y="384" width="121" height="29" rx="3" fill="#ffc471" opacity="0.084"/>
+<text x="410" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.11×</text>
+</g>
+<g><title>10.845 ns/frame · 6 of 10 pairs faster</title>
+<rect x="475" y="384" width="121" height="29" rx="3" fill="#66edc9" opacity="0.061"/>
+<text x="535" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<g><title>12.399 ns/frame · 4 of 10 pairs faster</title>
+<rect x="600" y="384" width="121" height="29" rx="3" fill="#ffc471" opacity="0.062"/>
+<text x="660" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.05×</text>
+</g>
+<g><title>13.864 ns/frame · 6 of 10 pairs faster</title>
+<rect x="745" y="384" width="121" height="29" rx="3" fill="#66edc9" opacity="0.061"/>
+<text x="805" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<g><title>11.672 ns/frame · 8 of 10 pairs faster</title>
+<rect x="870" y="384" width="121" height="29" rx="3" fill="#66edc9" opacity="0.098"/>
+<text x="930" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.87×</text>
+</g>
+<g><title>14.427 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="384" width="121" height="29" rx="3" fill="#ffc471" opacity="0.071"/>
+<text x="1055" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.07×</text>
+</g>
+<g><title>12.867 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="384" width="121" height="29" rx="3" fill="#66edc9" opacity="0.078"/>
+<text x="1180" y="405" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.92×</text>
+</g>
+<text x="202" y="438" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">98.41%</text>
+<g><title>8.974 ns/frame · 2 of 10 pairs faster</title>
+<rect x="225" y="416" width="121" height="29" rx="3" fill="#ffc471" opacity="0.052"/>
+<text x="285" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>9.472 ns/frame · 5 of 10 pairs faster</title>
+<rect x="350" y="416" width="121" height="29" rx="3" fill="#66edc9" opacity="0.049"/>
+<text x="410" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<g><title>10.161 ns/frame · 2 of 10 pairs faster</title>
+<rect x="475" y="416" width="121" height="29" rx="3" fill="#ffc471" opacity="0.061"/>
+<text x="535" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>9.995 ns/frame · 3 of 10 pairs faster</title>
+<rect x="600" y="416" width="121" height="29" rx="3" fill="#ffc471" opacity="0.078"/>
+<text x="660" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.09×</text>
+</g>
+<g><title>13.287 ns/frame · 7 of 10 pairs faster</title>
+<rect x="745" y="416" width="121" height="29" rx="3" fill="#66edc9" opacity="0.076"/>
+<text x="805" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.92×</text>
+</g>
+<g><title>12.863 ns/frame · 8 of 10 pairs faster</title>
+<rect x="870" y="416" width="121" height="29" rx="3" fill="#66edc9" opacity="0.091"/>
+<text x="930" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.88×</text>
+</g>
+<g><title>14.790 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="416" width="121" height="29" rx="3" fill="#ffc471" opacity="0.066"/>
+<text x="1055" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.06×</text>
+</g>
+<g><title>13.236 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="416" width="121" height="29" rx="3" fill="#66edc9" opacity="0.072"/>
+<text x="1180" y="437" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.93×</text>
+</g>
+<text x="202" y="470" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">100%</text>
+<g><title>9.407 ns/frame · 6 of 10 pairs faster</title>
+<rect x="225" y="448" width="121" height="29" rx="3" fill="#66edc9" opacity="0.047"/>
+<text x="285" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<g><title>9.991 ns/frame · 2 of 10 pairs faster</title>
+<rect x="350" y="448" width="121" height="29" rx="3" fill="#ffc471" opacity="0.081"/>
+<text x="410" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.10×</text>
+</g>
+<g><title>9.204 ns/frame · 4 of 10 pairs faster</title>
+<rect x="475" y="448" width="121" height="29" rx="3" fill="#ffc471" opacity="0.060"/>
+<text x="535" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>9.284 ns/frame · 6 of 10 pairs faster</title>
+<rect x="600" y="448" width="121" height="29" rx="3" fill="#66edc9" opacity="0.047"/>
+<text x="660" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<g><title>12.677 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="448" width="121" height="29" rx="3" fill="#66edc9" opacity="0.069"/>
+<text x="805" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.94×</text>
+</g>
+<g><title>11.987 ns/frame · 9 of 10 pairs faster</title>
+<rect x="870" y="448" width="121" height="29" rx="3" fill="#66edc9" opacity="0.109"/>
+<text x="930" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.84×</text>
+</g>
+<g><title>13.097 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="448" width="121" height="29" rx="3" fill="#ffc471" opacity="0.052"/>
+<text x="1055" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>13.287 ns/frame · 6 of 10 pairs faster</title>
+<rect x="1120" y="448" width="121" height="29" rx="3" fill="#66edc9" opacity="0.056"/>
+<text x="1180" y="469" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.97×</text>
+</g>
+<text x="45" y="504" font-size="15" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="start" fill="#66edc9">GROUPED</text>
+<text x="202" y="536" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">0%</text>
+<g><title>3.310 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.219"/>
+<text x="285" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.63×</text>
+</g>
+<g><title>3.750 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.174"/>
+<text x="410" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.71×</text>
+</g>
+<g><title>4.134 ns/frame · 10 of 10 pairs faster</title>
+<rect x="475" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.135"/>
+<text x="535" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.79×</text>
+</g>
+<g><title>4.780 ns/frame · 6 of 10 pairs faster</title>
+<rect x="600" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.078"/>
+<text x="660" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.92×</text>
+</g>
+<g><title>3.658 ns/frame · 9 of 10 pairs faster</title>
+<rect x="745" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.145"/>
+<text x="805" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.77×</text>
+</g>
+<g><title>3.400 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.172"/>
+<text x="930" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.71×</text>
+</g>
+<g><title>4.448 ns/frame · 5 of 10 pairs faster</title>
+<rect x="995" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.046"/>
+<text x="1055" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.00×</text>
+</g>
+<g><title>3.502 ns/frame · 10 of 10 pairs faster</title>
+<rect x="1120" y="514" width="121" height="29" rx="3" fill="#66edc9" opacity="0.158"/>
+<text x="1180" y="535" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.74×</text>
+</g>
+<text x="202" y="568" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">1%</text>
+<g><title>3.268 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.270"/>
+<text x="285" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.55×</text>
+</g>
+<g><title>3.340 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.213"/>
+<text x="410" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.64×</text>
+</g>
+<g><title>4.439 ns/frame · 9 of 10 pairs faster</title>
+<rect x="475" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.105"/>
+<text x="535" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.85×</text>
+</g>
+<g><title>5.253 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.091"/>
+<text x="660" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.89×</text>
+</g>
+<g><title>3.528 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.141"/>
+<text x="805" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.77×</text>
+</g>
+<g><title>3.549 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.150"/>
+<text x="930" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.76×</text>
+</g>
+<g><title>4.521 ns/frame · 6 of 10 pairs faster</title>
+<rect x="995" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.049"/>
+<text x="1055" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<g><title>3.838 ns/frame · 10 of 10 pairs faster</title>
+<rect x="1120" y="546" width="121" height="29" rx="3" fill="#66edc9" opacity="0.103"/>
+<text x="1180" y="567" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.86×</text>
+</g>
+<text x="202" y="600" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">2.62%</text>
+<g><title>3.468 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.222"/>
+<text x="285" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.62×</text>
+</g>
+<g><title>3.642 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.209"/>
+<text x="410" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.65×</text>
+</g>
+<g><title>4.327 ns/frame · 10 of 10 pairs faster</title>
+<rect x="475" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.154"/>
+<text x="535" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.75×</text>
+</g>
+<g><title>5.323 ns/frame · 6 of 10 pairs faster</title>
+<rect x="600" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.051"/>
+<text x="660" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.98×</text>
+</g>
+<g><title>3.759 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.126"/>
+<text x="805" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.81×</text>
+</g>
+<g><title>3.925 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.116"/>
+<text x="930" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.83×</text>
+</g>
+<g><title>5.034 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="578" width="121" height="29" rx="3" fill="#ffc471" opacity="0.085"/>
+<text x="1055" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.11×</text>
+</g>
+<g><title>3.772 ns/frame · 9 of 10 pairs faster</title>
+<rect x="1120" y="578" width="121" height="29" rx="3" fill="#66edc9" opacity="0.136"/>
+<text x="1180" y="599" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.78×</text>
+</g>
+<text x="202" y="632" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">10%</text>
+<g><title>4.198 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.197"/>
+<text x="285" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.67×</text>
+</g>
+<g><title>3.865 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.202"/>
+<text x="410" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.66×</text>
+</g>
+<g><title>5.207 ns/frame · 9 of 10 pairs faster</title>
+<rect x="475" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.128"/>
+<text x="535" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.80×</text>
+</g>
+<g><title>5.619 ns/frame · 8 of 10 pairs faster</title>
+<rect x="600" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.068"/>
+<text x="660" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.94×</text>
+</g>
+<g><title>4.345 ns/frame · 8 of 10 pairs faster</title>
+<rect x="745" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.120"/>
+<text x="805" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.82×</text>
+</g>
+<g><title>4.697 ns/frame · 6 of 10 pairs faster</title>
+<rect x="870" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.086"/>
+<text x="930" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.90×</text>
+</g>
+<g><title>4.922 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="610" width="121" height="29" rx="3" fill="#ffc471" opacity="0.051"/>
+<text x="1055" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>4.715 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="610" width="121" height="29" rx="3" fill="#66edc9" opacity="0.082"/>
+<text x="1180" y="631" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.91×</text>
+</g>
+<text x="202" y="664" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">25%</text>
+<g><title>3.669 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.187"/>
+<text x="285" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.68×</text>
+</g>
+<g><title>4.115 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.166"/>
+<text x="410" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.72×</text>
+</g>
+<g><title>4.820 ns/frame · 9 of 10 pairs faster</title>
+<rect x="475" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.109"/>
+<text x="535" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.84×</text>
+</g>
+<g><title>5.386 ns/frame · 6 of 10 pairs faster</title>
+<rect x="600" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.065"/>
+<text x="660" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.95×</text>
+</g>
+<g><title>5.475 ns/frame · 6 of 10 pairs faster</title>
+<rect x="745" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.065"/>
+<text x="805" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.95×</text>
+</g>
+<g><title>5.980 ns/frame · 5 of 10 pairs faster</title>
+<rect x="870" y="642" width="121" height="29" rx="3" fill="#ffc471" opacity="0.048"/>
+<text x="930" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.01×</text>
+</g>
+<g><title>6.090 ns/frame · 2 of 10 pairs faster</title>
+<rect x="995" y="642" width="121" height="29" rx="3" fill="#ffc471" opacity="0.072"/>
+<text x="1055" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.08×</text>
+</g>
+<g><title>5.411 ns/frame · 5 of 10 pairs faster</title>
+<rect x="1120" y="642" width="121" height="29" rx="3" fill="#66edc9" opacity="0.059"/>
+<text x="1180" y="663" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<text x="202" y="696" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">50%</text>
+<g><title>4.195 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="674" width="121" height="29" rx="3" fill="#66edc9" opacity="0.174"/>
+<text x="285" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.71×</text>
+</g>
+<g><title>4.430 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="674" width="121" height="29" rx="3" fill="#66edc9" opacity="0.137"/>
+<text x="410" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.78×</text>
+</g>
+<g><title>4.912 ns/frame · 8 of 10 pairs faster</title>
+<rect x="475" y="674" width="121" height="29" rx="3" fill="#66edc9" opacity="0.129"/>
+<text x="535" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.80×</text>
+</g>
+<g><title>5.588 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="674" width="121" height="29" rx="3" fill="#66edc9" opacity="0.066"/>
+<text x="660" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.95×</text>
+</g>
+<g><title>8.194 ns/frame · 4 of 10 pairs faster</title>
+<rect x="745" y="674" width="121" height="29" rx="3" fill="#ffc471" opacity="0.050"/>
+<text x="805" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.01×</text>
+</g>
+<g><title>9.089 ns/frame · 0 of 10 pairs faster</title>
+<rect x="870" y="674" width="121" height="29" rx="3" fill="#ffc471" opacity="0.097"/>
+<text x="930" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.15×</text>
+</g>
+<g><title>7.150 ns/frame · 5 of 10 pairs faster</title>
+<rect x="995" y="674" width="121" height="29" rx="3" fill="#66edc9" opacity="0.051"/>
+<text x="1055" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.98×</text>
+</g>
+<g><title>7.803 ns/frame · 4 of 10 pairs faster</title>
+<rect x="1120" y="674" width="121" height="29" rx="3" fill="#ffc471" opacity="0.062"/>
+<text x="1180" y="695" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.05×</text>
+</g>
+<text x="202" y="728" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">75%</text>
+<g><title>4.682 ns/frame · 9 of 10 pairs faster</title>
+<rect x="225" y="706" width="121" height="29" rx="3" fill="#66edc9" opacity="0.091"/>
+<text x="285" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.88×</text>
+</g>
+<g><title>5.034 ns/frame · 6 of 10 pairs faster</title>
+<rect x="350" y="706" width="121" height="29" rx="3" fill="#66edc9" opacity="0.091"/>
+<text x="410" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.89×</text>
+</g>
+<g><title>5.305 ns/frame · 6 of 10 pairs faster</title>
+<rect x="475" y="706" width="121" height="29" rx="3" fill="#66edc9" opacity="0.054"/>
+<text x="535" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.98×</text>
+</g>
+<g><title>5.530 ns/frame · 4 of 10 pairs faster</title>
+<rect x="600" y="706" width="121" height="29" rx="3" fill="#ffc471" opacity="0.054"/>
+<text x="660" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>9.644 ns/frame · 5 of 10 pairs faster</title>
+<rect x="745" y="706" width="121" height="29" rx="3" fill="#ffc471" opacity="0.054"/>
+<text x="805" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.03×</text>
+</g>
+<g><title>10.677 ns/frame · 2 of 10 pairs faster</title>
+<rect x="870" y="706" width="121" height="29" rx="3" fill="#ffc471" opacity="0.081"/>
+<text x="930" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.10×</text>
+</g>
+<g><title>9.188 ns/frame · 3 of 10 pairs faster</title>
+<rect x="995" y="706" width="121" height="29" rx="3" fill="#ffc471" opacity="0.059"/>
+<text x="1055" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>9.380 ns/frame · 4 of 10 pairs faster</title>
+<rect x="1120" y="706" width="121" height="29" rx="3" fill="#ffc471" opacity="0.066"/>
+<text x="1180" y="727" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.06×</text>
+</g>
+<text x="202" y="760" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">98.41%</text>
+<g><title>4.679 ns/frame · 4 of 10 pairs faster</title>
+<rect x="225" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.052"/>
+<text x="285" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>5.152 ns/frame · 3 of 10 pairs faster</title>
+<rect x="350" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.062"/>
+<text x="410" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.05×</text>
+</g>
+<g><title>4.888 ns/frame · 3 of 10 pairs faster</title>
+<rect x="475" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.051"/>
+<text x="535" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>5.192 ns/frame · 3 of 10 pairs faster</title>
+<rect x="600" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.073"/>
+<text x="660" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.08×</text>
+</g>
+<g><title>11.182 ns/frame · 4 of 10 pairs faster</title>
+<rect x="745" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.054"/>
+<text x="805" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.03×</text>
+</g>
+<g><title>13.462 ns/frame · 0 of 10 pairs faster</title>
+<rect x="870" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.117"/>
+<text x="930" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.21×</text>
+</g>
+<g><title>10.510 ns/frame · 4 of 10 pairs faster</title>
+<rect x="995" y="738" width="121" height="29" rx="3" fill="#ffc471" opacity="0.054"/>
+<text x="1055" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>10.388 ns/frame · 6 of 10 pairs faster</title>
+<rect x="1120" y="738" width="121" height="29" rx="3" fill="#66edc9" opacity="0.062"/>
+<text x="1180" y="759" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<text x="202" y="792" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">100%</text>
+<g><title>4.509 ns/frame · 5 of 10 pairs faster</title>
+<rect x="225" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.045"/>
+<text x="285" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.00×</text>
+</g>
+<g><title>4.918 ns/frame · 1 of 10 pairs faster</title>
+<rect x="350" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.071"/>
+<text x="410" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.07×</text>
+</g>
+<g><title>4.772 ns/frame · 1 of 10 pairs faster</title>
+<rect x="475" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.091"/>
+<text x="535" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.13×</text>
+</g>
+<g><title>4.804 ns/frame · 3 of 10 pairs faster</title>
+<rect x="600" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.058"/>
+<text x="660" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>10.598 ns/frame · 4 of 10 pairs faster</title>
+<rect x="745" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.047"/>
+<text x="805" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.01×</text>
+</g>
+<g><title>12.060 ns/frame · 2 of 10 pairs faster</title>
+<rect x="870" y="770" width="121" height="29" rx="3" fill="#ffc471" opacity="0.106"/>
+<text x="930" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.18×</text>
+</g>
+<g><title>9.392 ns/frame · 8 of 10 pairs faster</title>
+<rect x="995" y="770" width="121" height="29" rx="3" fill="#66edc9" opacity="0.080"/>
+<text x="1055" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.91×</text>
+</g>
+<g><title>10.143 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="770" width="121" height="29" rx="3" fill="#66edc9" opacity="0.048"/>
+<text x="1180" y="791" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.99×</text>
+</g>
+<text x="45" y="826" font-size="15" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="start" fill="#66edc9">CONTROL</text>
+<text x="202" y="858" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">Dec matches</text>
+<g><title>3.476 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.36×</text>
+</g>
+<g><title>3.682 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="410" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.36×</text>
+</g>
+<g><title>8.659 ns/frame · 10 of 10 pairs faster</title>
+<rect x="475" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.104"/>
+<text x="535" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.85×</text>
+</g>
+<g><title>9.560 ns/frame · 7 of 10 pairs faster</title>
+<rect x="600" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.057"/>
+<text x="660" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.97×</text>
+</g>
+<g><title>3.890 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.376"/>
+<text x="805" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.41×</text>
+</g>
+<g><title>3.747 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.363"/>
+<text x="930" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.43×</text>
+</g>
+<g><title>8.815 ns/frame · 5 of 10 pairs faster</title>
+<rect x="995" y="836" width="121" height="29" rx="3" fill="#ffc471" opacity="0.055"/>
+<text x="1055" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.03×</text>
+</g>
+<g><title>7.914 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="836" width="121" height="29" rx="3" fill="#66edc9" opacity="0.082"/>
+<text x="1180" y="857" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.91×</text>
+</g>
+<text x="202" y="890" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">Dec orders</text>
+<g><title>12.239 ns/frame · 3 of 10 pairs faster</title>
+<rect x="225" y="868" width="121" height="29" rx="3" fill="#ffc471" opacity="0.059"/>
+<text x="285" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.04×</text>
+</g>
+<g><title>13.164 ns/frame · 3 of 10 pairs faster</title>
+<rect x="350" y="868" width="121" height="29" rx="3" fill="#ffc471" opacity="0.078"/>
+<text x="410" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.09×</text>
+</g>
+<g><title>11.290 ns/frame · 8 of 10 pairs faster</title>
+<rect x="475" y="868" width="121" height="29" rx="3" fill="#66edc9" opacity="0.091"/>
+<text x="535" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.89×</text>
+</g>
+<g><title>10.990 ns/frame · 8 of 10 pairs faster</title>
+<rect x="600" y="868" width="121" height="29" rx="3" fill="#66edc9" opacity="0.094"/>
+<text x="660" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.88×</text>
+</g>
+<g><title>13.246 ns/frame · 7 of 10 pairs faster</title>
+<rect x="745" y="868" width="121" height="29" rx="3" fill="#66edc9" opacity="0.094"/>
+<text x="805" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.88×</text>
+</g>
+<g><title>15.537 ns/frame · 3 of 10 pairs faster</title>
+<rect x="870" y="868" width="121" height="29" rx="3" fill="#ffc471" opacity="0.090"/>
+<text x="930" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.13×</text>
+</g>
+<g><title>14.111 ns/frame · 6 of 10 pairs faster</title>
+<rect x="995" y="868" width="121" height="29" rx="3" fill="#66edc9" opacity="0.060"/>
+<text x="1055" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.96×</text>
+</g>
+<g><title>12.386 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="868" width="121" height="29" rx="3" fill="#66edc9" opacity="0.101"/>
+<text x="1180" y="889" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.86×</text>
+</g>
+<text x="202" y="922" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">Aug matches</text>
+<g><title>3.550 ns/frame · 10 of 10 pairs faster</title>
+<rect x="225" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="285" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.37×</text>
+</g>
+<g><title>3.589 ns/frame · 10 of 10 pairs faster</title>
+<rect x="350" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.409"/>
+<text x="410" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.36×</text>
+</g>
+<g><title>8.336 ns/frame · 9 of 10 pairs faster</title>
+<rect x="475" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.109"/>
+<text x="535" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.84×</text>
+</g>
+<g><title>10.180 ns/frame · 4 of 10 pairs faster</title>
+<rect x="600" y="900" width="121" height="29" rx="3" fill="#ffc471" opacity="0.067"/>
+<text x="660" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.06×</text>
+</g>
+<g><title>4.354 ns/frame · 10 of 10 pairs faster</title>
+<rect x="745" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.345"/>
+<text x="805" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.45×</text>
+</g>
+<g><title>4.234 ns/frame · 10 of 10 pairs faster</title>
+<rect x="870" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.338"/>
+<text x="930" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.46×</text>
+</g>
+<g><title>10.135 ns/frame · 2 of 10 pairs faster</title>
+<rect x="995" y="900" width="121" height="29" rx="3" fill="#ffc471" opacity="0.062"/>
+<text x="1055" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.05×</text>
+</g>
+<g><title>8.140 ns/frame · 8 of 10 pairs faster</title>
+<rect x="1120" y="900" width="121" height="29" rx="3" fill="#66edc9" opacity="0.084"/>
+<text x="1180" y="921" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.90×</text>
+</g>
+<text x="202" y="954" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="end" fill="#f1f6fe">Aug orders</text>
+<g><title>12.598 ns/frame · 8 of 10 pairs faster</title>
+<rect x="225" y="932" width="121" height="29" rx="3" fill="#66edc9" opacity="0.052"/>
+<text x="285" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.98×</text>
+</g>
+<g><title>13.464 ns/frame · 3 of 10 pairs faster</title>
+<rect x="350" y="932" width="121" height="29" rx="3" fill="#ffc471" opacity="0.064"/>
+<text x="410" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.05×</text>
+</g>
+<g><title>11.725 ns/frame · 8 of 10 pairs faster</title>
+<rect x="475" y="932" width="121" height="29" rx="3" fill="#66edc9" opacity="0.080"/>
+<text x="535" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.91×</text>
+</g>
+<g><title>11.464 ns/frame · 9 of 10 pairs faster</title>
+<rect x="600" y="932" width="121" height="29" rx="3" fill="#66edc9" opacity="0.099"/>
+<text x="660" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.87×</text>
+</g>
+<g><title>13.518 ns/frame · 3 of 10 pairs faster</title>
+<rect x="745" y="932" width="121" height="29" rx="3" fill="#ffc471" opacity="0.055"/>
+<text x="805" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.03×</text>
+</g>
+<g><title>15.816 ns/frame · 0 of 10 pairs faster</title>
+<rect x="870" y="932" width="121" height="29" rx="3" fill="#ffc471" opacity="0.110"/>
+<text x="930" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.19×</text>
+</g>
+<g><title>14.592 ns/frame · 3 of 10 pairs faster</title>
+<rect x="995" y="932" width="121" height="29" rx="3" fill="#ffc471" opacity="0.052"/>
+<text x="1055" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">1.02×</text>
+</g>
+<g><title>12.891 ns/frame · 7 of 10 pairs faster</title>
+<rect x="1120" y="932" width="121" height="29" rx="3" fill="#66edc9" opacity="0.079"/>
+<text x="1180" y="953" font-size="18" font-weight="400" font-family="Liberation Mono,Consolas,monospace" text-anchor="middle" fill="#f1f6fe">0.91×</text>
+</g>
+<text x="46" y="998" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif" text-anchor="start" fill="#a5bdd3">Controls use synthetic 2019 frequencies. No JT disables compiler jump tables. All ratios are exploratory.</text>
+</svg>
