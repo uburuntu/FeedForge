@@ -1,0 +1,38 @@
+--- wire-order
++++ match-before-shares
+@@ -168 +168 @@
+-	movl	19(%rcx), %r11d
++	movq	23(%rcx), %r12
+@@ -171 +171 @@
+-	movq	23(%rcx), %r12
++	movl	19(%rcx), %r11d
+@@ -175 +175 @@
+-	bswap	%r11d
++	bswap	%r12
+@@ -179 +179 @@
+-	bswap	%r12
++	bswap	%r11d
+@@ -210 +210 @@
+-	movl	19(%rcx), %r11d
++	movq	23(%rcx), %r12
+@@ -213 +213 @@
+-	movq	23(%rcx), %r12
++	movl	19(%rcx), %r11d
+@@ -217 +217 @@
+-	bswap	%r11d
++	bswap	%r12
+@@ -221 +221 @@
+-	bswap	%r12
++	bswap	%r11d
+@@ -241 +241 @@
+-	movl	20(%rcx), %r11d
++	movq	36(%rcx), %r12
+@@ -244 +244 @@
+-	movq	36(%rcx), %r12
++	movl	20(%rcx), %r11d
+@@ -248 +248 @@
+-	bswap	%r11d
++	bswap	%r12
+@@ -252 +252 @@
+-	bswap	%r12
++	bswap	%r11d

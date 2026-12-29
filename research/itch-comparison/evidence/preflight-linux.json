@@ -1,0 +1,287 @@
+{
+  "kind": "correctness-only",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "os": "Linux",
+  "machine": "x86_64",
+  "flags": [
+    "-std=c++23",
+    "-O3",
+    "-DNDEBUG",
+    "-fno-lto"
+  ],
+  "sources": {
+    "ff": [
+      "uburuntu/FeedForge",
+      "1bc3877fb9a5c2c166a29360361f994fe0c1f9eb"
+    ],
+    "jump": [
+      "JumpCodeFrog/itch50-decoder",
+      "29fd32243fa63835f4ccdb9446450c4098a397ca"
+    ],
+    "book": [
+      "groovg/itch-book",
+      "b502b002abf650760b79c010b3ae3a8f82896ae8"
+    ],
+    "decimal": [
+      "groovg/fixed-decimal",
+      "a25e15801e32977df9abbea6a1819eecc9befaa9"
+    ],
+    "cpp": [
+      "bbalouki/itchcpp",
+      "8684019b7dd33cabaf0e1ba02b52bd8bc8e18f0e"
+    ]
+  },
+  "mix_frames": 1048576,
+  "cases": [
+    {
+      "case": "order8",
+      "frames": 8,
+      "order_events": 8,
+      "match_events": 3,
+      "bytes": 280,
+      "types": {
+        "A": 1,
+        "C": 1,
+        "D": 1,
+        "E": 1,
+        "F": 1,
+        "P": 1,
+        "U": 1,
+        "X": 1
+      },
+      "sha256": "aa2b7dc5c92e5561f88c64d0def9c7841220764377f38309f9aa7fc52858d830",
+      "trace_sha256": "021c3110faac7fff0c2d95382f7d93183806e93123d283266cb01ea6116090c5",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    },
+    {
+      "case": "shared22",
+      "frames": 22,
+      "order_events": 8,
+      "match_events": 3,
+      "bytes": 690,
+      "types": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1,
+        "E": 1,
+        "F": 1,
+        "H": 1,
+        "I": 1,
+        "J": 1,
+        "K": 1,
+        "L": 1,
+        "N": 1,
+        "P": 1,
+        "Q": 1,
+        "R": 1,
+        "S": 1,
+        "U": 1,
+        "V": 1,
+        "W": 1,
+        "X": 1,
+        "Y": 1,
+        "h": 1
+      },
+      "sha256": "e0a947410b9be0407e7a6ece916cfdb36af3ff6eedea3531cac16071da819fa7",
+      "trace_sha256": "021c3110faac7fff0c2d95382f7d93183806e93123d283266cb01ea6116090c5",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    },
+    {
+      "case": "coverage23",
+      "frames": 23,
+      "order_events": 8,
+      "match_events": 3,
+      "bytes": 740,
+      "types": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1,
+        "E": 1,
+        "F": 1,
+        "H": 1,
+        "I": 1,
+        "J": 1,
+        "K": 1,
+        "L": 1,
+        "N": 1,
+        "O": 1,
+        "P": 1,
+        "Q": 1,
+        "R": 1,
+        "S": 1,
+        "U": 1,
+        "V": 1,
+        "W": 1,
+        "X": 1,
+        "Y": 1,
+        "h": 1
+      },
+      "sha256": "035bf89cd78941f80e736d8f067ddfa8f52a6f75032db8af888432610cd1d76c",
+      "trace_sha256": "021c3110faac7fff0c2d95382f7d93183806e93123d283266cb01ea6116090c5",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": [
+        "jump: unknown O"
+      ]
+    },
+    {
+      "case": "2019-12-30-shuffled",
+      "frames": 1048576,
+      "order_events": 1031860,
+      "match_events": 27474,
+      "bytes": 32194986,
+      "types": {
+        "A": 457073,
+        "C": 390,
+        "D": 446208,
+        "E": 22329,
+        "F": 5798,
+        "H": 35,
+        "I": 15702,
+        "L": 839,
+        "P": 4755,
+        "Q": 70,
+        "R": 35,
+        "U": 84430,
+        "X": 10877,
+        "Y": 35
+      },
+      "sha256": "bc031c5cb4981c104059d4ba1ab8895bed3e95f3563ba92083c6e45011641423",
+      "trace_sha256": "41791ab503e5990c1bc64fb3ac4d018c883b0bd9eb57c4044c9394dc06ab3acf",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    },
+    {
+      "case": "2019-12-30-grouped",
+      "frames": 1048576,
+      "order_events": 1031860,
+      "match_events": 27474,
+      "bytes": 32194986,
+      "types": {
+        "A": 457073,
+        "C": 390,
+        "D": 446208,
+        "E": 22329,
+        "F": 5798,
+        "H": 35,
+        "I": 15702,
+        "L": 839,
+        "P": 4755,
+        "Q": 70,
+        "R": 35,
+        "U": 84430,
+        "X": 10877,
+        "Y": 35
+      },
+      "sha256": "3785f9fdb357256aedded7c5232bb4832b7d9d4fdd3c258b3d6ae0edf6a5a06f",
+      "trace_sha256": "c573f6a6de482f7ada6c4b2c04e8a1e83d0c328aa325757c4014a49ea2caa413",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    },
+    {
+      "case": "2019-08-30-shuffled",
+      "frames": 1048576,
+      "order_events": 1035130,
+      "match_events": 27616,
+      "bytes": 32104978,
+      "types": {
+        "A": 461334,
+        "C": 323,
+        "D": 449981,
+        "E": 23127,
+        "F": 4929,
+        "H": 30,
+        "I": 12577,
+        "L": 719,
+        "P": 4166,
+        "Q": 60,
+        "R": 30,
+        "U": 82455,
+        "X": 8815,
+        "Y": 30
+      },
+      "sha256": "d09df91a7b44e62b0674e79df3f75bc5a062ad2430889b468f45fe8acec752d9",
+      "trace_sha256": "a95975c12a90eb1bef3b4e04874c596f3587cd28c147e8c2cf8e6b9bce58a053",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    },
+    {
+      "case": "2019-08-30-grouped",
+      "frames": 1048576,
+      "order_events": 1035130,
+      "match_events": 27616,
+      "bytes": 32104978,
+      "types": {
+        "A": 461334,
+        "C": 323,
+        "D": 449981,
+        "E": 23127,
+        "F": 4929,
+        "H": 30,
+        "I": 12577,
+        "L": 719,
+        "P": 4166,
+        "Q": 60,
+        "R": 30,
+        "U": 82455,
+        "X": 8815,
+        "Y": 30
+      },
+      "sha256": "432444e1107af155325b14a16c2b5ac359af83e30bc9e601606b1792c758bf33",
+      "trace_sha256": "8cd98238e99ebb6e5e56b70e8f3847e758a7d6262a454d1415a0b8f7ef4bef11",
+      "pass_lanes": [
+        "ff",
+        "all",
+        "book",
+        "jump",
+        "overlay",
+        "eager"
+      ],
+      "exclusions": []
+    }
+  ]
+}

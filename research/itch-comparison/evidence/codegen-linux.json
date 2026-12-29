@@ -1,0 +1,42 @@
+{
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "target": "x86_64-linux-gnu",
+  "flags": [
+    "-std=c++23",
+    "-O3",
+    "-DNDEBUG",
+    "-fno-lto"
+  ],
+  "sources": {
+    "ff": [
+      "uburuntu/FeedForge",
+      "1bc3877fb9a5c2c166a29360361f994fe0c1f9eb"
+    ],
+    "toml": [
+      "marzer/tomlplusplus",
+      "30172438cee64926dc41fdd9c11fb3ba5b2ba9de"
+    ]
+  },
+  "results": {
+    "narrow": {
+      "header_bytes": 74107,
+      "header_sha256": "5b6d6ffab3b9c9b39df7abf69f441fb88e7ac0169ff556a983e75e79fcd06361",
+      "asm_sha256": "497669176653d6237cf75ba722b6af984c4ba4734124759332dc79c3cfbec904"
+    },
+    "wide": {
+      "header_bytes": 80082,
+      "header_sha256": "4e24bc98a2f7aad0c9cc4f0e3354085e60f9b103de4c63705f36e49a5b54777d",
+      "asm_sha256": "497669176653d6237cf75ba722b6af984c4ba4734124759332dc79c3cfbec904"
+    },
+    "reordered": {
+      "header_bytes": 74107,
+      "header_sha256": "c71040a32bb5130f3ab12c217fd262980971f59edd22041b52b2cdc8e7227907",
+      "asm_sha256": "451b4ecc9de6c2f16fa0946b50cebb78c165241343af511c1787e505ce1a7dc1"
+    }
+  },
+  "input_sha256": "191fd31ff732547c4eb559b6b029562fab75d6cd5e858bfd840d0cf7636a2aae",
+  "frames": 65536,
+  "events": 1717,
+  "checksum": 13849966782869854981,
+  "narrow_wide_assembly_identical": true
+}

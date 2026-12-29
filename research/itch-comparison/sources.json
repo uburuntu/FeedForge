@@ -1,0 +1,22 @@
+{
+  "ff": [
+    "uburuntu/FeedForge",
+    "1bc3877fb9a5c2c166a29360361f994fe0c1f9eb"
+  ],
+  "jump": [
+    "JumpCodeFrog/itch50-decoder",
+    "29fd32243fa63835f4ccdb9446450c4098a397ca"
+  ],
+  "book": [
+    "groovg/itch-book",
+    "b502b002abf650760b79c010b3ae3a8f82896ae8"
+  ],
+  "decimal": [
+    "groovg/fixed-decimal",
+    "a25e15801e32977df9abbea6a1819eecc9befaa9"
+  ],
+  "cpp": [
+    "bbalouki/itchcpp",
+    "8684019b7dd33cabaf0e1ba02b52bd8bc8e18f0e"
+  ]
+}
