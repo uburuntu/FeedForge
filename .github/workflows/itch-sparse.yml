@@ -1,0 +1,45 @@
+name: Sparse ITCH replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "research/itch-sparse/**"
+      - ".github/workflows/itch-sparse.yml"
+  pull_request:
+    paths:
+      - "research/itch-sparse/**"
+      - ".github/workflows/itch-sparse.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify sparse replay and branch evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: research/itch-sparse
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Check controls, archive validation and paired statistics
+        run: |
+          python3 -m unittest -q test_bench
+      - name: Verify three sessions and regenerate published figures
+        run: |
+          python3 publish.py
+          python3 publish.py --out results/report
+      - name: Save the standalone comparison, block data and figures
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: FeedForge-Sparse
+          path: research/itch-sparse/results/report/
+          if-no-files-found: error

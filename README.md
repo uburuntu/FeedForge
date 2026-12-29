@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Sparse matches](research/itch-sparse/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -43,6 +43,28 @@ Python 3.11+ is the only dependency for the offline report.
 ```sh
 python3 research/itch-acceleration/publish.py --out out/itch
 ```
+
+### Can we close the gap on sparse matches?
+
+On the December input, **1,021,102 of 1,048,576 frames** need validation
+but no callback. The shipped GCC build makes an indirect jump for each
+of those skips. The [experimental compiler](research/itch-sparse/skip.inc)
+generates a 256-byte table of exact skip lengths. A pointer loop checks
+runs of skippable frames and returns to the ordinary decoder at the first
+record it cannot prove safe to skip.
+
+[![The pointer loop took 0.76 to 0.84 times itch-book's time on shuffled matches across GCC, Clang and two synthetic mixes.](research/itch-sparse/figures/comparison.svg)](research/itch-sparse/README.md)
+
+In three follow-up sessions the loop beat the shipped switch in **72 of 72**
+paired trials and itch-book in **64 of 72**. Its median time per frame was
+**16–24% lower than itch-book's** across the four comparisons. GCC on August
+had one near tie, so only three passed the consistency rule. On broad orders
+the loop took **10–26% longer than the shipped switch**. It stays experimental.
+
+[Why it works and when it loses](research/itch-sparse/README.md) ·
+[Every session](research/itch-sparse/RESULTS.md) ·
+[Correctness checks](research/itch-sparse/GUARDS.md) ·
+[Build the interactive report](research/itch-sparse/README.md#verify-or-reproduce)
 
 ## From schema to decoded events
 
@@ -348,6 +370,7 @@ certification, or production-trading guarantees.
 
 ## Documentation
 
+- [Closing the sparse matches gap with a checked skip loop](research/itch-sparse/README.md)
 - [SIMD, software prefetching and the ten-path comparison](research/itch-acceleration/README.md)
 - [Timestamp decoding, memory locality and per-message timing](research/itch-performance/README.md)
 - [Dispatch experiments and selectivity sweep](research/itch-comparison/dispatch/README.md)

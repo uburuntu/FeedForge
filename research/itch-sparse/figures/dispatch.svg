@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="750" viewBox="0 0 1320 750" aria-labelledby="panel2-t panel2-d">
+<title id="panel2-t">What the processor has to dispatch</title>
+<desc id="panel2-d">December matches    /    linked replay code and Callgrind simulation    /    instruction and branch counts</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="750.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      SPARSE REPLAY   /   02</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">What the processor has to dispatch</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">December matches    /    linked replay code and Callgrind simulation    /    instruction and branch counts</text>
+<rect x="42.00" y="181.00" width="608.00" height="480.00" rx="12" fill="#112338"/>
+<text x="62.00" y="225.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">GCC 14.2</text>
+<text x="629.00" y="223.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Indirect misses / 1k frames</text>
+<text x="62.00" y="274.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Path</text>
+<text x="316.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">B code</text>
+<text x="397.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Ins/f</text>
+<text x="520.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Shuffled</text>
+<text x="628.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Grouped</text>
+<polyline points="61.00,292.00 630.00,292.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="327.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Shipped switch</text>
+<text x="316.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1077</text>
+<text x="397.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">41.6</text>
+<rect x="426.00" y="302.00" width="96.00" height="35.00" rx="4" fill="#76462f"/>
+<text x="513.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">584.77</text>
+<rect x="534.00" y="302.00" width="96.00" height="35.00" rx="4" fill="#76462f"/>
+<text x="621.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">40.70</text>
+<polyline points="61.00,349.00 630.00,349.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="384.00" fill="#ffbe7b" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">itch-book</text>
+<text x="316.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">576</text>
+<text x="397.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">31.9</text>
+<rect x="426.00" y="359.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="513.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="534.00" y="359.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="621.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="61.00,406.00 630.00,406.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="441.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Size table</text>
+<text x="316.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">845</text>
+<text x="397.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">34.8</text>
+<rect x="426.00" y="416.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="513.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="534.00" y="416.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="621.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="61.00,463.00 630.00,463.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="498.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Skip gate</text>
+<text x="316.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1124</text>
+<text x="397.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">27.1</text>
+<rect x="426.00" y="473.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="513.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="534.00" y="473.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="621.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="61.00,520.00 630.00,520.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="555.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Offset loop</text>
+<text x="316.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1160</text>
+<text x="397.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">16.6</text>
+<rect x="426.00" y="530.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="513.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.01</text>
+<rect x="534.00" y="530.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="621.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="61.00,577.00 630.00,577.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61.00" y="612.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Pointer loop</text>
+<text x="316.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1178</text>
+<text x="397.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">14.0</text>
+<rect x="426.00" y="587.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="513.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.01</text>
+<rect x="534.00" y="587.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="621.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="667.00" y="181.00" width="608.00" height="480.00" rx="12" fill="#112338"/>
+<text x="687.00" y="225.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">Clang 19.1</text>
+<text x="1254.00" y="223.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Indirect misses / 1k frames</text>
+<text x="687.00" y="274.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Path</text>
+<text x="941.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">B code</text>
+<text x="1022.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Ins/f</text>
+<text x="1145.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Shuffled</text>
+<text x="1253.00" y="274.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Grouped</text>
+<polyline points="686.00,292.00 1255.00,292.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="327.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Shipped switch</text>
+<text x="941.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1354</text>
+<text x="1022.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">36.8</text>
+<rect x="1051.00" y="302.00" width="96.00" height="35.00" rx="4" fill="#76462f"/>
+<text x="1138.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">620.68</text>
+<rect x="1159.00" y="302.00" width="96.00" height="35.00" rx="4" fill="#76462f"/>
+<text x="1246.00" y="327.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">51.82</text>
+<polyline points="686.00,349.00 1255.00,349.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="384.00" fill="#ffbe7b" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">itch-book</text>
+<text x="941.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">483</text>
+<text x="1022.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">37.0</text>
+<rect x="1051.00" y="359.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1138.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="1159.00" y="359.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1246.00" y="384.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="686.00,406.00 1255.00,406.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="441.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Size table</text>
+<text x="941.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1322</text>
+<text x="1022.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">39.4</text>
+<rect x="1051.00" y="416.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1138.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<rect x="1159.00" y="416.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1246.00" y="441.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">0.00</text>
+<polyline points="686.00,463.00 1255.00,463.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="498.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Skip gate</text>
+<text x="941.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1319</text>
+<text x="1022.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">24.8</text>
+<rect x="1051.00" y="473.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1138.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">8.11</text>
+<rect x="1159.00" y="473.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1246.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">7.27</text>
+<polyline points="686.00,520.00 1255.00,520.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="555.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Offset loop</text>
+<text x="941.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1424</text>
+<text x="1022.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">18.7</text>
+<rect x="1051.00" y="530.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1138.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">8.12</text>
+<rect x="1159.00" y="530.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1246.00" y="555.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">7.27</text>
+<polyline points="686.00,577.00 1255.00,577.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686.00" y="612.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Pointer loop</text>
+<text x="941.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">1434</text>
+<text x="1022.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">17.0</text>
+<rect x="1051.00" y="587.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1138.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">8.12</text>
+<rect x="1159.00" y="587.00" width="96.00" height="35.00" rx="4" fill="#15394a"/>
+<text x="1246.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400">7.27</text>
+<polyline points="44.00,682.00 1276.00,682.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="722.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">B code = replay symbol bytes. Ins/f = dynamic instructions per shuffled frame. Misses are modeled, hardware counters unavailable.</text>
+</svg>

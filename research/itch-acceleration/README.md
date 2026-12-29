@@ -25,6 +25,8 @@ For the lead input, both runs used the same shuffled synthetic December stream. 
 
 **The public decoder has a clear weakness on sparse traffic.** The shipped switch took longer than itch-book in every matched block on this sparse input under both compilers. Replacing fallback dispatch with a size table closed much of the gap. For Clang matches, itchcpp's lazy views led the public paths in A at 3.07 ns/frame. JumpCodeFrog led in B at 3.00 ns/frame. The eager API also constructs full variants and pays for a different callback boundary.
 
+The [sparse replay follow-up](../itch-sparse/README.md) traces the skipped frames through the linked machine code and tests three ways to avoid the indirect jump. It compares the same switch, size table and itch-book parser in three new sessions.
+
 ## Within one framed record
 
 The [generated experiment](packed/generate.py) preserves the original length checks. For orders, a 16-byte load at payload offset three covers the six-byte timestamp and the eight-byte order reference. A single `PSHUFB` reverses both fields and fills the top two timestamp bytes with zeros. Delete is the tightest case. The load ends on its last byte. For matches, the second field is the stock locate. [Masks and boundary tests](packed/METHODS.md)

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>FeedForge | Sparse ITCH replay</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:32px;background:#081423;color:#eff5ff;font:16px/1.5 system-ui,sans-serif;--dim:#b4c4da;--rule:#2b4159;--green:#66ecd0;--blue:#9dbeff;--gold:#ffbe7b}
+header,nav,.flex,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 22px;border-bottom:1px solid var(--rule)}header strong{font-size:18px}header span,small,.label{font:14px/1.5 monospace;color:var(--dim)}
+.logo{color:var(--green);font-weight:800;margin-right:10px;letter-spacing:-.08em}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 14px}
+p{max-width:86ch;color:var(--dim);margin:10px 0 20px}
+nav{justify-content:flex-start;border-bottom:1px solid var(--rule);gap:4px;margin-bottom:20px}
+button,select{font:inherit;cursor:pointer;background:#14283e;color:inherit;border-radius:7px;padding:8px 12px;border:1px solid #385069}
+nav button{border:none;border-radius:0;border-bottom:3px solid transparent;background:none;color:var(--dim);font-weight:600;padding:12px 20px}
+button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#11273a}
+button:hover,select:hover{background:#213951}*:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flex{justify-content:flex-start;background:#0f2033;border-radius:12px;padding:16px 18px;gap:14px}
+label{font-size:13px;color:var(--dim);font-weight:550}
+select{display:block;color:white;font-size:15px;font-weight:400;margin-top:5px;max-width:100%}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:26px 0 0}
+#condition{margin:5px 0 16px;font-size:15px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;border-bottom:1px solid #23384f}th{font-size:13px;color:var(--dim)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#081423;z-index:1}
+td:first-child{font-weight:550}tr.target,tr.target td:first-child{background:#172b43}
+td.track{width:19%;min-width:114px}i{display:block;height:10px;border-radius:3px}
+.rat{font:600 15px/1.4 monospace}td .blocks{display:flex;justify-content:flex-end;gap:3px}
+.blocks span{width:10px;height:16px;border-radius:2px;display:inline-block}
+.less{color:var(--green)}.more{color:var(--gold)}.same{color:var(--blue)}
+#note{font-size:14px;max-width:none;margin:13px 0 20px}
+details{border:1px solid var(--rule);border-radius:10px;margin:12px 0;padding:12px 18px}
+summary{cursor:pointer;color:var(--blue);font-weight:550}pre{max-height:400px;overflow:auto;font-size:13px}
+.actions{margin:35px 0 16px}.actions h2{margin:0}.actions button{font-size:14px}
+figure{margin:16px 0;overflow:auto}figure svg{display:block;width:100%;height:auto}figure.wide svg{min-width:1320px}
+footer{margin:32px 0;border-top:1px solid var(--rule);padding-top:16px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
+#decision{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:23px 0 8px}
+#decision article{background:#11263a;padding:14px 17px;border-left:3px solid #315878;border-radius:4px 10px 10px 4px}
+#decision strong{display:block;font-size:27px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.4}
+#decision span{font-size:14px;color:var(--dim)}
+#decision article small{display:block}
+#summary tr.focus td:first-child{color:var(--green)}
+#summary td.track{width:17%}
+#method{max-width:98ch}
+.blocks span{height:18px;width:7px}
+.blocks span:nth-child(6n){margin-right:5px}
+#code{background:#08121f;padding:15px}
+#detail{margin-top:18px}
+@media(max-width:780px){body{padding:16px}header{gap:3px}nav button{padding:10px;font-size:14px}nav{gap:3px}
+.flex{padding:12px;gap:10px}.flex label{max-width:100%}select{font-size:14px;padding:7px}td,th{padding:8px 7px;font-size:14px}
+td:first-child,th:first-child{white-space:normal;min-width:95px;max-width:125px;overflow-wrap:anywhere}
+.track{display:none}h2{font-size:21px}.actions{margin-top:20px}details{padding:12px}
+#decision{gap:6px}#decision article{padding:10px 8px}#decision strong{font-size:20px}
+#decision small,#decision span{font-size:12px}#decision strong{white-space:nowrap}small{font-size:12px}}
+</style>
+<header><strong><span class="logo">///</span> FeedForge &nbsp; / &nbsp; ITCH 5.0</strong><span id="machine"></span></header>
+<main>
+<h1>Can a checked skip beat itch-book?</h1>
+<p>Compare six replay paths on identical input. A pointer loop skips runs of unselected messages after checking their exact lengths. Every other frame goes through the original decoder.</p>
+<nav aria-label="Workload">
+<button data-group="matches">Sparse matches</button>
+<button data-group="sweep">Selection sweep</button>
+<button data-group="orders">Broad orders</button>
+<button data-group="branch">Branch simulation</button>
+</nav>
+<div class="flex" id="controls"></div>
+<section aria-live="polite">
+<div id="decision"></div>
+<h2 id="title"></h2>
+<div id="condition"></div>
+<div class="scroll" tabindex="0"><table id="summary"></table></div>
+<p id="note"></p>
+<p id="method"></p>
+</section>
+<details id="detail">
+<summary id="detailTitle">Inspect all 18 matched trials</summary>
+<div class="flex" id="choice"></div>
+<div class="scroll" tabindex="0"><table id="trials"></table></div>
+<pre id="code"></pre>
+</details>
+<div class="actions"><h2>Across compilers</h2><button id="zoom" aria-pressed="false">Enlarge figures</button></div>
+<figure data-chart="matches">@@comparison@@</figure>
+<figure data-chart="matches">@@sessions@@</figure>
+<figure data-chart="sweep orders">@@workloads@@</figure>
+<figure data-chart="branch">@@dispatch@@</figure>
+<footer>
+<strong>How to read the results</strong>
+<p>Three sessions on one shared Linux VM. Each session uses a different guest CPU, schedule and process per path. All sessions use the same binaries. The session ratio is the exponential of the median log time ratio across six pairs. The headline ratio is the median of the three session ratios. The ns/frame column gives the median of three session medians.</p>
+<p>The screening rule requires 0.95× or less in each session and at least 14 faster paired trials. Only shuffled December and August matches against itch-book were primary comparisons. The other inputs probe where the result changes. Rates are sustained in-memory throughput costs on synthetic ITCH. Network handling and per-message latency are outside this experiment.</p>
+<p id="quality"></p>
+<small id="revision"></small>
+</footer>
+</main>
+<script type="application/json" id="data">@@data@@</script>
+<script>
+const el=id=>document.getElementById(id),txt=(id,s)=>el(id).textContent=s
+const {names,versions,mixes,summary,model,cpus,revision,asm,profile,inputs}=JSON.parse(el('data').textContent)
+txt('machine',model+'  /  Linux x86-64')
+txt('revision','Collection commit '+revision.slice(0,12)+'  ·  3,024 process observations  ·  all 5 samples per trial retained')
+const dates=Object.keys(mixes).filter(k=>k.startsWith('2019'))
+const state={group:'matches',compiler:'gcc',matches:dates[0],orders:dates[0],sweep:'rate-262',branch:'shuffled',base:'book',lane:'cursor'}
+const nf=n=>n.toLocaleString('en-US'),fmt=n=>n.toFixed(3),rel=n=>fmt(n)+'×'
+const flagged=summary.runs.flatMap(run=>Object.values(run).flatMap(paths=>Object.values(paths))).reduce((n,r)=>n+r.flags.length,0)
+txt('quality',nf(flagged)+' of 3,024 processes triggered a timing warning. The five batches included a time of 3 ms or less, relative median absolute deviation above 5% or a p95–p05 span above 20% of the median. We retained all results. The trial table also shows the selected path’s relative median absolute deviation (MAD) across all six blocks of its session.')
+const color=n=>n===1?'same':n<1?'less':'more'
+const head=arr=>'<thead><tr>'+arr.map(h=>'<th '+(h==='Cost'?'class="track" ':'')+'scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'
+const card=(label,value,desc,cls='')=>'<article><small>'+label+'</small><strong class="'+cls+'">'+value+'</strong><span>'+desc+'</span></article>'
+const mid=a=>{
+ const b=[...a].sort((x,y)=>x-y)
+ return b.length%2?b[Math.floor(b.length/2)]:(b[b.length/2-1]+b[b.length/2])/2
+}
+function add(key,label,values,where='controls'){
+ const l=document.createElement('label'),s=document.createElement('select')
+ s.id=key;l.append(label,s)
+ for(const [k,v] of Object.entries(values))s.add(new Option(v,k))
+ s.value=state[key]
+ s.onchange=()=>{state[key]=s.value;draw()}
+ el(where).append(l)
+}
+function choose(group){
+ state.group=group
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group))
+ document.querySelectorAll('figure').forEach(f=>f.hidden=!f.dataset.chart.split(' ').includes(group))
+ el('controls').replaceChildren();el('choice').replaceChildren()
+ add('compiler','Compiler',versions)
+ if(group==='branch'){
+   add('branch','December sequence',{shuffled:'Shuffled',grouped:'Grouped in blocks of 128'})
+ }else{
+   const opts=Object.fromEntries(Object.entries(mixes).filter(([k])=>group==='sweep'?k.startsWith('rate-'):dates.includes(k)||(group==='matches'&&k==='flat')))
+   add(group,'Synthetic input',opts)
+   add('base','Compare with',Object.fromEntries(Object.entries(names).filter(([k])=>k!=='cursor')))
+ }
+ add('lane','Inspect path',names,'choice')
+ draw()
+}
+function branches(){
+ const rows=profile.rows.filter(r=>r.compiler===state.compiler&&r.case.endsWith(state.branch))
+ txt('title','Inside the compiled matches replay')
+ txt('condition',profile.tool+' · December · simulated counts per input frame and per 1,000 frames')
+ let body=head(['Path','Code bytes','Instr. / frame','Cond. / frame','Indirect / frame','Cond. misses / 1k','Indir. misses / 1k'])
+ for(const k of Object.keys(names)){
+   const r=rows.find(x=>x.lane===k)
+   if(!r.available){body+='<tr><td>'+names[k]+'</td><td colspan="6">No isolated symbol</td></tr>';continue}
+   const p=r.per_frame
+   body+='<tr><td>'+names[k]+'</td><td>'+r.bytes+'</td><td>'+fmt(p.Ir)+'</td><td>'+fmt(p.Bc)+'</td><td>'+fmt(p.Bi)+'</td><td>'+fmt(1000*p.Bcm)+'</td><td>'+fmt(1000*p.Bim)+'</td></tr>'
+ }
+ el('summary').innerHTML=body+'</tbody>'
+ txt('note','Code size covers the linked replay symbol. Counts include its callees. The simulator measures instruction paths and models branch prediction. Its times are excluded from the trials.')
+ txt('method','The shipped switch uses a computed jump. itch-book compiles the length switch to a data lookup. The pointer loop avoids dispatch for exact unselected records and falls back to normal decoding for every other prefix.')
+ txt('detailTitle','Inspect the linked replay assembly')
+ txt('code',asm[state.compiler+'-'+state.lane]||'No isolated replay symbol.')
+}
+function draw(){
+ const {group,compiler,base,lane}=state
+ el('decision').hidden=el('trials').hidden=group==='branch'
+ el('code').hidden=group!=='branch'
+ if(group==='branch')return branches()
+ const proj=group==='orders'?'orders':'matches',c=state[group],key=[compiler,proj,c].join('/')
+ const info=inputs[proj+'/'+c], data=summary.cursor_vs[key][base], runs=summary.runs.map(r=>r[key])
+ const delta=(data.median-1)*100
+ el('decision').innerHTML=card('Pointer loop',rel(data.median),Math.abs(delta).toFixed(1)+'% '+(delta<0?'less':'more')+' time',color(data.median))
+   +card('Faster pairs',data.faster+' / 18','vs '+names[base])
+   +card('Meets rule',data.consistent?'Yes':'No','3 sessions',data.consistent?'less':'')
+ txt('title',proj==='orders'?'Add, change, execute and trade':'Executions and non-cross trades')
+ txt('condition',nf(info.frames)+' frames · '+nf(info.events)+' emitted ('+(info.events/info.frames*100).toFixed(2)+'%) · '+nf(info.bytes)+' bytes')
+ const cost=k=>mid(runs.map(r=>r[k].ns)),peak=Math.max(...Object.keys(names).map(cost))
+ let body=head(['Path','Cost','ns/frame',...cpus.map((n,i)=>'ABC'[i]+' · CPU '+n),'Median','Faster','Matched blocks'])
+ for(const [k,name] of Object.entries(names)){
+   const times=runs.map(r=>r[k].vs[base].ratio),ratio=mid(times)
+   const pairs=runs.flatMap(r=>r[k].vs[base].pairs||r[k].times.map((n,j)=>n/r[base].times[j]))
+   const n=pairs.filter(v=>v<1).length
+   const bars=pairs.map((r,i)=>'<span style="background:currentColor" class="'+color(r)+'" title="'+'ABC'[Math.floor(i/6)]+' · block '+(i%6+1)+' · '+rel(r)+'"></span>').join('')
+   body+='<tr class="'+(k===base?'target':k==='cursor'?'focus':'')+'"><td>'+name+'</td><td class="track"><i class="'+color(ratio)+'" style="background:currentColor;width:'+100*cost(k)/peak+'%"></i></td><td>'+fmt(cost(k))+'</td>'
+     +times.map(t=>'<td>'+rel(t)+'</td>').join('')+'<td class="rat '+color(ratio)+'">'+(k===base?'Base':rel(ratio))+'</td><td>'+(k===base?'—':n+'/18')+'</td><td><div class="blocks">'+bars+'</div></td></tr>'
+ }
+ el('summary').innerHTML=body+'</tbody>'
+ el('note').innerHTML='<span class="less">■ Less time</span> &nbsp; <span class="more">■ More time</span> &nbsp; <span class="same">■ Equal</span> &nbsp; A, B and C compare each path with the selected control within a session. Every square represents one pair.'
+ txt('method',group==='sweep'?'All five inputs average 36 bytes per frame. More selected records mean more transitions back to the general decoder.':group==='orders'?'The eight-tag orders consumer selects most messages. A check dedicated to skips adds work before almost every delivered event.':c==='flat'?'All 20 skipped types are equally frequent to within one message. This stream breaks the dominance of Add and Delete.':'Grouping sorts the same records by tag within 128-frame blocks. Dates refer to historical type frequencies. All records and sequences are synthetic.')
+ txt('detailTitle','Inspect all 18 matched trials')
+ let detail=head(['Session','Block','Selected ns/frame','Control ns/frame','Time ratio','Session MAD','Flags'])
+ runs.forEach((r,i)=>r[lane].times.forEach((t,j)=>{
+   const b=r[base].times[j],flags=[r[lane].flags.includes(j+1)?'Selected':'',r[base].flags.includes(j+1)?'Control':''].filter(Boolean)
+   detail+='<tr><td>'+'ABC'[i]+' · CPU '+cpus[i]+'</td><td>'+(j+1)+'</td><td>'+fmt(t)+'</td><td>'+fmt(b)+'</td><td class="'+color(t/b)+'">'+rel(t/b)+'</td><td>'+(100*r[lane].mad).toFixed(1)+'%</td><td>'+(flags.join(' + ')||'—')+'</td></tr>'
+ }))
+ el('trials').innerHTML=detail+'</tbody>'
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>choose(b.dataset.group))
+el('zoom').onclick=function(){
+ const big=this.getAttribute('aria-pressed')!=='true'
+ this.setAttribute('aria-pressed',big);this.textContent=big?'Fit figures':'Enlarge figures'
+ document.querySelectorAll('figure').forEach(f=>f.classList.toggle('wide',big))
+}
+choose('matches')
+</script>
+</html>
