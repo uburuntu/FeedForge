@@ -6,6 +6,18 @@ import study
 
 
 class StudyTests(unittest.TestCase):
+    def test_empty_projection(self):
+        slot = (1, 1, 1, "switch")
+        row = dict(session=1, block=1, position=1, lane="switch", frames=10, events=0,
+                   bytes=360, words=[0] * 4, calibration=[[1, 6100000]], passes=1,
+                   warmups=[6100001] * 2, samples=[6100002] * 5)
+        study.validate(row, slot, study.CONFIG, allow_zero_events=True)
+        with self.assertRaises(ValueError):
+            study.validate(row, slot, study.CONFIG)
+        for bad in (-1, False, 0.0):
+            with self.assertRaises(ValueError):
+                study.validate({**row, "events": bad}, slot, study.CONFIG, allow_zero_events=True)
+
     def test_schedule(self):
         slots = list(study.schedule())
         self.assertEqual(slots, list(study.schedule()))

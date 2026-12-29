@@ -71,7 +71,7 @@ def verify_row(plan, row, slot):
     check(all(row[k] == v for k, v in fields.items()), f"{slot}: incorrect process identity")
     ref = plan["build"]["inputs"][row["case"]][row["projection"]]["reference"]
     check(all(row[k] == v for k, v in ref.items()), f"{slot}: mismatched observer")
-    validate(row, (1, *slot[-3:]), CONFIG)
+    validate(row, (1, *slot[-3:]), CONFIG, allow_zero_events=slot[1].startswith("sweep-00000-"))
 
 
 def summarize(plan, rows):

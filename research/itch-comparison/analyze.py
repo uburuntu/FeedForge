@@ -18,10 +18,13 @@ def positive(value):
     return type(value) is int and 0 < value <= MASK
 
 
-def validate(row, slot, config):
+def validate(row, slot, config, *, allow_zero_events=False):
     check(isinstance(row, dict), f"{slot} invalid row")
-    for key in ("session", "block", "position", "frames", "bytes", "events", "passes"):
+    for key in ("session", "block", "position", "frames", "bytes", "passes"):
         check(positive(row.get(key)), f"{slot} invalid {key}")
+    events = row.get("events")
+    check(type(events) is int and (positive(events) or (allow_zero_events and events == 0)),
+          f"{slot} invalid events")
     check((row["session"], row["block"], row["position"], row.get("lane")) == slot,
           f"{slot} out of schedule")
     check(row["events"] <= row["frames"], f"{slot} excess events")
