@@ -10,6 +10,8 @@ On two shuffled synthetic ITCH mixes, the loop took **16.0–24.3% less time per
 
 Each input has 1,048,576 frames. The dates refer to historical type frequencies. The bytes and order are synthetic. All paths see identical valid, marker-free data and feed the same four fields per [E, C or P event](../itch-comparison/narrow.toml) to a common consumer. This measures single-threaded throughput from memory. It includes framing, validation, dispatch and the consumer. It cannot establish per-message latency.
 
+The [adaptive dispatch follow-up](../itch-adaptive/README.md) tests whether the decoder can keep this advantage when orders dominate or the selection rate changes mid-stream.
+
 ## How well did it repeat?
 
 The numbers below compare the pointer loop's time with each baseline. **Lower is better.** A ratio of 0.840× means 16.0% less time. Each session compares six matched blocks using the exponential of the median log ratio. We report the median of the three session ratios. The [absolute times](RESULTS.md) use a separate median for each path.

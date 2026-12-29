@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Sparse matches](research/itch-sparse/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Adaptive dispatch](research/itch-adaptive/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -35,6 +35,39 @@ paths stay under `research/`. The public C++20 decoder is unchanged.
 [Full comparison and repeat](research/itch-acceleration/PEERS.md) ·
 [SIMD and software prefetching](research/itch-acceleration/README.md) ·
 [Methods and sources](research/itch-acceleration/PROTOCOL.md)
+
+### Can one decoder handle both extremes?
+
+The [sparse cursor](research/itch-sparse/README.md) checks runs of unselected
+records with a 256-byte length table. It beat itch-book on sparse matches
+but added 10–26% to replay time on broad orders. **What if the decoder
+started scanning only after the first skip?**
+
+[![Eight replay paths on the same shuffled December mix. Matches are measured against itch-book and orders against the shipped switch.](research/itch-adaptive/figures/overview.svg)](research/itch-adaptive/README.md)
+
+We tested that policy with scalar loads and the earlier
+[SSSE3 reader](research/itch-acceleration/packed/generate.py).
+**Run + SSSE3 beat itch-book in 90 of 96 shuffled match trials** and
+stayed within 5% of the sparse cursor or faster in every session. On broad
+orders it met the same margin against the shipped switch in **five of
+eight** comparisons. GCC missed three. The existing static SIMD path
+often remained faster on dense traffic.
+
+[Adaptive dispatch study](research/itch-adaptive/README.md) ·
+[Changing traffic](research/itch-adaptive/README.md#when-traffic-changes) ·
+[Full results](research/itch-adaptive/RESULTS.md) ·
+[Boundary checks](research/itch-adaptive/TRANSITION.md)
+
+Build the offline dashboard with Python 3.11+ and open
+`out/adaptive/FeedForge-Adaptive.html`. Inspect the 24 trial pairs behind
+each ratio or change the byte budget in the window simulator.
+
+```sh
+python3 research/itch-adaptive/publish.py --out out/adaptive
+```
+
+<details>
+<summary>Earlier experiments with SIMD, prefetching and sparse replay</summary>
 
 Recompute the results and open `out/itch/FeedForge-Acceleration.html` to
 compare any two paths, inspect individual trials and see the emitted instructions.
@@ -65,6 +98,8 @@ the loop took **10–26% longer than the shipped switch**. It stays experimental
 [Every session](research/itch-sparse/RESULTS.md) ·
 [Correctness checks](research/itch-sparse/GUARDS.md) ·
 [Build the interactive report](research/itch-sparse/README.md#verify-or-reproduce)
+
+</details>
 
 ## From schema to decoded events
 
@@ -370,6 +405,7 @@ certification, or production-trading guarantees.
 
 ## Documentation
 
+- [Adaptive dispatch under sparse, dense and changing traffic](research/itch-adaptive/README.md)
 - [Closing the sparse matches gap with a checked skip loop](research/itch-sparse/README.md)
 - [SIMD, software prefetching and the ten-path comparison](research/itch-acceleration/README.md)
 - [Timestamp decoding, memory locality and per-message timing](research/itch-performance/README.md)

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="800" viewBox="0 0 1320 800" aria-labelledby="panel3-t panel3-d">
+<title id="panel3-t">What if the mix changes mid-replay?</title>
+<desc id="panel3-d">Identical 131,072 records   /   50% selected   /   8 KiB decisions follow the previous window</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="800.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      ADAPTIVE DISPATCH   /   03</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">What if the mix changes mid-replay?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Identical 131,072 records   /   50% selected   /   8 KiB decisions follow the previous window</text>
+<rect x="44.00" y="186.00" width="21.00" height="14.00" rx="3" fill="#66ecd0"/>
+<text x="75.00" y="200.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Sparse mode</text>
+<rect x="242.00" y="186.00" width="21.00" height="14.00" rx="3" fill="#7097d4"/>
+<text x="273.00" y="200.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Dense mode</text>
+<text x="1275.00" y="200.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Fast skips as a share of 65,536 unselected frames</text>
+<text x="44.00" y="252.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">PHASE</text>
+<text x="270.00" y="252.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">REGIME  /  WINDOW DECISION</text>
+<text x="829.00" y="252.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">MISMATCH</text>
+<text x="1020.00" y="252.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">WINDOW SKIPS</text>
+<text x="1229.00" y="252.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">RUN SKIPS</text>
+<text x="44.00" y="296.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Sparse → dense</text>
+<text x="44.00" y="323.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">1 change</text>
+<rect x="270.00" y="282.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="270.00" y="282.00" width="202.50" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="270.00" y="306.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="270.73" y="306.00" width="202.23" height="17.00" rx="0" fill="#66ecd0"/>
+<text x="829.00" y="310.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">0.29%</text>
+<text x="1020.00" y="310.00" fill="#92b7ff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">97.05%</text>
+<text x="1229.00" y="310.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">94.85%</text>
+<polyline points="44.00,347.00 1276.00,347.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="385.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Dense → sparse</text>
+<text x="44.00" y="412.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">1 change</text>
+<rect x="270.00" y="371.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="472.50" y="371.00" width="202.50" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="270.00" y="395.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="473.69" y="395.00" width="201.31" height="17.00" rx="0" fill="#66ecd0"/>
+<text x="829.00" y="399.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">0.29%</text>
+<text x="1020.00" y="399.00" fill="#92b7ff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">96.80%</text>
+<text x="1229.00" y="399.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">94.84%</text>
+<polyline points="44.00,436.00 1276.00,436.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="474.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">4,096 per phase</text>
+<text x="44.00" y="501.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">31 changes</text>
+<rect x="270.00" y="460.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="270.00" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="295.31" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="320.62" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="345.94" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="371.25" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="396.56" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="421.88" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="447.19" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="472.50" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="497.81" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="523.12" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="548.44" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="573.75" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="599.06" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="624.38" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="649.69" y="460.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="270.00" y="484.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="270.73" y="484.00" width="12.08" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="296.20" y="484.00" width="12.03" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="321.57" y="484.00" width="11.98" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="346.96" y="484.00" width="11.98" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="372.37" y="484.00" width="12.00" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="397.79" y="484.00" width="12.02" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="423.18" y="484.00" width="11.97" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="448.51" y="484.00" width="11.95" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="473.83" y="484.00" width="11.97" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="498.48" y="484.00" width="12.67" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="523.83" y="484.00" width="12.59" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="549.05" y="484.00" width="12.66" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="574.39" y="484.00" width="12.69" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="599.79" y="484.00" width="12.65" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="625.11" y="484.00" width="11.98" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="650.54" y="484.00" width="11.98" height="17.00" rx="0" fill="#66ecd0"/>
+<text x="829.00" y="488.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">5.51%</text>
+<text x="1020.00" y="488.00" fill="#92b7ff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">90.34%</text>
+<text x="1229.00" y="488.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">94.83%</text>
+<polyline points="44.00,525.00 1276.00,525.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="563.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">64 per phase</text>
+<text x="44.00" y="590.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">2,047 changes</text>
+<rect x="270.00" y="549.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<rect x="270.00" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="320.62" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="371.25" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="421.88" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="472.50" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="523.12" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="573.75" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="624.38" y="549.00" width="25.31" height="17.00" rx="0" fill="#66ecd0"/>
+<rect x="270.00" y="573.00" width="405.00" height="17.00" rx="0" fill="#43699f"/>
+<text x="829.00" y="577.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">50.00%</text>
+<text x="1020.00" y="577.00" fill="#92b7ff" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">0.00%</text>
+<text x="1229.00" y="577.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700">93.45%</text>
+<polyline points="44.00,614.00 1276.00,614.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="644.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">Timing impact</text>
+<text x="44.00" y="675.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="400">Run / Window</text>
+<text x="44.00" y="701.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Same field reads</text>
+<text x="419.00" y="631.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Sparse → dense</text>
+<rect x="306.00" y="640.00" width="226.00" height="32.00" rx="4" fill="#124d53"/>
+<text x="316.00" y="663.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">GCC 14.2</text>
+<text x="521.00" y="663.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.862×</text>
+<rect x="306.00" y="675.00" width="226.00" height="32.00" rx="4" fill="#154751"/>
+<text x="316.00" y="698.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Clang 19.1</text>
+<text x="521.00" y="698.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.901×</text>
+<text x="661.00" y="631.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Dense → sparse</text>
+<rect x="548.00" y="640.00" width="226.00" height="32.00" rx="4" fill="#124d53"/>
+<text x="558.00" y="663.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">GCC 14.2</text>
+<text x="763.00" y="663.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.857×</text>
+<rect x="548.00" y="675.00" width="226.00" height="32.00" rx="4" fill="#134c53"/>
+<text x="558.00" y="698.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Clang 19.1</text>
+<text x="763.00" y="698.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.869×</text>
+<text x="903.00" y="631.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">4,096 per phase</text>
+<rect x="790.00" y="640.00" width="226.00" height="32.00" rx="4" fill="#154851"/>
+<text x="800.00" y="663.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">GCC 14.2</text>
+<text x="1005.00" y="663.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.895×</text>
+<rect x="790.00" y="675.00" width="226.00" height="32.00" rx="4" fill="#164550"/>
+<text x="800.00" y="698.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Clang 19.1</text>
+<text x="1005.00" y="698.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.912×</text>
+<text x="1145.00" y="631.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">64 per phase</text>
+<rect x="1032.00" y="640.00" width="226.00" height="32.00" rx="4" fill="#0e5657"/>
+<text x="1042.00" y="663.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">GCC 14.2</text>
+<text x="1247.00" y="663.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.797×</text>
+<rect x="1032.00" y="675.00" width="226.00" height="32.00" rx="4" fill="#0f5557"/>
+<text x="1042.00" y="698.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">Clang 19.1</text>
+<text x="1247.00" y="698.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.801×</text>
+<polyline points="44.00,732.00 1276.00,732.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="772.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Last strip zooms to the first 1,024 frames. Percentages cover full passes. Mismatch counts frames in the opposite mode.</text>
+</svg>

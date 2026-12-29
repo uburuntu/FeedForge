@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="1238" viewBox="0 0 1320 1238" aria-labelledby="panel2-t panel2-d">
+<title id="panel2-t">How often does the result hold?</title>
+<desc id="panel2-d">Run + SSSE3 relative to each control   /   each dot is one session   /   white tick is the median</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="1238.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      ADAPTIVE DISPATCH   /   02</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">How often does the result hold?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Run + SSSE3 relative to each control   /   each dot is one session   /   white tick is the median</text>
+<text x="376.00" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.5×</text>
+<text x="455.43" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.6×</text>
+<text x="534.86" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.7×</text>
+<text x="614.29" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.8×</text>
+<text x="693.71" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.9×</text>
+<text x="773.14" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1.0×</text>
+<text x="852.57" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1.1×</text>
+<text x="932.00" y="198.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1.2×</text>
+<text x="44.00" y="198.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">COMPILER</text>
+<text x="166.00" y="198.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">INPUT</text>
+<text x="1037.00" y="198.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">RATIO</text>
+<text x="1156.00" y="198.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">Faster</text>
+<text x="1270.00" y="198.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="700">PASS</text>
+<rect x="40.00" y="214.00" width="1240.00" height="40.00" rx="6" fill="#112338"/>
+<text x="52.00" y="241.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Sparse preservation    /    vs Sparse cursor</text>
+<text x="1266.00" y="241.00" fill="#92b7ff" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">All ≤ 1.05×  ·  4 / 4 pass</text>
+<polyline points="773.14,254.00 773.14,418.00" stroke="#b1c2d8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="812.86,254.00 812.86,418.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="44.00" y="282.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="282.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="673.09,276.00 810.93,276.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="810.93" cy="271.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="673.09" cy="276.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="721.31" cy="281.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="721.31,264.00 721.31,288.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="282.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.935×</text>
+<text x="1156.00" y="282.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">16/24</text>
+<text x="1270.00" y="282.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="323.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="323.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="691.08,317.00 734.16,317.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="691.08" cy="312.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="734.16" cy="317.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="693.86" cy="322.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="693.86,305.00 693.86,329.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="323.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.900×</text>
+<text x="1156.00" y="323.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">19/24</text>
+<text x="1270.00" y="323.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="364.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="364.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="796.14,358.00 798.51,358.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="798.51" cy="353.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="797.64" cy="358.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="796.14" cy="363.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="797.64,346.00 797.64,370.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="364.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">1.031×</text>
+<text x="1156.00" y="364.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">10/24</text>
+<text x="1270.00" y="364.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="405.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="405.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="664.87,399.00 774.30,399.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="664.87" cy="394.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="774.30" cy="399.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="724.15" cy="404.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="724.15,387.00 724.15,411.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="405.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.938×</text>
+<text x="1156.00" y="405.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">18/24</text>
+<text x="1270.00" y="405.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<rect x="40.00" y="430.00" width="1240.00" height="40.00" rx="6" fill="#112338"/>
+<text x="52.00" y="457.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Sparse lead    /    vs itch-book</text>
+<text x="1266.00" y="457.00" fill="#92b7ff" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">All ≤ 0.95× and ≥ 18 faster  ·  4 / 4 pass</text>
+<polyline points="773.14,470.00 773.14,634.00" stroke="#b1c2d8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="733.43,470.00 733.43,634.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="44.00" y="498.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="498.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="654.25,492.00 701.96,492.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="701.96" cy="487.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="661.51" cy="492.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="654.25" cy="497.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="661.51,480.00 661.51,504.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.859×</text>
+<text x="1156.00" y="498.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">23/24</text>
+<text x="1270.00" y="498.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="539.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="539.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="522.94,533.00 562.91,533.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="562.91" cy="528.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="522.94" cy="533.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="557.93" cy="538.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="557.93,521.00 557.93,545.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="539.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.729×</text>
+<text x="1156.00" y="539.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">23/24</text>
+<text x="1270.00" y="539.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="580.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="580.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="626.19,574.00 699.75,574.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="669.28" cy="569.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="626.19" cy="574.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="699.75" cy="579.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="669.28,562.00 669.28,586.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="580.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.869×</text>
+<text x="1156.00" y="580.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">21/24</text>
+<text x="1270.00" y="580.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="621.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="621.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="566.66,615.00 677.04,615.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="566.66" cy="610.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="677.04" cy="615.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="572.76" cy="620.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="572.76,603.00 572.76,627.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="621.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.748×</text>
+<text x="1156.00" y="621.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">23/24</text>
+<text x="1270.00" y="621.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<rect x="40.00" y="646.00" width="1240.00" height="40.00" rx="6" fill="#112338"/>
+<text x="52.00" y="673.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Dense preservation    /    vs Shipped switch</text>
+<text x="1266.00" y="673.00" fill="#92b7ff" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">All ≤ 1.05×  ·  5 / 8 pass</text>
+<polyline points="773.14,686.00 773.14,1014.00" stroke="#b1c2d8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="812.86,686.00 812.86,1014.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="44.00" y="714.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="714.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="734.36,708.00 813.86,708.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="747.25" cy="703.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="813.86" cy="708.00" r="5.5" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<circle cx="734.36" cy="713.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="747.25,696.00 747.25,720.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="714.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.967×</text>
+<text x="1156.00" y="714.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">14/24</text>
+<text x="1270.00" y="714.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">No</text>
+<text x="44.00" y="755.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="755.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · shuffled</text>
+<polyline points="619.35,749.00 636.84,749.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="636.84" cy="744.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="619.35" cy="749.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="628.80" cy="754.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="628.80,737.00 628.80,761.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="755.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.818×</text>
+<text x="1156.00" y="755.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">22/24</text>
+<text x="1270.00" y="755.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="796.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="796.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · grouped</text>
+<polyline points="717.01,790.00 840.35,790.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="840.35" cy="785.00" r="5.5" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<circle cx="757.47" cy="790.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="717.01" cy="795.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="757.47,778.00 757.47,802.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="796.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.980×</text>
+<text x="1156.00" y="796.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">14/24</text>
+<text x="1270.00" y="796.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">No</text>
+<text x="44.00" y="837.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="837.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Dec · grouped</text>
+<polyline points="454.22,831.00 505.37,831.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="505.37" cy="826.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="454.22" cy="831.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="502.06" cy="836.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="502.06,819.00 502.06,843.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="837.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.659×</text>
+<text x="1156.00" y="837.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">24/24</text>
+<text x="1270.00" y="837.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="878.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="878.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="753.84,872.00 816.95,872.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="792.92" cy="867.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="753.84" cy="872.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="816.95" cy="877.00" r="5.5" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="792.92,860.00 792.92,884.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="878.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">1.025×</text>
+<text x="1156.00" y="878.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">8/24</text>
+<text x="1270.00" y="878.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">No</text>
+<text x="44.00" y="919.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="919.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · shuffled</text>
+<polyline points="637.78,913.00 659.24,913.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="659.24" cy="908.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="637.78" cy="913.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="643.94" cy="918.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="643.94,901.00 643.94,925.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="919.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.837×</text>
+<text x="1156.00" y="919.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">22/24</text>
+<text x="1270.00" y="919.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="960.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="960.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · grouped</text>
+<polyline points="690.98,954.00 745.07,954.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="701.39" cy="949.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="690.98" cy="954.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="745.07" cy="959.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="701.39,942.00 701.39,966.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="960.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.910×</text>
+<text x="1156.00" y="960.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">18/24</text>
+<text x="1270.00" y="960.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<text x="44.00" y="1001.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="1001.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Aug · grouped</text>
+<polyline points="470.94,995.00 506.45,995.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="487.73" cy="990.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="506.45" cy="995.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="470.94" cy="1000.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="487.73,983.00 487.73,1007.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="1001.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.641×</text>
+<text x="1156.00" y="1001.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">24/24</text>
+<text x="1270.00" y="1001.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<rect x="40.00" y="1026.00" width="1240.00" height="40.00" rx="6" fill="#112338"/>
+<text x="52.00" y="1053.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">All selected    /    vs Shipped switch</text>
+<text x="1266.00" y="1053.00" fill="#92b7ff" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">All ≤ 1.05×  ·  1 / 2 pass</text>
+<polyline points="773.14,1066.00 773.14,1148.00" stroke="#b1c2d8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="812.86,1066.00 812.86,1148.00" stroke="#92b7ff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="44.00" y="1094.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">GCC 14.2</text>
+<text x="166.00" y="1094.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">100% selected</text>
+<polyline points="757.25,1088.00 813.02,1088.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="799.84" cy="1083.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="813.02" cy="1088.00" r="5.5" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<circle cx="757.25" cy="1093.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="799.84,1076.00 799.84,1100.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="1094.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">1.034×</text>
+<text x="1156.00" y="1094.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">10/24</text>
+<text x="1270.00" y="1094.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">No</text>
+<text x="44.00" y="1135.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Clang 19.1</text>
+<text x="166.00" y="1135.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">100% selected</text>
+<polyline points="570.18,1129.00 615.90,1129.00" stroke="#7890aa" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.18" cy="1124.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="615.90" cy="1129.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="577.71" cy="1134.00" r="5.5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<polyline points="577.71,1117.00 577.71,1141.00" stroke="#f4f7fc" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1037.00" y="1135.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">0.754×</text>
+<text x="1156.00" y="1135.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">22/24</text>
+<text x="1270.00" y="1135.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="700">Yes</text>
+<polyline points="44.00,1170.00 1276.00,1170.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="1210.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Blue marks the limit. Gray marks parity. Each session uses eight matched blocks. The margin has no confidence level.</text>
+</svg>
