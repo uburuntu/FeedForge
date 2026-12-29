@@ -8,6 +8,8 @@ Start with [groovg/itch-book](https://github.com/groovg/itch-book/blob/b502b002a
 
 [Benchmark protocol](PROTOCOL.md) · [Pinned revisions](sources.json) · [Correctness evidence](evidence/preflight-linux.json) · [Compiler evidence](evidence/codegen-linux.json) · [Run order](schedule.csv)
 
+**Current head-to-head results** · [Ten paths across four projects](../itch-acceleration/PEERS.md) compares the shipped decoder, five experimental headers and the four external APIs on both compilers. [Inspect the two collections](../itch-acceleration/README.md), including slower results and differences in validation.
+
 **Follow-up study** · [How much does it cost to skip a message?](dispatch/README.md) compares four generated dispatch strategies and a compiler control under GCC and Clang, across nine selection rates.
 
 ## Which comparisons answer which questions?

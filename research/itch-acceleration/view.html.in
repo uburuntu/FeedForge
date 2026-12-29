@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>FeedForge | Comparing ITCH decoders</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:32px;background:#081423;color:#eff5ff;font:16px/1.5 system-ui,sans-serif;--dim:#b4c4da;--rule:#2b4159;--green:#66ecd0;--blue:#9dbeff;--gold:#ffbe7b}
+header,nav,.flex,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 22px;border-bottom:1px solid var(--rule)}header strong{font-size:18px}header span,small,.label{font:14px/1.5 monospace;color:var(--dim)}
+.logo{color:var(--green);font-weight:800;margin-right:10px;letter-spacing:-.08em}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 14px}
+p{max-width:86ch;color:var(--dim);margin:10px 0 20px}
+nav{justify-content:flex-start;border-bottom:1px solid var(--rule);gap:4px;margin-bottom:20px}
+button,select{font:inherit;cursor:pointer;background:#14283e;color:inherit;border-radius:7px;padding:8px 12px;border:1px solid #385069}
+nav button{border:none;border-radius:0;border-bottom:3px solid transparent;background:none;color:var(--dim);font-weight:600;padding:12px 20px}
+button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#11273a}
+button:hover,select:hover{background:#213951}*:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flex{justify-content:flex-start;background:#0f2033;border-radius:12px;padding:16px 18px;gap:14px}
+label{font-size:13px;color:var(--dim);font-weight:550}
+select{display:block;color:white;font-size:15px;font-weight:400;margin-top:5px;max-width:100%}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:26px 0 0}
+#condition{margin:5px 0 16px;font-size:15px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;border-bottom:1px solid #23384f}th{font-size:13px;color:var(--dim)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#081423;z-index:1}
+td:first-child{font-weight:550}tr.target,tr.target td:first-child{background:#172b43}
+td.track{width:19%;min-width:114px}i{display:block;height:10px;border-radius:3px}
+.rat{font:600 15px/1.4 monospace}td .blocks{display:flex;justify-content:flex-end;gap:3px}
+.blocks span{width:10px;height:16px;border-radius:2px;display:inline-block}
+.less{color:var(--green)}.more{color:var(--gold)}.same{color:var(--blue)}
+#note{font-size:14px;max-width:none;margin:13px 0 20px}
+details{border:1px solid var(--rule);border-radius:10px;margin:12px 0;padding:12px 18px}
+summary{cursor:pointer;color:var(--blue);font-weight:550}pre{max-height:400px;overflow:auto;font-size:13px}
+.actions{margin:35px 0 16px}.actions h2{margin:0}.actions button{font-size:14px}
+figure{margin:16px 0;overflow:auto}figure svg{display:block;width:100%;height:auto}figure.wide svg{min-width:1320px}
+footer{margin:32px 0;border-top:1px solid var(--rule);padding-top:16px;font-size:14px;color:var(--dim)}
+@media(max-width:760px){body{padding:16px}header{gap:4px}nav{gap:0}nav button{font-size:14px;padding:10px 9px}.flex{padding:12px;gap:9px}.flex label{max-width:100%}select{font-size:14px;padding:7px}td,th{padding:8px 7px;font-size:14px}td:first-child,th:first-child{white-space:normal;min-width:115px;max-width:132px;overflow-wrap:anywhere}.track{display:none}h2{font-size:21px}.actions{margin-top:20px}details{padding:12px}}
+</style>
+<header><strong><span class="logo">///</span> FeedForge &nbsp; / &nbsp; ITCH 5.0</strong><span id="machine"></span></header>
+<main>
+<h1>Comparing ITCH decoders</h1>
+<p>Explore the cost of framing, shuffling bytes and fetching future records. The three experiments start with different inputs. Each comparison pairs trials within one workload and compiler.</p>
+<nav aria-label="Experiment">
+<button data-group="packed">Wire replay</button><button data-group="batch">SIMD batches</button><button data-group="prefetch">Prefetch</button>
+</nav>
+<div class="flex" id="controls"></div>
+<section aria-live="polite">
+<h2 id="title"></h2><div id="condition"></div>
+<div class="scroll" tabindex="0"><table id="summary"></table></div>
+<p id="note"></p>
+</section>
+<details id="inspect"><summary>Inspect individual blocks and machine code</summary>
+<div class="flex" id="choice"></div>
+<div class="scroll" tabindex="0"><table id="trials"></table></div>
+<p id="codeLabel"></p><pre id="code"></pre>
+</details>
+<div class="actions"><h2>Across workloads</h2><button id="zoom" aria-pressed="false">Enlarge figures</button></div>
+@@figures@@
+<footer>
+<strong>How to read the results</strong>
+<p>Each row gives the median time per input unit and its median absolute deviation as a percentage. Relative time is the exponential of the median log ratio across matched blocks. Each square compares one block with the selected control. A ratio of 0.80× means 20% less time. Close results can change with scheduling and compiler decisions.</p>
+<p>Linux x86-64 with GCC and Clang on synthetic inputs. Timers exclude I/O and waiting for arrivals. Every measured block is retained. The published follow-up repeats the entire suite on the same virtual machine after substantial variability on the first run. The offline report uses no external resources.</p>
+<small id="revision"></small>
+</footer>
+</main>
+<script type="application/json" id="data">@@data@@</script>
+<script>
+const runs=JSON.parse(document.getElementById('data').textContent)
+let data=runs.A
+const el=id=>document.getElementById(id), text=(id,s)=>el(id).textContent=s
+let group='packed'
+const state={compiler:'gcc',projection:'orders',date:'2019-12-30',order:'shuffled',n:'256',layout:'random',decoder:'table',size:'131072',
+  packedBase:'book',batchBase:'scalar',prefetchBase:'none',packedPath:'simd',batchPath:'avx2',prefetchPath:'t0_16'}
+const nf=n=>Number(n).toLocaleString('en-US')
+function control(key,label,choices,root='controls'){
+  const l=document.createElement('label'),s=document.createElement('select')
+  s.id=key
+  l.append(label,s)
+  for(const [k,v] of Object.entries(choices))s.add(new Option(v,k))
+  s.value=state[key]
+  s.onchange=()=>{state[key]=s.value;render()}
+  el(root).append(l)
+}
+state.collection='A'
+function select(groupName){
+  group=groupName
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group))
+  el('controls').replaceChildren()
+  el('choice').replaceChildren()
+  if(runs.B)control('collection','Collection',{A:'A · CPU '+runs.A.cpu,B:'B · CPU '+runs.B.cpu})
+  control('compiler','Compiler',data.versions)
+  if(group==='packed'){
+    control('projection','Projection',{orders:'Orders',matches:'Matches'})
+    control('date','Type mix',{'2019-12-30':'30 Dec 2019','2019-08-30':'30 Aug 2019'})
+    control('order','Sequence',{shuffled:'Shuffled',grouped:'Grouped in 128s'})
+  }else if(group==='batch'){
+    const choices={}
+    for(const n of [1,2,7,32,256,8192,131072,1048576])choices[n]=nf(n)
+    control('n','Records per call',choices)
+  }else{
+    control('decoder','Decoder',{switch:'Shipped switch',table:'Size table'})
+    control('layout','Slot order',{linear:'Linear',random:'Permuted'})
+    control('size','Slot footprint',{16:'16 KiB',1024:'1 MiB',16384:'16 MiB',131072:'128 MiB'})
+  }
+  control(group+'Base','Compare with',data.names[group])
+  control(group+'Path','Inspect path',data.names[group],'choice')
+  render()
+}
+const median=a=>{
+  const b=[...a].sort((x,y)=>x-y)
+  return (b[(b.length>>1)-1]+b[b.length>>1])/2
+}
+const klass=r=>r<1?'less':r>1?'more':'same'
+const header=arr=>'<thead><tr>'+arr.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'
+const fmt=x=>x.toFixed(3)
+function render(){
+  data=runs[state.collection]
+  document.querySelectorAll('figure[data-run]').forEach(f=>f.hidden=f.dataset.section!==group||f.dataset.run!==state.collection)
+  text('machine',data.model+'  /  CPU '+data.cpu)
+  text('revision','Collection commit '+data.revision.slice(0,12)+'  ·  480 estimates  ·  4,160 path observations')
+  const {compiler,projection,date,order,n,layout,decoder,size}=state
+  const mix=date+'-'+order, base=state[group+'Base'], path=state[group+'Path']
+  const keys={packed:[compiler,projection,mix],batch:[compiler,n],prefetch:[compiler,decoder,layout,size]}
+  const rows=data.tables[group][keys[group].join('/')], names=data.names[group], trials=rows[base].times.length
+  const ns=group==='batch'?'ns/record':'ns/frame'
+  const max=Math.max(...Object.values(rows).map(r=>r.ns))
+  let title,desc,note
+  if(group==='packed'){
+    title='Ten paths, one field stream'
+    desc='1,048,576 frames · '+nf(data.events[mix][projection])+' emitted · '+(projection==='orders'?'A / F / E / C / X / D / U / P':'E / C / P')+' · same valid bytes and observer'
+    note='The first five rows use public decoders. Every experimental path uses the size table. API overhead and validation differ across projects.'
+  }else if(group==='batch'){
+    title='Materializing four fields per execution'
+    desc=nf(n)+' records · '+nf(n*31)+' bytes read · '+nf(n*32)+' bytes written'
+    note='Input is already separated by type. AVX2 handles two executions per vector and uses scalar code for any final odd record. No packing or queueing cost is included.'
+  }else{
+    title='Looking ahead in the index'
+    desc=nf(size*16)+' slots × 64 bytes · '+nf(size/16)+' KiB of index entries · '+(layout==='random'?'permuted':'sequential')+' addresses'
+    note='Distance counts logical messages. Address 16 computes a future address without a hint. T0 requests high locality and NTA requests low locality. Actual cache behavior was not measured.'
+  }
+  text('title',title); text('condition',desc)
+  let html=header(['Path','<span>Cost</span>',ns,'MAD','Relative','Faster','Paired blocks']).replace('<th scope="col"><span>','<th class="track" scope="col"><span>')
+  for(const [k,label] of Object.entries(names)){
+    const row=rows[k], ratios=row.times.map((v,i)=>v/rows[base].times[i]), r=Math.exp(median(ratios.map(Math.log)))
+    const bars=ratios.map((v,i)=>'<span class="'+klass(v)+'" style="background:currentColor" title="Block '+(i+1)+' · '+fmt(v)+'×"></span>').join('')
+    html+='<tr class="'+(k===base?'target':'')+'"><td>'+label+'</td><td class="track"><i class="'+klass(r)+'" style="background:currentColor;width:'+row.ns/max*100+'%"></i></td><td>'+fmt(row.ns)+'</td><td>'+(row.mad*100).toFixed(1)+'%</td><td class="rat '+klass(r)+'">'+(k===base?'Base':fmt(r)+'×')+'</td><td>'+(k===base?'—':ratios.filter(x=>x<1).length+'/'+trials)+'</td><td><div class="blocks">'+bars+'</div></td></tr>'
+  }
+  el('summary').innerHTML=html+'</tbody>'
+  el('note').innerHTML='<span class="less">■ Less time</span> &nbsp; <span class="more">■ More time</span> &nbsp; <span class="same">■ Equal</span> &nbsp; '+note
+  const lane=rows[path],control=rows[base]
+  el('trials').innerHTML=header(['Block','Selected '+ns,'Control '+ns,'Relative'])+lane.times.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(v)+'</td><td>'+fmt(control.times[i])+'</td><td>'+fmt(v/control.times[i])+'×</td></tr>').join('')+'</tbody>'
+  let asm,caption
+  if(group==='batch'){
+    asm=data.asm['batch/'+compiler+'-'+path+'.asm']
+    caption='Optimized function body from the linked executable.'
+  }else if(group==='packed'){
+    asm=data.instructions[[compiler,projection,path,'timed'].join('-')].join('\n')||'No matching sites.'
+    caption='Static byte shuffles and prefetch sites in this executable. A site can run many times or never.'
+  }else{
+    asm=path.startsWith('t0')?'prefetcht0':path==='nta_16'?'prefetchnta':'No prefetch instruction.'
+    caption='Verified hint type in this scan. The archive contains the complete disassembly.'
+  }
+  text('codeLabel',caption+(lane.flags===undefined?'':' Retained '+lane.flags+' flagged trials out of '+trials+'.'))
+  text('code',asm)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>select(b.dataset.group))
+el('zoom').onclick=function(){
+  const big=this.getAttribute('aria-pressed')!=='true'
+  this.setAttribute('aria-pressed',big);this.textContent=big?'Fit figures':'Enlarge figures'
+  document.querySelectorAll('figure').forEach(f=>f.classList.toggle('wide',big))
+}
+select('packed')
+</script>
+</html>

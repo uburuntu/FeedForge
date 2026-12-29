@@ -7,39 +7,42 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare six decoder paths](research/itch-comparison/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
 FeedForge 1.0 supports offline BinaryFILE replay. Its [compatibility policy](docs/compatibility.md) covers the public C++ source, CMake and CLI interfaces. Live networking, order books and exchange certification are outside its scope.
 
-## What does it cost to skip a message?
+## How does FeedForge compare with other ITCH decoders?
 
-A decoder that emits one event in 38 still has to check the other 37 records.
-FeedForge normally uses a second switch to validate those skipped messages.
-We tried a 512-byte lookup table and measured how the result changed with
-the compiler, the fraction of messages selected and their order.
+We replayed the same **1,048,576 synthetic frames** through ten paths from
+four open-source projects. Each path had to produce the same ordered fields.
+Orders selected 98.41% of the December mix. Matches selected just 2.62%.
 
-[![Across nine selection rates, the lookup cut replay time most on sparse shuffled inputs. At 2.62% selection, the paired ratio on GCC was 0.29 shuffled and 0.62 grouped.](assets/selectivity.svg)](research/itch-comparison/dispatch/README.md)
+[![Nanoseconds per input frame for FeedForge, itch-book, itch50-decoder and two itchcpp APIs. The shipped switch trails selective peers on sparse matches.](research/itch-acceleration/figures/peers.svg)](research/itch-acceleration/PEERS.md)
 
-**Message order mattered.** At 2.62% selection, the lookup took 29% of the
-original replay time with GCC on shuffled records. Grouping those same records
-by type within blocks of 128 raised that ratio to 62%. With Clang the ratios
-were 40% and 81%. Every pass covered exactly 131,072 frames and 4,718,592 bytes.
+**On sparse matches, the shipped switch took roughly three times as long as
+itch-book with GCC.** Most frames still need a length check. A small size
+table closed much of the gap. For orders, shuffling two fields at once
+helped Clang. It beat a two-load scalar timestamp reader in **75 of 80**
+paired trials across both mixes, both orderings and two runs. GCC favored
+the shuffle in 44 of 80.
 
-These are paired throughput measurements on a noisy Linux VM. The experimental
-generators live under `research/`. The shipped decoder is unchanged.
+The results include framing, the decoder API and a common field consumer.
+They measure throughput on one noisy Linux x86-64 VM. The five experimental
+paths stay under `research/`. The public C++20 decoder is unchanged.
 
-**Audit the charts offline.** From a checkout, Python 3.11+ can recompute all
-220 estimates from 2,200 raw process records and check both SVGs byte for byte.
+[Full comparison and repeat](research/itch-acceleration/PEERS.md) ·
+[SIMD and software prefetching](research/itch-acceleration/README.md) ·
+[Methods and sources](research/itch-acceleration/PROTOCOL.md)
+
+Recompute the results and open `out/itch/FeedForge-Acceleration.html` to
+compare any two paths, inspect individual trials and see the emitted instructions.
+Python 3.11+ is the only dependency for the offline report.
 
 ```sh
-python3 research/itch-comparison/dispatch/lab.py verify
+python3 research/itch-acceleration/publish.py --out out/itch
 ```
-
-[Check the streaming decoder](research/itch-comparison/dispatch/WORKFLOW.md#check-the-decoder) ·
-[Inspect the assembly](research/itch-comparison/dispatch/README.md#what-the-compilers-did) ·
-[Reproduce the experiment](research/itch-comparison/dispatch/README.md#reproduce-the-linux-pilot)
 
 ## From schema to decoded events
 
@@ -95,6 +98,34 @@ flowchart LR
 ```
 
 </details>
+
+## What does it cost to skip a message?
+
+A decoder that emits one event in 38 still has to check the other 37 records.
+FeedForge normally uses a second switch to validate those skipped messages.
+We tried a 512-byte lookup table and measured how the result changed with
+the compiler, the fraction of messages selected and their order.
+
+[![Across nine selection rates, the lookup cut replay time most on sparse shuffled inputs. At 2.62% selection, the paired ratio on GCC was 0.29 shuffled and 0.62 grouped.](assets/selectivity.svg)](research/itch-comparison/dispatch/README.md)
+
+**Message order mattered.** At 2.62% selection, the lookup took 29% of the
+original replay time with GCC on shuffled records. Grouping those same records
+by type within blocks of 128 raised that ratio to 62%. With Clang the ratios
+were 40% and 81%. Every pass covered exactly 131,072 frames and 4,718,592 bytes.
+
+These are paired throughput measurements on a noisy Linux VM. The experimental
+generators live under `research/`. The shipped decoder is unchanged.
+
+**Audit the charts offline.** From a checkout, Python 3.11+ can recompute all
+220 estimates from 2,200 raw process records and check both SVGs byte for byte.
+
+```sh
+python3 research/itch-comparison/dispatch/lab.py verify
+```
+
+[Check the streaming decoder](research/itch-comparison/dispatch/WORKFLOW.md#check-the-decoder) ·
+[Inspect the assembly](research/itch-comparison/dispatch/README.md#what-the-compilers-did) ·
+[Reproduce the experiment](research/itch-comparison/dispatch/README.md#reproduce-the-linux-pilot)
 
 ## Does a faster field reader speed up replay?
 
@@ -317,6 +348,7 @@ certification, or production-trading guarantees.
 
 ## Documentation
 
+- [SIMD, software prefetching and the ten-path comparison](research/itch-acceleration/README.md)
 - [Timestamp decoding, memory locality and per-message timing](research/itch-performance/README.md)
 - [Dispatch experiments and selectivity sweep](research/itch-comparison/dispatch/README.md)
 - [Comparing open-source ITCH decoders](research/itch-comparison/README.md)
