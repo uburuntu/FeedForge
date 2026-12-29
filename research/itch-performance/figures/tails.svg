@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="862" viewBox="0 0 1320 862" aria-labelledby="panel3-t panel3-d">
+<title id="panel3-t">How much can the clock resolve?</title>
+<desc id="panel3-d">Each decode has two timestamp reads. The empty control keeps both reads and skips the decoder.</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="862.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      EXPERIMENT   03</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   KVM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">How much can the clock resolve?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Each decode has two timestamp reads. The empty control keeps both reads and skips the decoder.</text>
+<text x="44.00" y="210.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">Share of all recorded intervals</text>
+<text x="1278.00" y="209.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">33,554,432 intervals per row   ·   pooled across processes</text>
+<rect x="200.00" y="231.00" width="258.00" height="152.00" rx="12" fill="#112338"/>
+<text x="218.00" y="264.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">52 ticks   ≈   20 ns</text>
+<rect x="218.00" y="287.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="218.00" y="287.00" width="94.66" height="11.00" rx="4" fill="#ffbe7b"/>
+<text x="440.00" y="299.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">71.71%</text>
+<rect x="218.00" y="340.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="218.00" y="340.00" width="36.27" height="11.00" rx="4" fill="#92b7ff"/>
+<text x="440.00" y="352.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">27.48%</text>
+<rect x="474.00" y="231.00" width="258.00" height="152.00" rx="12" fill="#112338"/>
+<text x="492.00" y="264.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">78 ticks   ≈   30 ns</text>
+<rect x="492.00" y="287.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="492.00" y="287.00" width="37.27" height="11.00" rx="4" fill="#ffbe7b"/>
+<text x="714.00" y="299.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">28.23%</text>
+<rect x="492.00" y="340.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="492.00" y="340.00" width="87.37" height="11.00" rx="4" fill="#92b7ff"/>
+<text x="714.00" y="352.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">66.19%</text>
+<rect x="748.00" y="231.00" width="258.00" height="152.00" rx="12" fill="#112338"/>
+<text x="766.00" y="264.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">104 ticks   ≈   40 ns</text>
+<rect x="766.00" y="287.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="766.00" y="287.00" width="0.00" height="11.00" rx="4" fill="#ffbe7b"/>
+<text x="988.00" y="299.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.001%</text>
+<rect x="766.00" y="340.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="766.00" y="340.00" width="8.18" height="11.00" rx="4" fill="#92b7ff"/>
+<text x="988.00" y="352.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">6.19%</text>
+<rect x="1022.00" y="231.00" width="258.00" height="152.00" rx="12" fill="#112338"/>
+<text x="1040.00" y="264.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Other intervals</text>
+<rect x="1040.00" y="287.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="1040.00" y="287.00" width="0.08" height="11.00" rx="4" fill="#ffbe7b"/>
+<text x="1262.00" y="299.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.057%</text>
+<rect x="1040.00" y="340.00" width="132.00" height="11.00" rx="4" fill="#30435a"/>
+<rect x="1040.00" y="340.00" width="0.18" height="11.00" rx="4" fill="#92b7ff"/>
+<text x="1262.00" y="352.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">0.139%</text>
+<text x="44.00" y="299.00" fill="#ffbe7b" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Empty</text>
+<text x="44.00" y="352.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Decode</text>
+<text x="44.00" y="446.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="25" font-weight="700">Size table vs. switch</text>
+<rect x="636.00" y="430.00" width="20.00" height="18.00" rx="4" fill="#66ecd0"/>
+<text x="667.00" y="446.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Lower in ticks</text>
+<rect x="827.00" y="430.00" width="20.00" height="18.00" rx="4" fill="#adbbd0"/>
+<text x="858.00" y="446.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Tied in ticks</text>
+<rect x="994.00" y="430.00" width="20.00" height="18.00" rx="4" fill="#ffbe7b"/>
+<text x="1025.00" y="446.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Higher in ticks</text>
+<text x="228.00" y="499.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">p99</text>
+<text x="715.00" y="498.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">32 paired blocks</text>
+<text x="44.00" y="548.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">All records</text>
+<rect x="228.00" y="519.00" width="226.69" height="44.00" rx="5" fill="#66ecd0"/>
+<text x="341.84" y="548.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">15</text>
+<rect x="457.69" y="519.00" width="257.31" height="44.00" rx="5" fill="#adbbd0"/>
+<text x="586.84" y="548.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">17</text>
+<text x="44.00" y="613.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Skipped</text>
+<rect x="228.00" y="584.00" width="487.00" height="44.00" rx="5" fill="#66ecd0"/>
+<text x="472.00" y="613.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">32</text>
+<text x="44.00" y="678.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Emitted</text>
+<rect x="228.00" y="649.00" width="487.00" height="44.00" rx="5" fill="#adbbd0"/>
+<text x="472.00" y="678.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">32</text>
+<text x="760.00" y="499.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">p99.9</text>
+<text x="1247.00" y="498.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400">32 paired blocks</text>
+<rect x="760.00" y="519.00" width="196.06" height="44.00" rx="5" fill="#66ecd0"/>
+<text x="858.53" y="548.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">13</text>
+<rect x="959.06" y="519.00" width="150.12" height="44.00" rx="5" fill="#adbbd0"/>
+<text x="1034.62" y="548.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">10</text>
+<rect x="1112.19" y="519.00" width="134.81" height="44.00" rx="5" fill="#ffbe7b"/>
+<text x="1180.09" y="548.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">9</text>
+<rect x="760.00" y="584.00" width="226.69" height="44.00" rx="5" fill="#66ecd0"/>
+<text x="873.84" y="613.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">15</text>
+<rect x="989.69" y="584.00" width="150.12" height="44.00" rx="5" fill="#adbbd0"/>
+<text x="1065.25" y="613.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">10</text>
+<rect x="1142.81" y="584.00" width="104.19" height="44.00" rx="5" fill="#ffbe7b"/>
+<text x="1195.41" y="613.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">7</text>
+<rect x="760.00" y="649.00" width="180.75" height="44.00" rx="5" fill="#66ecd0"/>
+<text x="850.88" y="678.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">12</text>
+<rect x="943.75" y="649.00" width="73.56" height="44.00" rx="5" fill="#adbbd0"/>
+<text x="981.03" y="678.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">5</text>
+<rect x="1020.31" y="649.00" width="226.69" height="44.00" rx="5" fill="#ffbe7b"/>
+<text x="1134.16" y="678.00" fill="#0c192a" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="700">15</text>
+<text x="44.00" y="750.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="400">Each pair shares a compiler, message order and round. Compare raw ticks before converting to nanoseconds.</text>
+<polyline points="44.00,794.00 1276.00,794.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="834.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Nearest-rank quantiles within each process. Instrumentation changes execution. Subtracting the empty p99 would be misleading.</text>
+</svg>

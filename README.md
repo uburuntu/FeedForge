@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Explore dispatch costs](research/itch-comparison/dispatch/README.md) · [Compare six decoder paths](research/itch-comparison/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare six decoder paths](research/itch-comparison/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -95,6 +95,33 @@ flowchart LR
 ```
 
 </details>
+
+## Does a faster field reader speed up replay?
+
+A Nasdaq timestamp occupies six bytes. We tried three ways to read it with
+two loads, including overlapping 32-bit reads that stay inside the field.
+All three alternatives beat the stock reader in the isolated loop at every
+tested offset. Full orders replay told a different story.
+
+[![Three complete runs showed lower replay time for all alternatives under Clang. GCC results straddled parity.](research/itch-performance/figures/replication.svg)](research/itch-performance/README.md)
+
+Clang favored the alternatives in **18 of 18** replay comparisons. GCC
+favored them in **10 of 18**. All three collections used the same binaries on
+different logical CPUs of one noisy Linux VM. We kept the shipped reader.
+
+The [working-set study](research/itch-performance/README.md#2-where-the-input-lives)
+follows the same messages through linear and permuted addresses from 16 KiB
+to 128 MiB. The [per-message timing study](research/itch-performance/README.md#3-what-the-timer-can-resolve)
+shows how a large shift in the distribution can leave p99 unchanged.
+
+Build the offline explorer and CSV tables from the raw measurements with Python 3.11+.
+
+```sh
+python3 research/itch-performance/report.py --out out/itch-study
+```
+
+Open `out/itch-study/FeedForge-Performance.html` to inspect the paired trials,
+compiler output and exact percentile ticks. [Methods and limitations](research/itch-performance/README.md)
 
 ## What does specialization buy?
 
@@ -290,6 +317,7 @@ certification, or production-trading guarantees.
 
 ## Documentation
 
+- [Timestamp decoding, memory locality and per-message timing](research/itch-performance/README.md)
 - [Dispatch experiments and selectivity sweep](research/itch-comparison/dispatch/README.md)
 - [Comparing open-source ITCH decoders](research/itch-comparison/README.md)
 - [Architecture](docs/architecture.md)

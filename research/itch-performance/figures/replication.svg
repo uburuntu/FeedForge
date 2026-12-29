@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="830" viewBox="0 0 1320 830" aria-labelledby="panel0-t panel0-d">
+<title id="panel0-t">Does a faster timestamp load speed up replay?</title>
+<desc id="panel0-d">Each mark compares a reader with stock on the same CPU. Below 1× means less elapsed time.</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="830.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      THREE  COLLECTIONS</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   KVM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">Does a faster timestamp load speed up replay?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Each mark compares a reader with stock on the same CPU. Below 1× means less elapsed time.</text>
+<circle cx="49.00" cy="199.00" r="7" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="69.00" y="206.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">A   /   CPU 3</text>
+<circle cx="278.00" cy="199.00" r="7" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<text x="298.00" y="206.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">B   /   CPU 1</text>
+<circle cx="507.00" cy="199.00" r="7" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="527.00" y="206.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">C   /   CPU 4</text>
+<text x="1274.00" y="207.00" fill="#b1c2d8" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">One KVM guest    ·    identical binaries</text>
+<rect x="39.00" y="236.00" width="613.00" height="505.00" rx="13" fill="#112338"/>
+<text x="61.00" y="274.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">GCC 14.2</text>
+<polyline points="154.00,310.00 154.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="154.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.25×</text>
+<polyline points="267.50,310.00 267.50,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="267.50" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.5×</text>
+<polyline points="381.00,310.00 381.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="381.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.75×</text>
+<polyline points="494.50,310.00 494.50,716.00" stroke="#778ba3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="494.50" y="297.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1×</text>
+<polyline points="608.00,310.00 608.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="608.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1.25×</text>
+<rect x="55.00" y="309.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="61.00" y="325.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Field loop</text>
+<text x="61.00" y="356.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="269.20,350.00 285.79,350.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="281.73" cy="342.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="285.79" cy="350.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="269.20" cy="358.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="389.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="278.08,383.00 286.94,383.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="280.16" cy="375.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="286.94" cy="383.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="278.08" cy="391.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="298.04,416.00 315.19,416.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="298.04" cy="408.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="315.19" cy="416.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="301.02" cy="424.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<rect x="55.00" y="448.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="61.00" y="464.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Shuffled replay</text>
+<text x="61.00" y="495.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="469.11,489.00 499.09,489.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="499.09" cy="481.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="469.11" cy="489.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="479.45" cy="497.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="528.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="470.50,522.00 580.03,522.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="580.03" cy="514.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="491.26" cy="522.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="470.50" cy="530.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="561.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="483.74,555.00 513.61,555.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="513.61" cy="547.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="483.74" cy="555.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="512.91" cy="563.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<rect x="55.00" y="587.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="61.00" y="603.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Grouped replay</text>
+<text x="61.00" y="634.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="491.86,628.00 524.15,628.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="524.15" cy="620.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="499.96" cy="628.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="491.86" cy="636.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="667.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="482.61,661.00 513.68,661.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="513.68" cy="653.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="482.61" cy="661.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="507.17" cy="669.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="61.00" y="700.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="453.76,694.00 486.84,694.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="453.76" cy="686.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="486.84" cy="694.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="479.93" cy="702.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<rect x="669.00" y="236.00" width="613.00" height="505.00" rx="13" fill="#112338"/>
+<text x="691.00" y="274.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="700">Clang 19.1</text>
+<polyline points="784.00,310.00 784.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="784.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.25×</text>
+<polyline points="897.50,310.00 897.50,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="897.50" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.5×</text>
+<polyline points="1011.00,310.00 1011.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="1011.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">0.75×</text>
+<polyline points="1124.50,310.00 1124.50,716.00" stroke="#778ba3" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1124.50" y="297.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1×</text>
+<polyline points="1238.00,310.00 1238.00,716.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="1238.00" y="297.00" fill="#b1c2d8" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400">1.25×</text>
+<rect x="685.00" y="309.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="691.00" y="325.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Field loop</text>
+<text x="691.00" y="356.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="917.30,350.00 926.89,350.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="920.18" cy="342.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="917.30" cy="350.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="926.89" cy="358.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="389.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="894.10,383.00 909.88,383.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="894.10" cy="375.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="905.89" cy="383.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="909.88" cy="391.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="854.06,416.00 864.60,416.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="854.06" cy="408.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="856.45" cy="416.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="864.60" cy="424.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<rect x="685.00" y="448.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="691.00" y="464.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Shuffled replay</text>
+<text x="691.00" y="495.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="1018.91,489.00 1079.90,489.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1018.91" cy="481.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1079.90" cy="489.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1022.23" cy="497.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="528.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="1011.66,522.00 1070.18,522.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1011.66" cy="514.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1070.18" cy="522.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1047.51" cy="530.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="561.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="1045.11,555.00 1074.62,555.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1050.20" cy="547.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1074.62" cy="555.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1045.11" cy="563.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<rect x="685.00" y="587.00" width="160.00" height="20.00" rx="0" fill="#112338"/>
+<text x="691.00" y="603.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">Grouped replay</text>
+<text x="691.00" y="634.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 2</text>
+<polyline points="976.23,628.00 1017.57,628.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1017.57" cy="620.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="976.23" cy="628.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="980.95" cy="636.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="667.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">2 + 4</text>
+<polyline points="972.17,661.00 1032.63,661.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1032.63" cy="653.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="972.17" cy="661.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="975.49" cy="669.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="691.00" y="700.00" fill="#b1c2d8" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">4 + 4</text>
+<polyline points="989.73,694.00 1008.48,694.00" stroke="#6b7d95" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="999.93" cy="686.00" r="5.9" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<circle cx="989.73" cy="694.00" r="5.9" fill="#92b7ff" stroke="#112338" stroke-width="1.5"/>
+<circle cx="1008.48" cy="702.00" r="5.9" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<polyline points="44.00,762.00 1276.00,762.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="802.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Field loop shows the median ratio across nine offsets. Both replay tests include framing, checked decoding and field consumption.</text>
+</svg>

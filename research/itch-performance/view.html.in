@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeedForge · Inside the decoder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#13283c;font:17px/1.5 system-ui,-apple-system,sans-serif}
+:root{--ink:#102136;--teal:#006f60;--rule:#c2d0d9;--muted:#465c71;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+main,header,footer{width:min(1120px,92%);margin:auto}header,footer,.stack,.controls,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{padding:22px 0;justify-content:space-between;border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule);font-size:14px}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}.brand{font-size:20px;font-weight:800;letter-spacing:-.9px;display:flex;align-items:center;gap:11px}
+small,.kicker,label{color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:1.1px}
+.kicker{color:var(--teal);margin:40px 0 6px}h1{font-size:clamp(38px,5.8vw,72px);line-height:1.08;letter-spacing:-.06em;margin:8px 0 20px}h2{font-size:clamp(25px,3vw,35px);line-height:1.16;letter-spacing:-.04em;margin:0 0 10px}
+p{margin:8px 0 18px;max-width:860px}#intro{font-size:clamp(17px,2vw,21px);color:var(--muted)}
+nav{margin:30px 0 22px;gap:4px;border-bottom:1px solid var(--rule)}
+button,select{font:inherit;color:var(--ink);cursor:pointer}button{border:0;background:transparent;padding:12px 18px;font-size:16px;letter-spacing:-.3px;font-weight:650;border-bottom:4px solid transparent}
+button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}button:hover{background:#e0e9ec}button span{font:13px var(--mono);opacity:.7;margin-right:10px}
+select{display:block;border:1px solid #9aaebc;border-radius:7px;background:white;font:600 15px system-ui;padding:9px 32px 9px 11px;margin-top:7px}
+.controls{justify-content:space-between;gap:18px;margin-bottom:20px}.stack{gap:10px}.status{background:#deefe9;color:#136552;font:600 13px var(--mono);border-radius:25px;padding:7px 15px}
+.summary{background:#fff;border:1px solid #d3dfe5;border-radius:16px;padding:clamp(17px,3vw,32px);margin:20px 0 28px}
+.figure,.hscroll{overflow-x:auto}svg{display:block}.figure svg{width:100%;height:auto;min-width:800px}.figure{border-radius:15px}
+.hint{font-size:14px;color:var(--muted)}.figure+div{margin:15px 0 32px}#explain{color:var(--muted)}
+table{font-size:15px;border-collapse:collapse;width:100%;white-space:nowrap;margin:10px 0 0;font-variant-numeric:tabular-nums}td,th{padding:11px 14px;text-align:right;border-bottom:1px solid #e1e8ed}th{font-weight:600;color:var(--muted);font-size:14px}td{font-family:var(--mono)}td:first-child,th:first-child{font-family:inherit;text-align:left;padding-left:2px;font-weight:650}
+td:last-child,th:last-child{padding-right:2px}.low{color:#006f60;background:#e7f7f1}.high{color:#894712;background:#fff1de}
+details{border-top:1px solid var(--rule);padding:14px 0;margin-bottom:16px}summary{cursor:pointer;font-weight:650}
+pre{padding:20px;background:var(--ink);color:#dfedf4;font:14px/1.6 var(--mono);border-radius:12px;overflow:auto;max-height:430px}
+[hidden]{display:none!important}#aside{border-left:4px solid #07977d;padding-left:18px;margin:28px 0 36px;max-width:880px}
+#aside b{display:block;margin-bottom:5px}code{font: .95em var(--mono)}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.findings div{background:white;border:1px solid #d3dfe5;border-radius:14px;padding:22px 24px;font-size:16px}h3{margin:6px 0 10px;font-size:32px;letter-spacing:-.05em;line-height:1.15}
+#zoom{display:none;padding:5px 0;border:0;font:600 14px system-ui;color:var(--teal);margin-bottom:7px}
+@media(max-width:875px){#zoom{display:block}.figure svg{min-width:0}.figure.wide svg{min-width:920px}.findings{grid-template-columns:1fr}.findings div{padding:15px 18px}}
+@media(max-width:720px){header small{display:none}nav{gap:0;justify-content:space-between}button{font-size:13px;padding:10px 3px}button span{display:none}
+.stack{gap:9px}label{font-size:10px}select{font-size:14px;max-width:100%;padding:8px 15px 8px 7px}.kicker{margin-top:28px}
+td,th{padding:10px 9px}.figure{border-radius:7px}.controls{gap:8px}.status{font-size:12px}footer{display:block}footer a{display:block}}
+@media print{body{background:#fff}.figure svg{min-width:0}.figure,.summary{break-inside:avoid}}
+</style>
+<header>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#102136"/><path d="M7 22V8H23M8 15H18" stroke="#65ecd1" stroke-width="3.5" fill="none"/><circle cx="22" cy="21" r="3" fill="#92b7ff"/></svg>FeedForge</div>
+<small>Nasdaq TotalView-ITCH 5.0 &nbsp; / &nbsp; Linux x86-64</small>
+<a href="https://github.com/uburuntu/FeedForge/tree/main/research/itch-performance">Source &amp; methods</a>
+</header>
+<main>
+<div class="kicker">C++ performance study &nbsp; / &nbsp; synthetic replay</div>
+<h1>Inside the decoder</h1>
+<p id="intro">Three experiments examine how a faster field reader behaves in full replay, when memory access dominates and what a timer can resolve on one virtual machine.</p>
+<nav aria-label="Experiment">
+<button type="button" aria-pressed="true">Overview</button>
+<button type="button" aria-pressed="false"><span>01</span>Timestamp</button>
+<button type="button" aria-pressed="false"><span>02</span>Working set</button>
+<button type="button" aria-pressed="false"><span>03</span>Tail latency</button>
+</nav>
+<div class="controls" id="switch-run">
+<label>Collection<select id="run"><option value="3">A · CPU 3 · initial</option><option value="1">B · CPU 1 · follow-up</option><option value="4">C · CPU 4 · follow-up</option></select></label>
+<span class="status" id="count"></span>
+</div>
+<button id="zoom" type="button" aria-pressed="false">Enlarge chart</button>
+<div class="figure" tabindex="0" aria-label="Full chart, horizontally scrollable on small screens"></div>
+<div class="hint" id="caption"></div>
+<div id="overview">
+<div class="findings">
+<div><small>01 · Timestamp</small><h3>18 of 18</h3>Clang replay comparisons favored a two-load reader. GCC changed direction across runs.</div>
+<div><small>02 · Working set</small><h3>829 of 864</h3>Paired blocks favored the table. Its advantage narrowed as access to the records became more expensive.</div>
+<div><small>03 · Tail latency</small><h3>95 of 96</h3>Paired p99s for emitted messages tied in raw ticks. The remaining pair favored the original switch.</div>
+</div>
+<p class="hint">Counts describe this guest. They include all warnings, all three runs and both compilers where indicated. Select a study above to inspect the measurements.</p>
+</div>
+<section class="summary" hidden>
+<h2 id="title"></h2>
+<p id="explain"></p>
+<div class="stack">
+<label>Compiler<select id="compiler"><option value="gcc">GCC 14.2</option><option value="clang">Clang 19.1</option></select></label>
+<label id="work">Workload<select id="workload"><option value="shuffled">Replay · shuffled</option><option value="grouped">Replay · grouped</option></select></label>
+<label id="layout">Addresses<select id="order"><option value="random">Permuted</option><option value="linear">Linear</option></select></label>
+<label id="tag">Message order<select id="message"><option value="shuffled">Shuffled</option><option value="grouped">Grouped</option></select></label>
+<label id="pop">Population<select id="population"><option value="all">All messages</option><option value="selected">Emitted</option><option value="skipped">Skipped</option></select></label>
+<label id="which">Quantile<select id="rank"><option value="p99">p99</option><option value="p999">p99.9</option><option value="p95">p95</option><option value="p50">p50</option></select></label>
+</div>
+<div aria-live="polite" class="hscroll" id="rows" tabindex="0"></div>
+<div class="hint" id="note"></div>
+<div class="hscroll" id="detail" tabindex="0"></div>
+<div class="hint" id="detail-note"></div>
+</section>
+<details id="assembly"><summary>Inspect the isolated reader assembly</summary>
+<label>Load strategy<select id="reader"><option value="stock">Stock</option><option value="split42">4 + 2</option><option value="split24">2 + 4</option><option value="overlap44">Overlapping 4 + 4</option></select></label>
+<pre id="listing"></pre></details>
+<div id="aside"><b>How to read the three collections</b>All three used the same KVM guest, binaries, inputs and schedules. After seeing noise in the initial run, we repeated the complete suite on two other logical CPUs. Each belongs to a different guest-reported L1 data cache group. Placement on physical cores is unknown. Keep the runs separate.</div>
+</main>
+<footer><span>AMD EPYC 9V74 guest · C++23 · No hardware counter access</span><a href="https://github.com/uburuntu/FeedForge">FeedForge on GitHub ↗</a></footer>
+<script type="application/json" id="archive">__RESULTS__</script>
+<script>
+const records=JSON.parse(document.querySelector("#archive").textContent);
+const by=id=>document.getElementById(id), value=id=>by(id).value;
+const tabs=[...document.querySelectorAll("nav button")], names=["timestamp","footprint","tails"];
+const fixed=(x,n=2)=>x.toFixed(n), percent=x=>fixed(100*x,1)+"%", ratio=x=>fixed(x,3)+"×";
+const table=(headers,rows)=>"<table><thead><tr>"+headers.map(s=>"<th>"+s+"</th>").join("")+"</tr></thead><tbody>"+
+ rows.map(row=>"<tr>"+row.map(cell=>"<td>"+cell+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+const namesOf={stock:"Stock",split42:"4 + 2",split24:"2 + 4",overlap44:"4 + 4"};
+const blocks=n=>Array.from({length:n},(_,i)=>String(i+1));
+const ratioCell=x=>'<span class="'+(x<1?'low':x>1?'high':'')+'">'+ratio(x)+'</span>';
+let section=-1;
+by("zoom").onclick=()=>{
+ const on=document.querySelector(".figure").classList.toggle("wide");
+ by("zoom").textContent=on?"Fit chart":"Enlarge chart";
+ by("zoom").setAttribute("aria-pressed",String(on));
+};
+for(const n of [0,1,56,58,59,60,61,62,63])by("workload").add(new Option("Field · offset "+n,"offset-"+String(n).padStart(2,"0")));
+function render(){
+ const obj=records[value("run")], cc=value("compiler"), data=obj.summary[names[section]];
+ tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i-1===section)));
+ const overview=section<0;
+ by("switch-run").hidden=overview;
+ by("overview").hidden=!overview;
+ document.querySelector(".summary").hidden=overview;
+ by("assembly").hidden=overview;
+ if(overview){
+  document.querySelector(".figure").innerHTML=records["3"].replication;
+  by("caption").textContent="The 4 + 2 and 2 + 4 readers split the six-byte timestamp. The 4 + 4 reader overlaps two bytes. Stock is the shipped byte reader.";
+  return;
+ }
+ for(const id of ["work","assembly"])by(id).hidden=section!==0;
+ by("layout").hidden=section!==1;
+ for(const id of ["tag","pop","which"])by(id).hidden=section!==2;
+ by("count").textContent=["704 processes","288 trials · 3 paths","33,554,432 timed calls"][section];
+ const figure=document.querySelector(".figure");
+ figure.innerHTML=obj.charts[names[section]];
+ by("caption").textContent=[
+ "Read each candidate against stock in the same column. Offset 59 is the first start that crosses a 64-byte line.",
+ "The bottom row uses a larger vertical range. Slots include padding. The decoder emits events for 7 of every 256 records.",
+ "The first panel pools observations. The second compares process quantiles within matched blocks. Ties use exact counter ticks."
+ ][section];
+ by("title").textContent=["From field loop to full replay","What changes with locality?","What does p99 hide?"][section];
+ by("explain").textContent=[
+ "Compare the same reader at different byte offsets, then switch to full replay. The compiler may generate different instructions inside the decoder.",
+ "Read the same messages through linear or permuted addresses. The touch control reads just the length and tag. Each block uses the same memory allocation for all three paths.",
+ "Look for ties in the exact tick counts below. The empty bracket measures timer overhead. The whole-loop comparison shows how much instrumentation changes throughput."
+ ][section];
+ let body,details,tip,note;
+ if(section===0){
+  const pick=value("workload"), all=data[cc+"/"+pick].lanes;
+  const keys=Object.keys(namesOf);
+  body=table(["Reader",pick.startsWith("offset")?"ns / field":"ns / frame","MAD / median","Paired time","Lower pairs","Flagged"],keys.map(k=>{
+    const r=all[k];return [namesOf[k], fixed(r.ns_per_frame,3),percent(r.relative_mad),k==="stock"?"reference":ratioCell(r.paired_ratio),k==="stock"?"—":r.faster_pairs+"/8",r.flagged+"/8"];
+  }));
+  details=table(["Paired time",...blocks(8)],keys.slice(1).map(k=>[namesOf[k],...all[k].pairs.map(ratioCell)]));
+  note="A flag marks a short or dispersed batch series. All observations remain. MAD is the median absolute deviation across processes.";
+  tip="Each column is one matched block. Ratios below 1 mean less elapsed time than stock. The aggregate uses the median log ratio.";
+  by("listing").textContent=obj.asm[cc+"-"+value("reader")];
+ } else if(section===1){
+  const rows=data.rows.filter(r=>r.order===value("order")&&r.compiler===cc);
+  const size=r=>r.kib<1024?r.kib+" KiB":r.kib/1024+" MiB";
+  body=table(["Slots","Touch","Switch","Table","Table MAD","Table / switch","Lower pairs"],rows.map(r=>[size(r),fixed(r.touch),fixed(r.switch),fixed(r.table),percent(r.table_mad),ratioCell(r.ratio),r.wins+"/6"]));
+  details=table(["Paired time",...blocks(6)],rows.map(r=>[size(r),...r.pairs.map(ratioCell)]));
+  note="Times are ns per input record. Each estimate uses six blocks. The MAD column shows relative variation across blocks.";
+  tip="All six orders of the three measured paths appear once per layout and size. The 256-record sequence changes between blocks.";
+ } else {
+  const k=cc+"/"+value("message")+"/", p=value("population"), q=value("rank");
+  const paths=["switch","table"], label=l=>l==="switch"?"Switch":"Table";
+  const vis=paths.flatMap(l=>[p,"empty"].map(g=>[label(l)+(g==="empty"?" · empty":""),data[k+l][g]]));
+  body=table(["Path","Samples","p50","p95","p99","p99.9","Max (µs)"],vis.map(([name,r])=>[name,r.n.toLocaleString("en-US"),...[r.p50,r.p95,r.p99,r.p999].map(v=>fixed(v,1)),fixed(r.max/1000,1)]));
+  details=table(["Ticks",...blocks(8)],vis.map(([name,r])=>[name,...r[q+"_ticks"]]));
+  details+=table(["Whole loop","Unbracketed","Instrumented","Slowdown","Above 78 ticks"],paths.map(l=>{
+    const r=data[k+l], a=r.unbracketed_ns_per_frame,b=r.instrumented_ns_per_frame;
+    return [label(l),fixed(a),fixed(b),fixed(b/a,1)+"×",fixed(obj.exceed[k+l]*100,2)+"%"];
+  }));
+  note="Percentiles in ns are medians across eight processes. Max is the single longest interval, shown in µs. Empty controls use all records.";
+  tip="The tick table uses the selected percentile. Whole-pass times use every record in ns/frame. The last column is the median share of all decode intervals longer than 78 ticks (about 30 ns).";
+ }
+ by("rows").innerHTML=body;
+ by("detail").innerHTML=details;
+ by("note").textContent=note;
+ by("detail-note").textContent=tip;
+}
+tabs.forEach((b,i)=>b.onclick=()=>{section=i-1;document.querySelector(".figure").scrollLeft=0;render()});
+document.querySelectorAll("select").forEach(s=>s.onchange=render);render();
+</script>
+</html>
