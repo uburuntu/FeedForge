@@ -1,0 +1,29 @@
+--- a/src/feedforgec/emit_cpp.cpp
++++ b/src/feedforgec/emit_cpp.cpp
+@@ -943,17 +943,9 @@
+-    append_line(output, 2U, "std::uint16_t expected_size{};");
+-    append_line(output, 2U, "switch (discriminator) {");
+-    for (const ffir_message_v1& message : ir.schema.messages) {
+-      const auto selected =
+-          std::ranges::find(ir.pipeline.events, message.discriminator,
+-                            &ffir_event_v1::source_discriminator);
+-      if (selected != ir.pipeline.events.end()) {
+-        continue;
+-      }
+-      append_line(output, 3U,
+-                  "case " + byte_literal(message.discriminator) + ":");
+-      append_line(output, 4U,
+-                  "expected_size = std::uint16_t{" +
+-                      std::to_string(message.size) + "U};");
+-      append_line(output, 4U, "break;");
+-    }
+-    append_line(output, 3U, "default:");
++    append_line(output, 2U, "static constexpr auto sizes = [] {");
++    append_line(output, 3U, "std::array<std::uint16_t, 256> table{};");
++    append_line(output, 3U, "for (const auto& entry : pipeline_metadata::known_messages) {");
++    append_line(output, 4U, "table[std::to_integer<unsigned char>(entry.discriminator)] = entry.size;");
++    append_line(output, 3U, "}");
++    append_line(output, 3U, "return table;");
++    append_line(output, 2U, "}();");
++    append_line(output, 2U, "const auto expected_size = sizes[discriminator];");
++    append_line(output, 2U, "if (expected_size == 0) {");

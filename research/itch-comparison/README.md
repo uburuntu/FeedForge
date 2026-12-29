@@ -95,6 +95,27 @@ Use the same terminal and Xcode version for preparation and collection. Keep `re
 
 For a cooled primary run after the pilot, use `python3 run.py collect --build results/build --out results/study --mode study --suite primary --projection orders`. Review the before/after power and thermal snapshots in `environment.jsonl`. The collector records available signals and assumes the foreground process uses the default QoS. The operator must check power transitions, thermal warnings and missing readings. See the [measurement rules](PROTOCOL.md) before reporting any performance claim.
 
+### Why do skipped messages cost time?
+
+The December match consumer ignores **97.38% of frames**. The decoder must still reject unknown tags and wrong sizes. In the Linux pilot, sparse replay exposed a much larger gap to groovg than broad replay. Inspecting the hot loop suggested a test. GCC 14.2 used an indirect jump for FeedForge's second switch, which validates the unselected messages. What if we looked up their sizes directly?
+
+The [experiment](skip_probe.py) applies a [small patch](probe/lookup.patch) to a temporary copy of the pinned generator. It creates a 256-entry table from the schema. Each entry is a 16-bit wire size, with zero reserved for unknown tags. The first switch still handles selected events. The shipped decoder, source pins and main comparison stay unchanged.
+
+| GCC 14.2 x86-64 in the sparse replay loop | Observed instructions, Intel syntax |
+|---|---|
+| Baseline switch | `movsxd rcx,DWORD PTR [rbp+rcx*4]` → `add rcx,rbp` → `jmp rcx` |
+| Table lookup | `movzx ebp,WORD PTR [rbp+rcx*2]` → `test bp,bp` → conditional jump for an unknown tag |
+
+After preparation, run this in the same shell. On Linux, add the same `--cpu N` used for the pilot.
+
+```sh
+python3 skip_probe.py --build results/build --out results/skip
+```
+
+Before timing, the [outcome check](probe/outcomes.cpp) compares status, tag, expected size, actual size and callback count for all 256 tags, lengths 0 through 64 and both sink decisions. That covers 33,280 combinations per projection. Sanitized traces must match the original on all seven inputs. The timed candidate must also match the independent observer.
+
+The probe runs six pairs per workload, alternating which decoder goes first. `summary.json` gives the median of the six paired table/switch time ratios and both process medians. Values below one favor the table. Use `raw.jsonl` to inspect variation. The Linux runs suggested the largest benefit on shuffled sparse input. The probe was designed after seeing the pilot, so keep it separate from the six-path comparison. Check the direction again under AppleClang and look for regressions on the broad workload. Attributing the change to branch misses requires hardware counters.
+
 ### Smaller independent checks
 
 From this directory, the following commands isolate the broad trace check, compiler experiment and schedule. Use separate new output folders.
