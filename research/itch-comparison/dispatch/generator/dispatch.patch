@@ -1,0 +1,17 @@
+--- a/src/feedforgec/emit_cpp.cpp
++++ b/src/feedforgec/emit_cpp.cpp
+@@ -847,0 +848,2 @@
++#include "dispatch.inc"
++
+@@ -908,0 +911,2 @@
++  } else if constexpr (study_unified) {
++    append_unified(output, ir);
+@@ -909,0 +914 @@
++    append_hot_paths(output, ir);
+@@ -911,0 +917,3 @@
++      if (hot_tag(event.source_discriminator)) {
++        continue;
++      }
+@@ -949 +957 @@
+-      if (selected != ir.pipeline.events.end()) {
++      if (hot_tag(message.discriminator) || selected != ir.pipeline.events.end()) {
