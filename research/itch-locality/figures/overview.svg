@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="839" viewBox="0 0 1320 839" aria-labelledby="panel1-t panel1-d">
+<title id="panel1-t">When should the callback prefetch?</title>
+<desc id="panel1-d">64 frames per call   /   paired p99 time relative to direct updates   /   lower is better</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="839.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      LOCALITY   /   01</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">When should the callback prefetch?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">64 frames per call   /   paired p99 time relative to direct updates   /   lower is better</text>
+<rect x="259.00" y="183.00" width="503.00" height="50.00" rx="8" fill="#112338"/>
+<text x="510.00" y="216.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">Clang 19.1</text>
+<text x="342.00" y="269.00" fill="#ffbe7b" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Hint 16</text>
+<text x="511.00" y="269.00" fill="#92b7ff" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Stage</text>
+<text x="680.00" y="269.00" fill="#66ecd0" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Guard</text>
+<text x="44.00" y="318.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Fixed hot</text>
+<rect x="259.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#8f451f"/>
+<text x="341.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.844×</text>
+<rect x="428.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#8f451f"/>
+<text x="510.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.700×</text>
+<rect x="597.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#333640"/>
+<text x="679.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.041×</text>
+<text x="44.00" y="373.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Fixed wide</text>
+<rect x="259.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="341.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.604×</text>
+<rect x="428.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="510.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.520×</text>
+<rect x="597.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="679.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.527×</text>
+<text x="44.00" y="428.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Rotating hot</text>
+<rect x="259.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#844323"/>
+<text x="341.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.472×</text>
+<rect x="428.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#673e2e"/>
+<text x="510.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.272×</text>
+<rect x="597.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#2f3542"/>
+<text x="679.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.031×</text>
+<text x="44.00" y="493.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Slow switches</text>
+<rect x="259.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="341.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.553×</text>
+<rect x="428.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="510.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.485×</text>
+<rect x="597.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="679.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.458×</text>
+<text x="44.00" y="548.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Fast switches</text>
+<rect x="259.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="341.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.639×</text>
+<rect x="428.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="510.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.553×</text>
+<rect x="597.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="679.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.623×</text>
+<text x="44.00" y="603.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Skewed</text>
+<rect x="259.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="341.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.620×</text>
+<rect x="428.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="510.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.521×</text>
+<rect x="597.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#114e51"/>
+<text x="679.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.834×</text>
+<text x="44.00" y="668.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">50% selected</text>
+<rect x="259.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#0a5d56"/>
+<text x="341.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.719×</text>
+<rect x="428.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#066558"/>
+<text x="510.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.655×</text>
+<rect x="597.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#1b374a"/>
+<text x="679.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.983×</text>
+<text x="44.00" y="723.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">2.62% selected</text>
+<rect x="259.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#124b50"/>
+<text x="341.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.858×</text>
+<rect x="428.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#134a50"/>
+<text x="510.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.864×</text>
+<rect x="597.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#1a3b4b"/>
+<text x="679.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.966×</text>
+<rect x="771.00" y="183.00" width="503.00" height="50.00" rx="8" fill="#112338"/>
+<text x="1022.00" y="216.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">GCC 14.2</text>
+<text x="854.00" y="269.00" fill="#ffbe7b" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Hint 16</text>
+<text x="1023.00" y="269.00" fill="#92b7ff" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Stage</text>
+<text x="1192.00" y="269.00" fill="#66ecd0" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Guard</text>
+<rect x="771.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#8f451f"/>
+<text x="853.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">2.093×</text>
+<rect x="940.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#8f451f"/>
+<text x="1022.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.871×</text>
+<rect x="1109.00" y="286.00" width="164.00" height="49.00" rx="5" fill="#343640"/>
+<text x="1191.00" y="318.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.043×</text>
+<rect x="771.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="853.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.633×</text>
+<rect x="940.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1022.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.531×</text>
+<rect x="1109.00" y="341.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1191.00" y="373.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.521×</text>
+<rect x="771.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#8f451f"/>
+<text x="853.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.643×</text>
+<rect x="940.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#7a4127"/>
+<text x="1022.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.398×</text>
+<rect x="1109.00" y="396.00" width="164.00" height="49.00" rx="5" fill="#253346"/>
+<text x="1191.00" y="428.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.008×</text>
+<rect x="771.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#0c5854"/>
+<text x="853.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.754×</text>
+<rect x="940.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1022.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.623×</text>
+<rect x="1109.00" y="461.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1191.00" y="493.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.583×</text>
+<rect x="771.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#0c5854"/>
+<text x="853.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.758×</text>
+<rect x="940.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#066558"/>
+<text x="1022.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.653×</text>
+<rect x="1109.00" y="516.00" width="164.00" height="49.00" rx="5" fill="#066558"/>
+<text x="1191.00" y="548.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.656×</text>
+<rect x="771.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#0a5c55"/>
+<text x="853.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.726×</text>
+<rect x="940.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1022.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.603×</text>
+<rect x="1109.00" y="571.00" width="164.00" height="49.00" rx="5" fill="#124b50"/>
+<text x="1191.00" y="603.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.860×</text>
+<rect x="771.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#095f57"/>
+<text x="853.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.698×</text>
+<rect x="940.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#056759"/>
+<text x="1022.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.622×</text>
+<rect x="1109.00" y="636.00" width="164.00" height="49.00" rx="5" fill="#1b394a"/>
+<text x="1191.00" y="668.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.976×</text>
+<rect x="771.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#193d4c"/>
+<text x="853.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.952×</text>
+<rect x="940.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#1a3a4b"/>
+<text x="1022.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.968×</text>
+<rect x="1109.00" y="691.00" width="164.00" height="49.00" rx="5" fill="#1e3248"/>
+<text x="1191.00" y="723.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.000×</text>
+<polyline points="44.00,771.00 1276.00,771.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="811.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Teal means less time than Direct. Amber means more. Hint 16 and Stage always prefetch. Guard switches between Stage and Direct.</text>
+</svg>

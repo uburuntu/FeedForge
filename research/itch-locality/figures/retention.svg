@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="794" viewBox="0 0 1320 794" aria-labelledby="panel6-t panel6-d">
+<title id="panel6-t">Can the policy recognize returning hot keys?</title>
+<desc id="panel6-d">Four calls per phase   /   fresh trials   /   paired p99 in each phase includes the first call</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="794.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      LOCALITY   /   06</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">Can the policy recognize returning hot keys?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Four calls per phase   /   fresh trials   /   paired p99 in each phase includes the first call</text>
+<rect x="380.00" y="177.00" width="439.00" height="50.00" rx="6" fill="#112338"/>
+<text x="599.00" y="210.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">Clang 19.1</text>
+<text x="489.00" y="265.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Hot / Direct</text>
+<text x="711.00" y="265.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Wide / Hint 16</text>
+<text x="44.00" y="312.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700">Guard</text>
+<text x="44.00" y="338.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">2 of 3 hits</text>
+<rect x="380.00" y="289.00" width="217.00" height="64.00" rx="6" fill="#4b3a38"/>
+<text x="488.00" y="329.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">1.128×</text>
+<rect x="602.00" y="289.00" width="217.00" height="64.00" rx="6" fill="#183f4c"/>
+<text x="710.00" y="329.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.941×</text>
+<text x="44.00" y="384.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700">Five</text>
+<text x="44.00" y="410.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">2 of 5 hits</text>
+<rect x="380.00" y="361.00" width="217.00" height="64.00" rx="6" fill="#44383a"/>
+<text x="488.00" y="401.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">1.101×</text>
+<rect x="602.00" y="361.00" width="217.00" height="64.00" rx="6" fill="#105051"/>
+<text x="710.00" y="401.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.823×</text>
+<text x="44.00" y="456.00" fill="#ffbe7b" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700">Retain</text>
+<text x="44.00" y="482.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">2 of 5 + recurring keys</text>
+<rect x="380.00" y="433.00" width="217.00" height="64.00" rx="6" fill="#263345"/>
+<text x="488.00" y="473.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">1.010×</text>
+<rect x="602.00" y="433.00" width="217.00" height="64.00" rx="6" fill="#0f5252"/>
+<text x="710.00" y="473.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.806×</text>
+<rect x="839.00" y="177.00" width="439.00" height="50.00" rx="6" fill="#112338"/>
+<text x="1058.00" y="210.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">GCC 14.2</text>
+<text x="948.00" y="265.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Hot / Direct</text>
+<text x="1170.00" y="265.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Wide / Hint 16</text>
+<rect x="839.00" y="289.00" width="217.00" height="64.00" rx="6" fill="#693f2d"/>
+<text x="947.00" y="329.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">1.284×</text>
+<rect x="1061.00" y="289.00" width="217.00" height="64.00" rx="6" fill="#193e4c"/>
+<text x="1169.00" y="329.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.950×</text>
+<rect x="839.00" y="361.00" width="217.00" height="64.00" rx="6" fill="#593c33"/>
+<text x="947.00" y="401.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">1.192×</text>
+<rect x="1061.00" y="361.00" width="217.00" height="64.00" rx="6" fill="#114d51"/>
+<text x="1169.00" y="401.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.841×</text>
+<rect x="839.00" y="433.00" width="217.00" height="64.00" rx="6" fill="#1b384a"/>
+<text x="947.00" y="473.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.981×</text>
+<rect x="1061.00" y="433.00" width="217.00" height="64.00" rx="6" fill="#114f51"/>
+<text x="1169.00" y="473.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="24" font-weight="400">0.830×</text>
+<polyline points="44.00,525.00 1276.00,525.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="567.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="700">Hot calls sent to Stage</text>
+<text x="44.00" y="598.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">Lower means fewer</text>
+<text x="44.00" y="624.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="400">unnecessary prefetches</text>
+<text x="380.00" y="570.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Guard</text>
+<rect x="493.00" y="554.00" width="616.00" height="19.00" rx="4" fill="#112338"/>
+<rect x="493.00" y="554.00" width="616.00" height="19.00" rx="4" fill="#66ecd0"/>
+<text x="1264.00" y="570.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">8.11%</text>
+<text x="380.00" y="623.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Five</text>
+<rect x="493.00" y="607.00" width="616.00" height="19.00" rx="4" fill="#112338"/>
+<rect x="493.00" y="607.00" width="89.06" height="19.00" rx="4" fill="#92b7ff"/>
+<text x="1264.00" y="623.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">1.17%</text>
+<text x="380.00" y="676.00" fill="#ffbe7b" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Retain</text>
+<rect x="493.00" y="660.00" width="616.00" height="19.00" rx="4" fill="#112338"/>
+<rect x="493.00" y="660.00" width="0.00" height="19.00" rx="4" fill="#ffbe7b"/>
+<text x="1264.00" y="676.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400">0.00%</text>
+<polyline points="44.00,726.00 1276.00,726.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="766.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Each compiler contributed 18 pairs per comparison. Five isolates threshold changes. Retain also remembers keys that repeat.</text>
+</svg>

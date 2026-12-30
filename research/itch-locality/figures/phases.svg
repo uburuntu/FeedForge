@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="882" viewBox="0 0 1320 882" aria-labelledby="panel2-t panel2-d">
+<title id="panel2-t">What does the full-stream p99 hide?</title>
+<desc id="panel2-d">Guard divided by the reference in each phase   /   24 matched pairs per value</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="882.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      LOCALITY   /   02</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">What does the full-stream p99 hide?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Guard divided by the reference in each phase   /   24 matched pairs per value</text>
+<rect x="241.00" y="180.00" width="513.00" height="48.00" rx="7" fill="#112338"/>
+<text x="497.00" y="212.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">Clang 19.1</text>
+<text x="367.00" y="266.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Hot / Direct</text>
+<text x="44.00" y="324.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Slow switches</text>
+<text x="44.00" y="353.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">128 calls</text>
+<rect x="241.00" y="288.00" width="252.00" height="92.00" rx="7" fill="#3f373c"/>
+<text x="367.00" y="325.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.079×</text>
+<text x="367.00" y="357.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">6 lower   /   0 tied</text>
+<text x="44.00" y="424.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Fast switches</text>
+<text x="44.00" y="453.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">4 calls</text>
+<rect x="241.00" y="388.00" width="252.00" height="92.00" rx="7" fill="#553b34"/>
+<text x="367.00" y="425.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.175×</text>
+<text x="367.00" y="457.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">5 lower   /   0 tied</text>
+<text x="44.00" y="524.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">Skewed</text>
+<text x="44.00" y="553.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">64 calls</text>
+<rect x="241.00" y="488.00" width="252.00" height="92.00" rx="7" fill="#14474f"/>
+<text x="367.00" y="525.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.886×</text>
+<text x="367.00" y="557.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">19 lower   /   0 tied</text>
+<text x="44.00" y="624.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">50% selected</text>
+<text x="44.00" y="653.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">128 calls</text>
+<rect x="241.00" y="588.00" width="252.00" height="92.00" rx="7" fill="#1e3248"/>
+<text x="367.00" y="625.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.000×</text>
+<text x="367.00" y="657.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">12 lower   /   1 tied</text>
+<text x="44.00" y="724.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700">2.62% selected</text>
+<text x="44.00" y="753.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">128 calls</text>
+<rect x="241.00" y="688.00" width="252.00" height="92.00" rx="7" fill="#333640"/>
+<text x="367.00" y="725.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.043×</text>
+<text x="367.00" y="757.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">6 lower   /   6 tied</text>
+<text x="626.00" y="266.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Wide / Hint 16</text>
+<rect x="500.00" y="288.00" width="252.00" height="92.00" rx="7" fill="#0f5152"/>
+<text x="626.00" y="325.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.808×</text>
+<text x="626.00" y="357.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">21 lower   /   1 tied</text>
+<rect x="500.00" y="388.00" width="252.00" height="92.00" rx="7" fill="#193d4c"/>
+<text x="626.00" y="425.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.952×</text>
+<text x="626.00" y="457.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">17 lower   /   0 tied</text>
+<rect x="500.00" y="488.00" width="252.00" height="92.00" rx="7" fill="#7b4226"/>
+<text x="626.00" y="525.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.404×</text>
+<text x="626.00" y="557.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">6 lower   /   0 tied</text>
+<rect x="500.00" y="588.00" width="252.00" height="92.00" rx="7" fill="#764128"/>
+<text x="626.00" y="625.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.370×</text>
+<text x="626.00" y="657.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">1 lower   /   0 tied</text>
+<rect x="500.00" y="688.00" width="252.00" height="92.00" rx="7" fill="#41383b"/>
+<text x="626.00" y="725.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.088×</text>
+<text x="626.00" y="757.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">8 lower   /   1 tied</text>
+<rect x="765.00" y="180.00" width="513.00" height="48.00" rx="7" fill="#112338"/>
+<text x="1021.00" y="212.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">GCC 14.2</text>
+<text x="891.00" y="266.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Hot / Direct</text>
+<rect x="765.00" y="288.00" width="252.00" height="92.00" rx="7" fill="#6c3f2c"/>
+<text x="891.00" y="325.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.306×</text>
+<text x="891.00" y="357.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">4 lower   /   0 tied</text>
+<rect x="765.00" y="388.00" width="252.00" height="92.00" rx="7" fill="#7a4127"/>
+<text x="891.00" y="425.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.400×</text>
+<text x="891.00" y="457.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">3 lower   /   0 tied</text>
+<rect x="765.00" y="488.00" width="252.00" height="92.00" rx="7" fill="#15464e"/>
+<text x="891.00" y="525.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.894×</text>
+<text x="891.00" y="557.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">17 lower   /   0 tied</text>
+<rect x="765.00" y="588.00" width="252.00" height="92.00" rx="7" fill="#273445"/>
+<text x="891.00" y="625.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.013×</text>
+<text x="891.00" y="657.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">10 lower   /   1 tied</text>
+<rect x="765.00" y="688.00" width="252.00" height="92.00" rx="7" fill="#3c373d"/>
+<text x="891.00" y="725.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.069×</text>
+<text x="891.00" y="757.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">7 lower   /   5 tied</text>
+<text x="1150.00" y="266.00" fill="#b1c2d8" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Wide / Hint 16</text>
+<rect x="1024.00" y="288.00" width="252.00" height="92.00" rx="7" fill="#13494f"/>
+<text x="1150.00" y="325.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.873×</text>
+<text x="1150.00" y="357.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">20 lower   /   0 tied</text>
+<rect x="1024.00" y="388.00" width="252.00" height="92.00" rx="7" fill="#15444e"/>
+<text x="1150.00" y="425.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">0.906×</text>
+<text x="1150.00" y="457.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">18 lower   /   0 tied</text>
+<rect x="1024.00" y="488.00" width="252.00" height="92.00" rx="7" fill="#5a3c32"/>
+<text x="1150.00" y="525.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.200×</text>
+<text x="1150.00" y="557.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">3 lower   /   0 tied</text>
+<rect x="1024.00" y="588.00" width="252.00" height="92.00" rx="7" fill="#764128"/>
+<text x="1150.00" y="625.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.372×</text>
+<text x="1150.00" y="657.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">1 lower   /   0 tied</text>
+<rect x="1024.00" y="688.00" width="252.00" height="92.00" rx="7" fill="#45383a"/>
+<text x="1150.00" y="725.00" fill="#f4f7fc" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="400">1.102×</text>
+<text x="1150.00" y="757.00" fill="#f4f7fc" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">8 lower   /   2 tied</text>
+<polyline points="44.00,814.00 1276.00,814.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="854.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">The first call of every phase is included. A ratio near 1 across sessions can still miss the 1.05× limit in an individual session.</text>
+</svg>

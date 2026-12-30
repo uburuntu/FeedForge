@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Burst latency](research/itch-latency/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Adaptive prefetch](research/itch-locality/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -35,6 +35,43 @@ paths stay under `research/`. The public C++20 decoder is unchanged.
 [Full comparison and repeat](research/itch-acceleration/PEERS.md) ·
 [SIMD and software prefetching](research/itch-acceleration/README.md) ·
 [Methods and sources](research/itch-acceleration/PROTOCOL.md)
+
+### When should a callback prefetch?
+
+Always prefetching the next state row [nearly doubled p99 on hot keys](research/itch-latency/README.md).
+What if the callback could recognize recent symbols and skip that work?
+
+**Guard** samples a short, bounds-checked prefix, then chooses direct
+updates or a prefetch buffer for the whole call. We measured 64-frame
+bursts with a per-symbol activity monitor, including classification,
+checked decoding and every pending write.
+
+[![Paired p99 relative to direct updates. Guard cuts fixed wide p99 by about 47% on Clang and 48% on GCC. Always prefetching costs much more on hot keys.](research/itch-locality/figures/overview.svg)](research/itch-locality/README.md)
+
+On fixed wide keys, Guard beat direct writes in **24 of 24 pairs**
+under each compiler. But when locality flipped every four calls, the
+Clang p99 for the whole stream fell **38%** while hot-phase p99 rose
+**17.5%**. In a separate experiment, we changed the switching rules and
+added a 512-byte table for recurring keys. Hot calls then took **1.0%**
+longer than direct writes under Clang. One session still exceeded
+our 5% limit.
+
+[Changing locality](research/itch-locality/README.md) ·
+[Remembering recurring keys](research/itch-locality/RETENTION.md) ·
+[Measurement protocol](research/itch-locality/PROTOCOL.md) ·
+[Dense throughput](research/itch-dense/README.md)
+
+These synthetic results cover in-memory replay on a shared Linux VM.
+The public decoder is unchanged. Generate the interactive report with
+Python 3.11+ and open `out/locality/FeedForge-Locality.html`. Select
+**Fast switches**, then change **All calls** to **All hot**.
+
+```sh
+python3 research/itch-locality/publish.py --out out/locality
+```
+
+<details>
+<summary>Earlier studies on burst latency, dense and sparse replay, SIMD and prefetching</summary>
 
 ### Does the throughput lead survive at p99?
 
@@ -68,9 +105,6 @@ python3 research/itch-latency/publish.py --out out/latency
 [Measurement protocol](research/itch-latency/PROTOCOL.md) ·
 [Full results](research/itch-latency/RESULTS.md) ·
 [Dense throughput study](research/itch-dense/README.md)
-
-<details>
-<summary>Earlier experiments with dense and sparse replay, adaptive dispatch, SIMD and prefetching</summary>
 
 ### What if every message needs a callback?
 
