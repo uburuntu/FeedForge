@@ -15,6 +15,7 @@
 #include "lower.hpp"
 #include "parse_toml.hpp"
 #include "sha256.hpp"
+#include "visitor_symbols.hpp"
 
 namespace {
 
@@ -355,6 +356,63 @@ void test_replay_lowering() {
   check(!compiler::emit_cpp(ir), "mismatched replay profile and variant are rejected");
 }
 
+void test_visitor_symbols() {
+  // GNU nm -S -C --defined-only on the Clang varied-callback replay object.
+  const std::string replay = "study::itch50_matches::replay_binary_file<Receiver>("
+                             "std::span<std::byte const, 18446744073709551615ul>, Receiver&) "
+                             "requires sink_for_all_selected_events<Receiver>";
+  const auto outer = "0000000000000000 000000000000061a W feedforge::replay_summary " + replay;
+  const auto routes = "0000000000000000 0000000000000400 V " + replay + "::routes";
+  const auto skips = "0000000000000000 0000000000000100 V " + replay + "::skips";
+  const auto visitor =
+      "0000000000000000 0000000000000134 W " + replay +
+      "::{lambda(unsigned char, std::byte const*, feedforge::profile::detail::replay_route)#1}"
+      "::operator()(unsigned char, std::byte const*, feedforge::profile::detail::replay_route) "
+      "const";
+  const auto tables = outer + '\n' + skips + '\n' + routes + '\n';
+  const auto report = tables + visitor;
+  const auto selected = [](std::string_view symbols) {
+    return compiler::outlined_visitor(symbols, "study::itch50_matches");
+  };
+  check(selected(report), "recognize the outlined visitor without a final newline");
+  check(selected("\n" + visitor + "\r\n" + routes + "\r\n" + outer + "\r\n"),
+        "symbol order, blank lines and CRLF do not affect selection");
+  check(!compiler::outlined_visitor(report, "itch50_matches") &&
+            !compiler::outlined_visitor(report, "study::itch50_match"),
+        "require the full pipeline namespace");
+  check(!selected("") && !selected("no symbols\n"), "empty and unknown reports keep the lambda");
+  check(!selected(tables), "no outlined call keeps the lambda");
+  check(!selected(routes + '\n' + visitor), "require the replay function");
+  check(!selected(outer + '\n' + skips + '\n' + visitor), "require shared replay routes");
+  for (const auto* duplicate : {&outer, &routes, &visitor}) {
+    check(!selected(report + '\n' + *duplicate), "duplicate evidence is ambiguous");
+  }
+  auto other = visitor;
+  while (other.contains("Receiver")) {
+    other.replace(other.find("Receiver"), 8U, "Other");
+  }
+  check(!selected(tables + other) && !selected(report + '\n' + other),
+        "never combine different sink instantiations");
+  auto unrelated = visitor;
+  unrelated.replace(unrelated.find("#1"), 2U, "#2");
+  check(!selected(tables + unrelated) && selected(report + '\n' + unrelated),
+        "another lambda is neither evidence nor a duplicate");
+  check(!selected(report + " [clone .cold]"), "require the exact call operator suffix");
+
+  // Each malformed line would otherwise complete the same matching report.
+  for (const auto index : {0U, 16U, 17U, 33U, 34U, 35U}) {
+    auto invalid = visitor;
+    invalid[index] = 'x';
+    check(!selected(tables + invalid), "reject malformed nm fields or a non-function visitor");
+  }
+  auto empty_function = visitor;
+  empty_function.replace(17U, 16U, "0000000000000000");
+  check(!selected(tables + empty_function), "zero-size symbols cannot establish outlining");
+  auto wrong_kind = routes;
+  wrong_kind[34] = 'T';
+  check(!selected(outer + '\n' + wrong_kind + '\n' + visitor), "routes must be a data symbol");
+}
+
 void test_emission_invariants() {
   compiler::ffir_v1 invalid = mapping_ir();
   invalid.pipeline.events[0].event = "decoder";
@@ -390,6 +448,7 @@ int main() {
   test_golden_and_determinism();
   test_exact_value_mappings_and_escaping();
   test_replay_lowering();
+  test_visitor_symbols();
   test_emission_invariants();
 
   if (failures != 0) {

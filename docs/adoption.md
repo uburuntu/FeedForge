@@ -195,11 +195,53 @@ the schema's strong C++ types. Pipeline TOML cannot contain C++, computed or
 renamed fields, expressions, changed wire layout, or an unselected-message
 policy other than `"skip"`.
 
-For a `replay_checked` pipeline that supports
-[shared field loads](architecture.md#profiles-and-backend-variants), add the
-optional `INLINE_VISITOR` keyword to `feedforge_generate()` to pass
-`--inline-visitor` to the compiler. Generation fails for ineligible pipelines.
-Omit the keyword to keep the v1.1 behavior.
+### Choosing a replay visitor
+
+For a `replay_checked` pipeline with
+[shared field loads](architecture.md#profiles-and-backend-variants), the
+default keeps v1.1's ordinary visitor. `INLINE_VISITOR` requests inlining
+unconditionally and fails for ineligible pipelines. `VISITOR_PROBE` lets
+`feedforgec` inspect how your C++ compiler optimized a particular sink.
+Choose at most one option.
+
+For example, put the sink and the call to `replay_binary_file()` in
+`replay.cpp`. Include `<feedforge/generated/matches.hpp>` there. Use the same
+source and compile settings for the probe and the real consumer.
+
+```cmake
+find_package(FeedForge 1.2 CONFIG REQUIRED)
+add_library(matches_probe OBJECT replay.cpp)
+add_executable(replay main.cpp replay.cpp)
+foreach(target IN ITEMS matches_probe replay)
+  target_compile_features(${target} PRIVATE cxx_std_20)
+  set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
+endforeach()
+
+feedforge_generate(
+  NAME matches
+  SCHEMA nasdaq_totalview_itch_5_0
+  PIPELINE "${FeedForge_DOC_DIR}/pipelines/matches.toml"
+  VISITOR_PROBE matches_probe
+)
+target_link_libraries(replay PRIVATE FeedForge::generated::matches)
+```
+
+Use a dedicated, single-source `OBJECT` library in the same CMake directory.
+FeedForge supplies the private ordinary header and runtime. Leave the probe
+out of the final link. The build inspects its object with GNU `nm`, then
+passes `feedforge-generated/matches/probe/symbols.txt` to
+`feedforgec compile --visitor-symbols`. A uniquely identified out-of-line
+visitor triggers the inline request. Ambiguous or absent evidence keeps
+the ordinary visitor. The build never runs the probe. Changes to the source,
+included headers or compile options that rebuild the object refresh the
+decision.
+
+This costs one extra compile of `replay.cpp`. Use a native Linux ELF64 build
+with a single configuration (`Release`, `RelWithDebInfo` or `MinSizeRel`),
+LTO disabled and GNU `nm` (set `-DCMAKE_NM=/usr/bin/nm` if needed). Omit
+`OUTPUT` or use its canonical suffix. Keep sink definitions, target flags and
+CPU settings in sync. A single decision applies to the entire generated header,
+so measure the complete consumer if several sinks share it.
 
 ### Custom output contract
 

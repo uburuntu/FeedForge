@@ -2,7 +2,7 @@ include_guard(GLOBAL)
 
 function(feedforge_generate)
   set(_options INLINE_VISITOR)
-  set(_one_value_args NAME SCHEMA PIPELINE OUTPUT)
+  set(_one_value_args NAME SCHEMA PIPELINE OUTPUT VISITOR_PROBE)
   cmake_parse_arguments(PARSE_ARGV 0 FF "${_options}" "${_one_value_args}" "")
 
   if(FF_UNPARSED_ARGUMENTS)
@@ -184,7 +184,29 @@ function(feedforge_generate)
   endif()
 
   set(_compile_options "")
-  if(FF_INLINE_VISITOR)
+  if(DEFINED FF_VISITOR_PROBE)
+    if(FF_INLINE_VISITOR)
+      message(FATAL_ERROR "VISITOR_PROBE and INLINE_VISITOR are mutually exclusive")
+    endif()
+    if(NOT _output STREQUAL "${_include_root}/feedforge/generated/${FF_NAME}.hpp")
+      message(
+        FATAL_ERROR
+        "VISITOR_PROBE requires OUTPUT ending in feedforge/generated/${FF_NAME}.hpp"
+      )
+    endif()
+    set(_probe_dir "${CMAKE_CURRENT_BINARY_DIR}/feedforge-generated/${FF_NAME}/probe")
+    cmake_path(IS_PREFIX _probe_dir "${_output}" NORMALIZE _overlap)
+    if(_overlap)
+      message(FATAL_ERROR "OUTPUT overlaps the private probe directory: ${_probe_dir}")
+    endif()
+    set(_symbols "${_probe_dir}/symbols.txt")
+    _feedforge_visitor_probe(
+      "${FF_VISITOR_PROBE}" "${FF_NAME}" "${_schema}" "${_pipeline}"
+      "${_generator_dependencies}" "${_symbols}"
+    )
+    list(APPEND _generator_dependencies "${_symbols}")
+    list(APPEND _compile_options --visitor-symbols "${_symbols}")
+  elseif(FF_INLINE_VISITOR)
     list(APPEND _compile_options --inline-visitor)
   endif()
 
@@ -216,3 +238,73 @@ function(feedforge_generate)
   )
 endfunction()
 
+# Compile the caller's real replay translation unit against an ordinary header.
+# Its object is inspected only. No probe usage requirements reach the consumer.
+function(_feedforge_visitor_probe target name schema pipeline dependencies report)
+  if(NOT TARGET "${target}")
+    message(FATAL_ERROR "feedforge_generate: VISITOR_PROBE target does not exist: ${target}")
+  endif()
+  get_target_property(_type "${target}" TYPE)
+  get_target_property(_alias "${target}" ALIASED_TARGET)
+  get_target_property(_imported "${target}" IMPORTED)
+  get_property(_sources TARGET "${target}" PROPERTY SOURCES)
+  get_target_property(_dir "${target}" BINARY_DIR)
+  list(LENGTH _sources _count)
+  if(_alias OR _imported OR NOT _type STREQUAL "OBJECT_LIBRARY" OR
+     NOT _count EQUAL 1 OR NOT _dir STREQUAL CMAKE_CURRENT_BINARY_DIR)
+    message(
+      FATAL_ERROR
+      "VISITOR_PROBE requires a dedicated single-source OBJECT library "
+      "in the current directory: ${target}"
+    )
+  endif()
+
+  get_property(_multi GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+  string(TOUPPER "${CMAKE_BUILD_TYPE}" _config)
+  if(CMAKE_CROSSCOMPILING OR NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR
+     NOT CMAKE_EXECUTABLE_FORMAT STREQUAL "ELF" OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR
+     _multi OR NOT _config MATCHES "^(RELEASE|RELWITHDEBINFO|MINSIZEREL)$")
+    message(FATAL_ERROR "VISITOR_PROBE requires an optimized single-config native Linux ELF64 build")
+  endif()
+  get_property(_ipo TARGET "${target}" PROPERTY INTERPROCEDURAL_OPTIMIZATION_${_config})
+  if(NOT DEFINED _ipo)
+    get_target_property(_ipo "${target}" INTERPROCEDURAL_OPTIMIZATION)
+  endif()
+  if(_ipo)
+    message(FATAL_ERROR "VISITOR_PROBE requires a non-LTO object: ${target}")
+  endif()
+  execute_process(
+    COMMAND "${CMAKE_NM}" --version
+    OUTPUT_VARIABLE _version RESULT_VARIABLE _status
+  )
+  if(NOT _status EQUAL 0 OR NOT _version MATCHES "^GNU nm")
+    message(FATAL_ERROR "VISITOR_PROBE requires GNU nm. Set CMAKE_NM to its full path.")
+  endif()
+
+  cmake_path(GET report PARENT_PATH _dir)
+  set(_header "${_dir}/include/feedforge/generated/${name}.hpp")
+  add_custom_command(
+    OUTPUT "${_header}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${_dir}/include/feedforge/generated"
+    COMMAND "$<TARGET_FILE:FeedForge::compiler>" compile
+            --schema "${schema}" --pipeline "${pipeline}" --output "${_header}"
+    DEPENDS ${dependencies}
+    COMMENT "Generating ordinary FeedForge visitor for ${target}"
+    VERBATIM
+  )
+  target_sources("${target}" PRIVATE "${_header}")
+  target_include_directories("${target}" BEFORE PRIVATE "${_dir}/include")
+  target_link_libraries("${target}" PRIVATE FeedForge::runtime)
+
+  set(_script "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/FeedForgeVisitorSymbols.cmake")
+  # Target dependency orders the build. The object path makes recompilation
+  # (including flag-only changes) invalidate the report on Make and Ninja.
+  add_custom_command(
+    OUTPUT "${report}"
+    COMMAND "${CMAKE_COMMAND}" "-DNM=${CMAKE_NM}" "-DOBJECT=$<TARGET_OBJECTS:${target}>"
+            "-DREPORT=${report}" -P "${_script}"
+    DEPENDS "${target}" "$<TARGET_OBJECTS:${target}>" "${_script}" "${CMAKE_NM}"
+    COMMENT "Inspecting FeedForge visitor in ${target}"
+    VERBATIM
+  )
+endfunction()

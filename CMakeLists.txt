@@ -377,6 +377,7 @@ install(
     "${CMAKE_CURRENT_BINARY_DIR}/FeedForgeConfig.cmake"
     "${CMAKE_CURRENT_BINARY_DIR}/FeedForgeConfigVersion.cmake"
     cmake/FeedForgeGenerate.cmake
+    cmake/FeedForgeVisitorSymbols.cmake
   DESTINATION "${_feedforge_package_dir}"
   COMPONENT Development
 )

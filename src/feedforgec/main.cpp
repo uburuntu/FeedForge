@@ -18,6 +18,7 @@
 #include "lower.hpp"
 #include "model.hpp"
 #include "parse_toml.hpp"
+#include "visitor_symbols.hpp"
 
 namespace {
 
@@ -36,6 +37,7 @@ struct options {
   std::string pipeline;
   std::string output;
   bool inline_visitor{};
+  std::string visitor_symbols;
 };
 
 [[nodiscard]] compiler::diagnostic usage_error(std::string message) {
@@ -48,7 +50,7 @@ void print_help(std::ostream& output) {
          << "Usage:\n"
          << "  feedforgec validate --schema <file> [--pipeline <file>]\n"
          << "  feedforgec compile --schema <file> --pipeline <file> "
-            "--output <file> [--inline-visitor]\n"
+            "--output <file> [--inline-visitor | --visitor-symbols <file>]\n"
          << "  feedforgec dump-ir --schema <file> --pipeline <file> "
             "--output <file>\n"
          << "  feedforgec --version\n"
@@ -105,6 +107,11 @@ void print_help(std::ostream& output) {
         return std::unexpected(usage_error("duplicate option '--inline-visitor'"));
       }
       parsed.inline_visitor = true;
+    } else if (flag == "--visitor-symbols") {
+      if (parsed.action != command::compile) {
+        return std::unexpected(usage_error("--visitor-symbols requires compile"));
+      }
+      parsed_option = read_path(index, flag, parsed.visitor_symbols);
     } else if (flag == "--schema") {
       parsed_option = read_path(index, flag, parsed.schema);
     } else if (flag == "--pipeline") {
@@ -120,6 +127,10 @@ void print_help(std::ostream& output) {
     }
   }
 
+  if (parsed.inline_visitor && !parsed.visitor_symbols.empty()) {
+    return std::unexpected(
+        usage_error("--inline-visitor and --visitor-symbols are mutually exclusive"));
+  }
   if (parsed.schema.empty()) {
     return std::unexpected(usage_error("--schema is required"));
   }
@@ -194,17 +205,24 @@ int run(const options& parsed) {
   }
 
   if (same_filesystem_location(parsed.output, parsed.schema) ||
-      same_filesystem_location(parsed.output, parsed.pipeline)) {
-    return report(compiler::make_diagnostic(
-                      "FFCLI002", parsed.output, compiler::source_mark{},
-                      "output",
-                      "--output must not name the schema or pipeline path"),
+      same_filesystem_location(parsed.output, parsed.pipeline) ||
+      same_filesystem_location(parsed.output, parsed.visitor_symbols)) {
+    return report(compiler::make_diagnostic("FFCLI002", parsed.output, compiler::source_mark{},
+                                            "output", "--output must not name an input path"),
                   2);
   }
 
   std::string rendered;
   if (parsed.action == command::compile) {
-    auto rendered_cpp = compiler::emit_cpp(ir, parsed.inline_visitor);
+    bool force_inline = parsed.inline_visitor;
+    if (!parsed.visitor_symbols.empty()) {
+      auto symbols = compiler::read_source_file(parsed.visitor_symbols, "visitor_symbols");
+      if (!symbols) {
+        return report(symbols.error(), symbols.error().code == "FFIO001" ? 3 : 2);
+      }
+      force_inline = compiler::outlined_visitor(*symbols, ir.pipeline.cpp_namespace);
+    }
+    auto rendered_cpp = compiler::emit_cpp(ir, force_inline);
     if (!rendered_cpp) {
       compiler::diagnostic problem = std::move(rendered_cpp.error());
       problem.path = compiler::normalise_source_path(parsed.output);

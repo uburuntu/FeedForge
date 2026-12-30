@@ -233,6 +233,48 @@ run_checked(
 )
 
 if(KIND STREQUAL "generated")
+  if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND GENERATOR MATCHES "^(Ninja|Unix Makefiles)$")
+    find_program(_nm nm)
+    execute_process(COMMAND "${_nm}" --version OUTPUT_VARIABLE _version)
+    if(_version MATCHES "^GNU nm")
+      set(_probe_build "${WORK_DIR}/visitor probe")
+      set(_configure_probe
+        "${CMAKE_COMMAND}" -S "${CONSUMER_SOURCE_DIR}" -B "${_probe_build}" -G "${GENERATOR}"
+        "-DCMAKE_CXX_COMPILER=${CXX_COMPILER}" "-DCMAKE_PREFIX_PATH=${_prefix}"
+        "-DCMAKE_NM=${_nm}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_EXTENSIONS=OFF
+        -DFEEDFORGE_CONSUMER_KIND=generated_probe
+      )
+      run_expected_failure(
+        "conflicting visitor modes" "VISITOR_PROBE and INLINE_VISITOR are mutually exclusive"
+        ${_configure_probe} -DEXTRA_VISITOR_OPTION=INLINE_VISITOR
+      )
+      set(_root "${_probe_build}/feedforge-generated/matches")
+      foreach(_function IN ITEMS initial_replay updated_replay)
+        run_checked(
+          "visitor probe configure" ${_configure_probe}
+          -DEXTRA_VISITOR_OPTION= "-DTEST_REPLAY=${_function}"
+        )
+        run_checked(
+          "adaptive visitor build and run"
+          "${CMAKE_COMMAND}" --build "${_probe_build}" --target run-feedforge-consumer
+        )
+        file(STRINGS "${_root}/probe/include/feedforge/generated/matches.hpp"
+             _ordinary REGEX "const auto visit = ")
+        if(NOT _ordinary)
+          message(FATAL_ERROR "Probe did not compile the ordinary visitor")
+        endif()
+        file(READ "${_root}/probe/symbols.txt" _symbols)
+        if(NOT _symbols MATCHES "${_function}")
+          message(FATAL_ERROR "Missing or stale visitor probe symbols for ${_function}")
+        endif()
+        if(_function STREQUAL "initial_replay")
+          # A flag-only change must also regenerate the final header.
+          file(WRITE "${_root}/include/feedforge/generated/matches.hpp" "#error stale header")
+        endif()
+      endforeach()
+    endif()
+  endif()
+
   set(_legacy_consumer_build "${WORK_DIR}/consumer-legacy-build")
   set(
     _legacy_configure_args

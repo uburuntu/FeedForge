@@ -666,8 +666,10 @@ template <std::size_t Size>
   return values;
 }
 
-[[nodiscard]] result<std::string> read_source_file(
-    const std::string_view source_path, const std::string_view object_path) {
+} // namespace
+
+result<std::string> read_source_file(const std::string_view source_path,
+                                     const std::string_view object_path) {
   const fs::path path{source_path};
   std::error_code error;
   if (!fs::is_regular_file(path, error) || error) {
@@ -712,8 +714,6 @@ template <std::size_t Size>
   }
   return contents;
 }
-
-}  // namespace
 
 result<schema_source> parse_schema_toml(const std::string_view text,
                                         const std::string_view source_path) {

@@ -227,6 +227,20 @@ elseif(FEEDFORGE_CONSUMER_KIND STREQUAL "generated")
     feedforge_consumer
     PRIVATE FeedForge::generated::consumer_custom
   )
+elseif(FEEDFORGE_CONSUMER_KIND STREQUAL "generated_probe")
+  add_library(visitor_probe OBJECT visitor_main.cpp)
+  add_executable(feedforge_consumer visitor_main.cpp)
+  foreach(_target IN ITEMS visitor_probe feedforge_consumer)
+    target_compile_definitions("${_target}" PRIVATE "TEST_REPLAY=${TEST_REPLAY}")
+  endforeach()
+  feedforge_generate(
+    NAME matches
+    SCHEMA nasdaq_totalview_itch_5_0
+    PIPELINE "${FeedForge_DOC_DIR}/pipelines/matches.toml"
+    VISITOR_PROBE visitor_probe
+    ${EXTRA_VISITOR_OPTION}
+  )
+  target_link_libraries(feedforge_consumer PRIVATE FeedForge::generated::matches)
 elseif(FEEDFORGE_CONSUMER_KIND STREQUAL "generated_legacy")
   set(
     _legacy_include_root
