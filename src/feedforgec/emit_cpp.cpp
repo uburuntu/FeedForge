@@ -915,8 +915,11 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
     }
     return table;
   }();
-  const auto visit = [&sink](std::uint8_t tag, const std::byte* body,
-                             [[maybe_unused]] route_type route) noexcept {
+  struct visitor {
+    Sink& receiver;
+
+    FEEDFORGE_FORCE_INLINE feedforge::flow operator()(
+        std::uint8_t tag, const std::byte* body, [[maybe_unused]] route_type route) const noexcept {
 )";
   std::string arguments;
   std::size_t slot = 0;
@@ -928,7 +931,7 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
     const auto name = "value" + std::to_string(i);
     const auto load = "feedforge::profile::replay_checked::load_unsigned<" +
                       std::to_string(field.width) + "U>(body + " + offset + ")";
-    append_line(output, 2U,
+    append_line(output, 3U,
                 "const " + *cpp_type(field) + " " + name + "{static_cast<" +
                     *unsigned_cpp_type(field.width) + ">(" + load + ")};");
     if (i != 0U) {
@@ -936,22 +939,23 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
     }
     arguments += name;
   }
-  append_line(output, 2U, "switch (tag) {");
+  append_line(output, 3U, "switch (tag) {");
   for (const auto& event : events) {
     // The prefix checks route.selected, so only the final selected tag remains.
-    append_line(output, 3U,
+    append_line(output, 4U,
                 &event == &events.back()
                     ? "default: {"
                     : "case " + byte_literal(event.source_discriminator) + ": {");
-    append_line(output, 4U,
+    append_line(output, 5U,
                 "::" + ir.pipeline.cpp_namespace + "::" + event.event + " event{" + arguments +
                     "};");
-    append_line(output, 4U, "return sink(event);");
-    append_line(output, 3U, "}");
+    append_line(output, 5U, "return receiver(event);");
+    append_line(output, 4U, "}");
   }
-  output += R"(    }
+  output += R"(      }
+    }
   };
-  position = feedforge::profile::detail::replay_prefix(input, routes, skips, summary, visit);
+  position = feedforge::profile::detail::replay_prefix(input, routes, skips, summary, visitor{sink});
   if (summary.status == feedforge::replay_status::stopped) {
     return summary;
   }

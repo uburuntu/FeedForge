@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -119,6 +120,71 @@ void check_boundaries() {
   }
 }
 
+// Different work per event, with persistent writes before the stop decision.
+struct activity {
+  struct row {
+    std::uint64_t executed{}, priced{}, traded{}, last_ns{}, sequence{};
+    friend bool operator==(const row&, const row&) = default;
+  };
+  std::size_t stop_at{};
+  std::size_t calls{};
+  std::array<row, 2> rows{};
+
+  template <class Event> feedforge::flow operator()(const Event& event) noexcept {
+    FEEDFORGE_CHECK(event.stock_locate.value < rows.size());
+    auto& state = rows[event.stock_locate.value];
+    const auto id = event.match_number.value;
+    if constexpr (Event::source_discriminator == std::byte{'E'}) {
+      state.executed += event.executed_shares.value;
+      state.sequence = std::rotl(state.sequence, 13) + id;
+    } else if constexpr (Event::source_discriminator == std::byte{'C'}) {
+      state.priced += event.executed_shares.value;
+      state.sequence = std::rotl(state.sequence ^ id, 19);
+    } else {
+      state.traded += event.shares.value;
+      state.sequence = std::rotl(state.sequence + id, 5);
+    }
+    state.last_ns = event.timestamp.value;
+    return ++calls == stop_at ? feedforge::flow::stop : feedforge::flow::continue_;
+  }
+
+  friend bool operator==(const activity&, const activity&) = default;
+};
+
+void check_stateful_resume() {
+  // Revisit both locates in the fast prefix and in the ordinary short tail.
+  tape data;
+  skips(data);
+  for (unsigned i = 0U; i < 12U; ++i) {
+    const auto offset = data.size();
+    const auto tag = std::array{std::byte{'E'}, std::byte{'C'}, std::byte{'P'}}[i % 3U];
+    frame(data, tag, oracle::find_layout(tag)->size);
+    data[offset + 3U] = std::byte{};
+    data[offset + 4U] = static_cast<std::byte>(i % 2U);
+  }
+  activity uninterrupted;
+  const auto full = matches_portable_checked::replay_binary_file(data, uninterrupted);
+  FEEDFORGE_CHECK(full.status == feedforge::replay_status::incomplete);
+  FEEDFORGE_CHECK(uninterrupted.calls == 12U);
+  for (std::size_t stop = 1U; stop <= uninterrupted.calls; ++stop) {
+    activity expected{stop};
+    activity actual{stop};
+    const auto reference = matches_portable_checked::replay_binary_file(data, expected);
+    const auto result = matches_replay_checked::replay_binary_file(data, actual);
+    feedforge::test::check_replay_summary(result, reference);
+    FEEDFORGE_CHECK(result.status == feedforge::replay_status::stopped);
+    FEEDFORGE_CHECK(actual == expected);
+    const auto rest = bytes{data}.subspan(static_cast<std::size_t>(result.bytes_consumed));
+    const auto remainder = matches_portable_checked::replay_binary_file(rest, expected);
+    const auto tail = matches_replay_checked::replay_binary_file(rest, actual);
+    feedforge::test::check_replay_summary(tail, remainder);
+    FEEDFORGE_CHECK(tail.status == feedforge::replay_status::incomplete);
+    FEEDFORGE_CHECK(actual == expected);
+    FEEDFORGE_CHECK(actual.calls == uninterrupted.calls);
+    FEEDFORGE_CHECK(actual.rows == uninterrupted.rows);
+  }
+}
+
 template <class Baseline, class Candidate> void check_payload(bytes payload) {
   trace expected;
   trace actual;
@@ -160,4 +226,5 @@ void check_lengths() {
 int main() {
   check_boundaries();
   check_lengths();
+  check_stateful_resume();
 }
