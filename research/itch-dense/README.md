@@ -76,6 +76,8 @@ I would keep this as a candidate for uniform projections with an inlinable consu
 
 ## Verify or reproduce
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 Run these commands from `research/itch-dense` with Python 3.11 or newer. Offline verification requires only the standard library.
 
 ```sh

@@ -1,37 +1,50 @@
 #include <feedforge/generated/nasdaq/itch50_all.hpp>
+#if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
+#include <feedforge/generated/matches_portable_checked.hpp>
+#include <feedforge/generated/matches_replay_checked.hpp>
+#endif
 
 #include "fuzz_support.hpp"
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <initializer_list>
 #include <span>
 
 namespace {
 
 namespace generated = feedforge::generated::nasdaq::itch50_all;
 
-struct observing_noop_sink {
+template <bool ObserveFields> struct observing_sink {
   std::uint64_t calls{};
-  std::uint64_t type_digest{1469598103934665603ULL};
+  std::uint64_t digest{1469598103934665603ULL};
   std::byte last_type{};
   bool stop{};
 
-  template <class Event> feedforge::flow operator()(const Event&) noexcept {
+  template <class Event> feedforge::flow operator()(const Event& event) noexcept {
     ++calls;
     last_type = Event::source_discriminator;
-    type_digest ^= std::to_integer<std::uint64_t>(last_type);
-    type_digest *= 1099511628211ULL;
+    digest ^= std::to_integer<std::uint64_t>(last_type);
+    digest *= 1099511628211ULL;
+    if constexpr (ObserveFields) {
+      const auto& [locate, time, shares, match] = event;
+      for (const auto value :
+           std::array<std::uint64_t, 4>{locate.value, time.value, shares.value, match.value}) {
+        digest = (digest ^ value) * 1099511628211ULL;
+      }
+    }
     return stop ? feedforge::flow::stop : feedforge::flow::continue_;
   }
 };
 
+using observing_noop_sink = observing_sink<false>;
 static_assert(generated::sink_for_all_selected_events<observing_noop_sink>);
 
 struct observation {
   feedforge::replay_summary summary{};
   std::uint64_t sink_calls{};
-  std::uint64_t type_digest{};
+  std::uint64_t digest{};
   std::byte last_type{};
 };
 
@@ -52,10 +65,12 @@ struct observation {
          same_decode_outcome(lhs.decode_error, rhs.decode_error);
 }
 
-[[nodiscard]] observation replay(const std::span<const std::byte> input, const bool stop) noexcept {
-  observing_noop_sink sink{0U, 1469598103934665603ULL, std::byte{0U}, stop};
-  const feedforge::replay_summary summary = generated::replay_binary_file(input, sink);
-  return observation{summary, sink.calls, sink.type_digest, sink.last_type};
+template <class Sink, class Replay>
+[[nodiscard]] observation replay(const std::span<const std::byte> input, const bool stop,
+                                 Replay execute) noexcept {
+  Sink sink{0U, 1469598103934665603ULL, std::byte{0U}, stop};
+  const feedforge::replay_summary summary = execute(input, sink);
+  return observation{summary, sink.calls, sink.digest, sink.last_type};
 }
 
 [[nodiscard]] observation replay_chunked(const std::span<const std::byte> input, const bool stop,
@@ -83,14 +98,14 @@ struct observation {
   }
 
   const feedforge::replay_summary summary = replay.finish();
-  return observation{summary, sink.calls, sink.type_digest, sink.last_type};
+  return observation{summary, sink.calls, sink.digest, sink.last_type};
 }
 
 void require_same_observation(const observation& actual, const observation& expected) noexcept {
   using feedforge::fuzz::require;
   require(same_summary(actual.summary, expected.summary));
   require(actual.sink_calls == expected.sink_calls);
-  require(actual.type_digest == expected.type_digest);
+  require(actual.digest == expected.digest);
   require(actual.last_type == expected.last_type);
 }
 
@@ -154,29 +169,24 @@ void validate(const std::span<const std::byte> input, const observation& result,
 }
 
 void exercise_replay(const std::span<const std::byte> input) noexcept {
-  using feedforge::fuzz::require;
+  for (const bool stop : {false, true}) {
+    const auto run = generated::replay_binary_file<observing_noop_sink>;
+    const auto first = replay<observing_noop_sink>(input, stop, run);
+    const auto second = replay<observing_noop_sink>(input, stop, run);
+    validate(input, first, stop);
+    validate(input, second, stop);
+    require_same_observation(first, second);
+    require_same_observation(replay_chunked(input, stop, true), first);
+    require_same_observation(replay_chunked(input, stop, false), first);
 
-  const observation first = replay(input, false);
-  const observation second = replay(input, false);
-  validate(input, first, false);
-  validate(input, second, false);
-  require(same_summary(first.summary, second.summary));
-  require(first.sink_calls == second.sink_calls);
-  require(first.type_digest == second.type_digest);
-  require(first.last_type == second.last_type);
-  require_same_observation(replay_chunked(input, false, true), first);
-  require_same_observation(replay_chunked(input, false, false), first);
-
-  const observation stopped_first = replay(input, true);
-  const observation stopped_second = replay(input, true);
-  validate(input, stopped_first, true);
-  validate(input, stopped_second, true);
-  require(same_summary(stopped_first.summary, stopped_second.summary));
-  require(stopped_first.sink_calls == stopped_second.sink_calls);
-  require(stopped_first.type_digest == stopped_second.type_digest);
-  require(stopped_first.last_type == stopped_second.last_type);
-  require_same_observation(replay_chunked(input, true, true), stopped_first);
-  require_same_observation(replay_chunked(input, true, false), stopped_first);
+#if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
+    // The standalone harness also builds without feedforgec.
+    using matches = observing_sink<true>;
+    require_same_observation(
+        replay<matches>(input, stop, matches_replay_checked::replay_binary_file<matches>),
+        replay<matches>(input, stop, matches_portable_checked::replay_binary_file<matches>));
+#endif
+  }
 }
 
 } // namespace

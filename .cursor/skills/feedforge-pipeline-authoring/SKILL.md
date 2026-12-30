@@ -54,7 +54,7 @@ Do not put any of these in pipeline TOML or generated-code glue:
 - wildcard mixed with explicit fields;
 - multiple emits for one source discriminator;
 - an unselected-message policy other than `"skip"`;
-- a profile other than `"portable_checked"`;
+- a profile outside `"portable_checked"` and `"replay_checked"` (the latter requires 1.1 or newer);
 - silent/ignore policy spellings.
 
 If the requested behavior needs one of these, report it as outside pipeline format version 1. Perform application-level computation in a typed sink, or propose a separately reviewed format/compiler change.

@@ -66,7 +66,7 @@ Format version 1 rejects unknown keys. Every top-level key is required:
 - `name`: pipeline identifier;
 - `namespace`: `::`-separated valid C++ namespace components;
 - `schema`: exactly the parsed schema's `name`;
-- `profile`: exactly `"portable_checked"`;
+- `profile`: `"portable_checked"` or [`"replay_checked"`](#choosing-a-profile);
 - `unknown_messages`: `"error"` or `"skip"`; and
 - `unselected_messages`: exactly `"skip"`.
 
@@ -119,6 +119,26 @@ disable exact-size validation:
   `unknown_skipped` under `"skip"`.
 
 See [Generated API](generated-api.md) for complete outcome and replay semantics.
+
+## Choosing a profile
+
+`portable_checked` is the baseline used by the two committed headers.
+`replay_checked` (since 1.1) opts into table dispatch and shared loads where
+the layout allows them. Both validate exact payload sizes and use the same
+event, stop and error contracts. The choice changes the pipeline fingerprint.
+Use different namespaces if you compile both versions into one program.
+
+Try the [matches example](../pipelines/matches.toml) from the checkout with
+a C++23 host compiler. Then include the resulting header in a C++20 consumer.
+
+```sh
+make pipeline-compile PIPELINE=pipelines/matches.toml \
+  GENERATED_OUTPUT=build/itch50_matches.hpp
+```
+
+This example generates a custom header on demand. See the
+[lowering rules](architecture.md#profiles-and-backend-variants) and compare
+the actual sink, selection pattern and span sizes before adopting it.
 
 ## Canonical pipelines
 

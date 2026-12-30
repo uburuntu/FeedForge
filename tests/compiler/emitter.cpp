@@ -297,6 +297,56 @@ void test_exact_value_mappings_and_escaping() {
                  "generated comments cannot inject source lines");
 }
 
+void test_replay_lowering() {
+  auto ir = mapping_ir();
+  ir.pipeline.profile = "replay_checked";
+  ir.pipeline.variant_id = "replay_checked.v1";
+  auto& events = ir.pipeline.events;
+  auto& messages = ir.schema.messages;
+  events[0].fields.resize(5U);
+  auto next = messages.front();
+  next.name = "another_message";
+  next.discriminator = 0x4eU;
+  messages.push_back(next);
+  auto event = events.front();
+  event.source_message = next.name;
+  event.source_discriminator = next.discriminator;
+  event.event = "another_event";
+  events.push_back(event);
+  next.name = "skipped";
+  next.discriminator = 0x4fU;
+  next.size = 512U;
+  messages.push_back(next);
+
+  const auto verify = [&](bool shared) {
+    ir.schema.fingerprint = compiler::sha256_hex(compiler::canonical_schema_semantics_json(ir));
+    ir.pipeline.fingerprint = compiler::sha256_hex(compiler::canonical_pipeline_semantics_json(ir));
+    const auto header = compiler::emit_cpp(ir);
+    check(header.has_value(), "valid replay profile");
+    if (header) {
+      check_contains(*header, "minimum_runtime_api_revision{1U}",
+                     "replay needs runtime revision 1");
+      check_contains(*header, " = 512U;", "skip table preserves long lengths");
+      check((header->find("::replay_prefix(") != std::string::npos) == shared,
+            "share only eligible integer layouts");
+    }
+  };
+  verify(true);
+  messages[1].size = 256U;
+  verify(false);
+  messages[1].size = 255U;
+  verify(true);
+  for (std::size_t i = 0; i < 3U; ++i) {
+    auto& field = events[1].fields[i];
+    field.offset += 70U;
+    messages[1].fields[i + 1U] = field;
+    verify(i < 2U);
+  }
+  ir.pipeline.variant_id = "portable_checked.v1";
+  ir.pipeline.fingerprint = compiler::sha256_hex(compiler::canonical_pipeline_semantics_json(ir));
+  check(!compiler::emit_cpp(ir), "mismatched replay profile and variant are rejected");
+}
+
 void test_emission_invariants() {
   compiler::ffir_v1 invalid = mapping_ir();
   invalid.pipeline.events[0].event = "decoder";
@@ -331,6 +381,7 @@ void test_emission_invariants() {
 int main() {
   test_golden_and_determinism();
   test_exact_value_mappings_and_escaping();
+  test_replay_lowering();
   test_emission_invariants();
 
   if (failures != 0) {

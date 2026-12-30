@@ -69,6 +69,8 @@ The [probe](probe.cpp) checks status, counts and consumed bytes for every call. 
 
 ## Verify and explore
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 From `research/itch-latency`, Python 3.11+ with the standard library can check the archives, reconstruct the tables and figures, and build the offline dashboard.
 
 ```sh

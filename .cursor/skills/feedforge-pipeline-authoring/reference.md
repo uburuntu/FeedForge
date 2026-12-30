@@ -12,7 +12,7 @@ Unknown keys are errors at every level.
 | `name` | `[a-z][a-z0-9_]*`, C++-safe |
 | `namespace` | One or more valid C++ namespace components separated by `::` |
 | `schema` | Exact `name` from the parsed schema |
-| `profile` | `"portable_checked"` |
+| `profile` | `"portable_checked"` or `"replay_checked"` (since 1.1) |
 | `unknown_messages` | `"error"` or `"skip"` |
 | `unselected_messages` | `"skip"` |
 

@@ -103,6 +103,8 @@ A preliminary collection stopped on its 26th process because the six-path valida
 
 ## Reproduce the Linux pilot
 
+> [Prepare a historical worktree](../../README.md#repeat-a-historical-collection) before collecting new timings.
+
 Start at the repository root with Git, Python 3.11+, GNU binutils, GCC 14 and Clang 19 with ASan/UBSan runtimes and libstdc++ 14. The scripts use the Python standard library. The generator runs from a temporary copy of the compiler sources. The normal CMake build does not compile any experimental code.
 
 ### Build and check

@@ -1,5 +1,8 @@
 #include "test_support.hpp"
 
+#if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
+#include <feedforge/generated/matches_replay_checked.hpp>
+#endif
 #include <feedforge/generated/nasdaq/itch50_all.hpp>
 #include <feedforge/generated/nasdaq/itch50_order_events.hpp>
 
@@ -237,6 +240,29 @@ void check_decode_paths() {
 }
 
 void check_replay_paths() {
+#if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
+  // Exercise both the run of known skips and a projected execution.
+  constexpr auto mixed = [] {
+    constexpr auto skipped = frame(system_event_payload);
+    constexpr std::size_t count = 40U;
+    constexpr std::size_t execution = (count / 2U) * skipped.size();
+    std::array<std::byte, count * skipped.size() + 33U + 2U> input{};
+    for (std::size_t i = 0U; i < count * skipped.size(); ++i) {
+      input[i < execution ? i : i + 33U] = skipped[i % skipped.size()];
+    }
+    input[execution + 1U] = std::byte{31};
+    input[execution + 2U] = std::byte{'E'};
+    return input;
+  }();
+  noop_sink optimized_sink;
+  allocation_probe::begin();
+  const auto optimized = matches_replay_checked::replay_binary_file(mixed, optimized_sink);
+  const auto allocations = allocation_probe::end();
+  FEEDFORGE_CHECK(allocations == 0U);
+  FEEDFORGE_CHECK(optimized.status == feedforge::replay_status::complete);
+  FEEDFORGE_CHECK(optimized.known_messages_skipped == 40U && optimized_sink.calls == 1U);
+#endif
+
   noop_sink complete_sink;
   allocation_probe::begin();
   const auto complete = order_events::replay_binary_file(add_order_complete, complete_sink);

@@ -6,10 +6,12 @@ on:
     branches: [main]
     paths:
       - "research/itch-comparison/**"
+      - "research/stage-history.sh"
       - ".github/workflows/dispatch.yml"
   pull_request:
     paths:
       - "research/itch-comparison/**"
+      - "research/stage-history.sh"
       - ".github/workflows/dispatch.yml"
 
 permissions:
@@ -38,13 +40,17 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: research/itch-comparison
+        working-directory: out/itch-history/research/itch-comparison
     env:
       CXX: ${{ matrix.cxx }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Stage current studies with the measured compiler
+        working-directory: .
+        run: bash research/stage-history.sh
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.11"

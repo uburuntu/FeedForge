@@ -62,6 +62,8 @@ The next experiment is to inspect the same generated functions under AppleClang 
 
 ## Run the comparison
 
+> [Prepare a historical worktree](../README.md#repeat-a-historical-collection) before collecting new timings.
+
 Work from a **clean Git clone**. Use a recent C++23 compiler and standard library with `std::expected`, Python 3.11+, and Git with GitHub access. The scripts use Python's standard library. Preparation fetches the exact upstream revisions in [sources.json](sources.json) and [codegen.py](codegen.py), including the FeedForge baseline. This keeps the comparison reproducible when other commits land on `main`. Prepare your own build locally. Collection runs those binaries. Use `validate` to inspect someone else’s archive offline.
 
 ### MacBook Air with Apple silicon

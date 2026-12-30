@@ -102,8 +102,9 @@ uses remains available.
   Package 1.x compatibility does not imply that their format versions are 1.x.
 - FFIR `format_version` versions the resolved model. Canonical FFIR JSON is a
   deterministic diagnostic artifact, not a long-term interchange promise.
-- `portable_checked.v1` identifies the emitted implementation profile and its
-  observable decode semantics.
+- `portable_checked.v1` needs runtime epoch 1, revision 0 or later.
+  `replay_checked.v1` needs epoch 1, revision 1 or later. Both implement the
+  same observable decode semantics. Existing 1.0 headers work on runtime 1.1.
 - Schema and pipeline fingerprints identify resolved input semantics, not file
   spelling or paths.
 - The benchmark contract is versioned independently. Contract 1.0.0 evidence

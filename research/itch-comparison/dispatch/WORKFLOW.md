@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Sampling protocol](PROTOCOL.md) · [C++ replay test](conformance/replay.cpp) · [Offline verifier](evidence.py)
 
-Start at the repository root with Python 3.11 or newer. These commands use the standard library.
+Start at the root of the [staged v1.0 study](../../README.md#verify-the-v10-studies) with Python 3.11 or newer. These commands use the standard library.
 
 ```sh
 cd research/itch-comparison
@@ -46,7 +46,7 @@ python3 dispatch/conformance/check.py --headers results/check/headers --jobs 2
 
 This is an exploratory replication. The question is whether the 512-byte lookup still helps sparse traffic on AppleClang and what happens to broad order flow. Preserve losses and noisy runs. No M5 measurement is included in this checkout.
 
-Use a clean checkout, native arm64 Python 3.11+, recent Xcode command line tools with C++23 `std::expected`, Git and network access to the pinned dependencies. Connect AC power, turn off Low Power Mode and close busy applications. Keep the laptop on a hard surface and leave it idle throughout. The command reads power settings and leaves them unchanged.
+Run these commands from `research/itch-comparison` in a [clean historical worktree](../../README.md#repeat-a-historical-collection). Use native arm64 Python 3.11+, recent Xcode command line tools with C++23 `std::expected`, Git and network access to the pinned dependencies. Connect AC power, turn off Low Power Mode and close busy applications. Keep the laptop on a hard surface and leave it idle throughout. The command reads power settings and leaves them unchanged.
 
 ```sh
 caffeinate -i python3 dispatch/lab.py m5 --work results/m5 --jobs 2

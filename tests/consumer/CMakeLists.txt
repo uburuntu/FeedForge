@@ -74,6 +74,7 @@ if(FEEDFORGE_CONSUMER_ACQUISITION STREQUAL "package")
       CMakePresets.json
       pipelines/all_messages.toml
       pipelines/order_events.toml
+      pipelines/matches.toml
       schemas/nasdaq/totalview_itch_5_0.toml
       schemas/sources.lock.toml)
     if(NOT EXISTS "${FeedForge_DOC_DIR}/${_doc}")

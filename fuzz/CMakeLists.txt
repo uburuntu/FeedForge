@@ -124,6 +124,10 @@ if(NOT TARGET feedforge_compiler_frontend)
   )
 endif()
 
+include("${PROJECT_SOURCE_DIR}/tests/fixtures/hardening/replay_profiles.cmake")
+feedforge_link_replay_pair(fuzz_replay matches)
+target_compile_definitions(fuzz_replay PRIVATE FEEDFORGE_TEST_REPLAY_CHECKED=1)
+
 foreach(_compiler_fuzzer IN ITEMS schema pipeline compile)
   set(_target "fuzz_compiler_${_compiler_fuzzer}")
   feedforge_add_fuzzer(

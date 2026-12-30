@@ -130,7 +130,7 @@ else()
   message(FATAL_ERROR "KIND must be canonical or generated")
 endif()
 
-foreach(_incompatible_version IN ITEMS 0.6 1.1 2)
+foreach(_incompatible_version IN ITEMS 0.6 1.2 2)
   run_expected_failure(
     "incompatible package request ${_incompatible_version}"
     "compatible with requested version \"${_incompatible_version}\""
@@ -157,7 +157,7 @@ run_expected_failure(
   -DFEEDFORGE_REQUEST_EXACT=ON
 )
 
-foreach(_compatible_version IN ITEMS 1 1.0)
+foreach(_compatible_version IN ITEMS 1 1.0 1.1)
   set(_compatibility_build
       "${WORK_DIR}/compatible-version-${_compatible_version}-build")
   set(
@@ -188,16 +188,16 @@ foreach(_compatible_version IN ITEMS 1 1.0)
 endforeach()
 
 run_checked(
-  "${KIND} consumer configure with exact package version 1.0.0"
+  "${KIND} consumer configure with exact package version 1.1.0"
   "${CMAKE_COMMAND}"
   -S "${CONSUMER_SOURCE_DIR}"
-  -B "${WORK_DIR}/exact-version-1.0.0-build"
+  -B "${WORK_DIR}/exact-version-1.1.0-build"
   -G "${GENERATOR}"
   "-DCMAKE_CXX_COMPILER=${CXX_COMPILER}"
   -DCMAKE_CXX_STANDARD=20
   -DCMAKE_CXX_EXTENSIONS=OFF
   "-DCMAKE_PREFIX_PATH=${_prefix}"
-  -DFEEDFORGE_REQUEST_VERSION=1.0.0
+  -DFEEDFORGE_REQUEST_VERSION=1.1.0
   -DFEEDFORGE_REQUEST_EXACT=ON
   "-DFEEDFORGE_CONSUMER_KIND=${KIND}"
 )

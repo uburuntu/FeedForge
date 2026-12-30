@@ -92,6 +92,8 @@ On this VM, empty brackets measured about 20 ns at p50. Instrumenting each call 
 
 ## Reproduce the study
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 Use Python 3.11+ from `research/itch-locality`. The standard library suffices for offline verification. The first two commands also regenerate inputs, observer digests and expected decisions from the wire.
 
 ```sh

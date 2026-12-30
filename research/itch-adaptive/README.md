@@ -115,6 +115,8 @@ These checks support the tested configurations. They cannot prove all possible s
 
 ## Verify or reproduce
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 From this folder with Python 3.11 or newer and its standard library, verify the archive, run the regression tests and generate the standalone dashboard.
 
 ```sh

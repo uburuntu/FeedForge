@@ -4,6 +4,7 @@
 #include <feedforge/flow.hpp>
 #include <feedforge/profile/concepts.hpp>
 #include <feedforge/profile/portable_checked.hpp>
+#include <feedforge/profile/replay_checked.hpp>
 #include <feedforge/result.hpp>
 #include <feedforge/types/ascii.hpp>
 #include <feedforge/types/decimal.hpp>
@@ -168,9 +169,12 @@ struct wrong_result_sink {
 static_assert(feedforge::sink_for<accepting_sink, test_event>);
 static_assert(!feedforge::sink_for<throwing_sink, test_event>);
 static_assert(!feedforge::sink_for<wrong_result_sink, test_event>);
+using fast = feedforge::profile::replay_checked;
+static_assert(feedforge::decoder_implementation<fast>);
+static_assert(fast::load_unsigned<6>(sequence.data() + 2U) == UINT64_C(0x456789ABCDEF));
 static_assert(feedforge::runtime_api_epoch == 1);
-static_assert(feedforge::runtime_api_revision == 0);
-static_assert(feedforge::version_string == "1.0.0");
+static_assert(feedforge::runtime_api_revision == 1);
+static_assert(feedforge::version_string == "1.1.0");
 
 }  // namespace
 
@@ -178,6 +182,12 @@ int main() {
   std::array<std::byte, 8> input = sequence;
   FEEDFORGE_CHECK(feedforge::profile::portable_checked::load_unsigned<8>(input.data()) ==
          UINT64_C(0x0123456789ABCDEF));
+
+  FEEDFORGE_CHECK(fast::load_unsigned<1>(input.data() + 7) == UINT64_C(0xEF));
+  FEEDFORGE_CHECK(fast::load_unsigned<2>(input.data() + 1) == UINT64_C(0x2345));
+  FEEDFORGE_CHECK(fast::load_unsigned<4>(input.data() + 3) == UINT64_C(0x6789ABCD));
+  FEEDFORGE_CHECK(fast::load_unsigned<6>(input.data() + 2) == UINT64_C(0x456789ABCDEF));
+  FEEDFORGE_CHECK(fast::load_unsigned<8>(input.data()) == UINT64_C(0x0123456789ABCDEF));
 
   feedforge::replay_summary summary{};
   summary.status = feedforge::replay_status::stopped;

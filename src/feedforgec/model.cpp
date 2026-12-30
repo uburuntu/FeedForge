@@ -842,10 +842,10 @@ result<resolved_pipeline> validate_pipeline(const pipeline_source& source,
         "pipeline schema '" + source.schema +
             "' does not match parsed schema '" + schema.name + "'"));
   }
-  if (source.profile != "portable_checked") {
+  if (source.profile != "portable_checked" && source.profile != "replay_checked") {
     return std::unexpected(pipeline_problem(source, source.mark, "FFPIPE008", "pipeline.profile",
                                             "unsupported profile '" + source.profile + "'",
-                                            "this compiler supports only portable_checked"));
+                                            "choose portable_checked or replay_checked"));
   }
   if (source.unknown_messages != "error" &&
       source.unknown_messages != "skip") {
@@ -913,7 +913,7 @@ result<resolved_pipeline> validate_pipeline(const pipeline_source& source,
       .cpp_namespace = source.cpp_namespace,
       .schema = source.schema,
       .profile = source.profile,
-      .variant_id = "portable_checked.v1",
+      .variant_id = source.profile + ".v1",
       .unknown_messages = source.unknown_messages,
       .unselected_messages = source.unselected_messages,
       .projections = {},

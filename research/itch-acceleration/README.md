@@ -123,6 +123,8 @@ See [the adapter review](../itch-comparison/README.md#which-comparisons-answer-w
 
 ## Verify or rerun
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 From this directory, use Python 3.11+ with the standard library. Verification rebuilds the estimates from raw observations. It checks schedules, observer values, hashes, assembly evidence, source identities and the match between the two builds. Archive members are data. Verification uses the analysis code in your checkout.
 
 ```sh

@@ -94,7 +94,10 @@ using decoder = basic_decoder<feedforge::profile::portable_checked>;
 `sink_for_all_selected_events` denotes the generated compile-time requirement
 over all selected event types; an implementation may keep that helper name
 internal. `decoder` is the public alias selected by the pipeline's cohesive
-profile. The current profile uses variant ID `portable_checked.v1`.
+profile. The example above uses `portable_checked.v1`. A pipeline specifying
+`replay_checked` instead selects `feedforge::profile::replay_checked` and
+variant ID `replay_checked.v1`. Regenerate the header to change the profile.
+Substituting the load implementation alone cannot change the replay loop.
 
 `decode_one` performs these operations in order:
 

@@ -1,3 +1,4 @@
+#include "replay_checks.hpp"
 #include "test_support.hpp"
 
 #include <feedforge/generated/nasdaq/itch50_all.hpp>
@@ -84,25 +85,8 @@ struct run_result {
   recording_sink sink;
 };
 
-void check_decode_outcome(const feedforge::decode_outcome& actual,
-                          const feedforge::decode_outcome& expected) {
-  FEEDFORGE_CHECK(actual.status == expected.status);
-  FEEDFORGE_CHECK(actual.message_type == expected.message_type);
-  FEEDFORGE_CHECK(actual.expected_size == expected.expected_size);
-  FEEDFORGE_CHECK(actual.actual_size == expected.actual_size);
-}
-
 void check_equivalent(const run_result& actual, const run_result& expected) {
-  FEEDFORGE_CHECK(actual.summary.status == expected.summary.status);
-  FEEDFORGE_CHECK(actual.summary.frames_seen == expected.summary.frames_seen);
-  FEEDFORGE_CHECK(actual.summary.events_emitted == expected.summary.events_emitted);
-  FEEDFORGE_CHECK(actual.summary.known_messages_skipped == expected.summary.known_messages_skipped);
-  FEEDFORGE_CHECK(actual.summary.unknown_messages_skipped ==
-                  expected.summary.unknown_messages_skipped);
-  FEEDFORGE_CHECK(actual.summary.bytes_consumed == expected.summary.bytes_consumed);
-  FEEDFORGE_CHECK(actual.summary.error_offset == expected.summary.error_offset);
-  FEEDFORGE_CHECK(actual.summary.framing_error == expected.summary.framing_error);
-  check_decode_outcome(actual.summary.decode_error, expected.summary.decode_error);
+  feedforge::test::check_replay_summary(actual.summary, expected.summary);
   FEEDFORGE_CHECK(actual.sink.calls == expected.sink.calls);
   for (std::size_t index = 0U; index < expected.sink.calls; ++index) {
     FEEDFORGE_CHECK(actual.sink.discriminators[index] == expected.sink.discriminators[index]);

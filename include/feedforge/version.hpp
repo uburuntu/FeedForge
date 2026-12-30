@@ -9,8 +9,8 @@
 namespace feedforge {
 
 inline constexpr std::uint32_t runtime_api_epoch = 1;
-inline constexpr std::uint32_t runtime_api_revision = 0;
-inline constexpr std::string_view version_string = "1.0.0";
+inline constexpr std::uint32_t runtime_api_revision = 1;
+inline constexpr std::string_view version_string = "1.1.0";
 
 }  // namespace feedforge
 

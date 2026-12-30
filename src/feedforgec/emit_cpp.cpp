@@ -11,6 +11,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 #include "compiler_limits.hpp"
 #include "sha256.hpp"
@@ -19,7 +20,7 @@ namespace feedforge::compiler {
 namespace {
 
 inline constexpr std::uint32_t required_runtime_api_epoch = 1U;
-inline constexpr std::uint32_t minimum_runtime_api_revision = 0U;
+[[nodiscard]] bool optimized(const ffir_v1& ir) { return ir.pipeline.profile == "replay_checked"; }
 
 [[nodiscard]] diagnostic emitter_problem(
     std::string object_path, std::string message,
@@ -191,15 +192,13 @@ inline constexpr std::uint32_t minimum_runtime_api_revision = 0U;
       ir.schema.discriminator_offset != 0U ||
       ir.schema.discriminator_width != 1U) {
     return std::unexpected(emitter_problem(
-        "ffir.schema.wire",
-        "portable_checked.v1 requires a one-byte discriminator at offset zero "
-        "and big-endian wire values"));
+        "ffir.schema.wire", "the checked backend requires a one-byte discriminator at offset zero "
+                            "and big-endian wire values"));
   }
-  if (ir.pipeline.profile != "portable_checked" ||
-      ir.pipeline.variant_id != "portable_checked.v1") {
-    return std::unexpected(emitter_problem(
-        "ffir.pipeline.profile",
-        "the C++20 backend supports only portable_checked.v1"));
+  if ((!optimized(ir) && ir.pipeline.profile != "portable_checked") ||
+      ir.pipeline.variant_id != ir.pipeline.profile + ".v1") {
+    return std::unexpected(
+        emitter_problem("ffir.pipeline.profile", "unsupported profile or mismatched variant"));
   }
   if (ir.pipeline.unknown_messages != "error" &&
       ir.pipeline.unknown_messages != "skip") {
@@ -623,8 +622,7 @@ void append_header(std::string& output, const ffir_v1& ir) {
   append_line(output, 0U,
               "#include <feedforge/framing/binary_file.hpp>");
   append_line(output, 0U, "#include <feedforge/profile/concepts.hpp>");
-  append_line(output, 0U,
-              "#include <feedforge/profile/portable_checked.hpp>");
+  append_line(output, 0U, "#include <feedforge/profile/" + ir.pipeline.profile + ".hpp>");
   append_line(output, 0U, "#include <feedforge/result.hpp>");
   append_line(output, 0U, "#include <feedforge/types/ascii.hpp>");
   append_line(output, 0U, "#include <feedforge/types/decimal.hpp>");
@@ -651,7 +649,7 @@ void append_metadata(std::string& output, const ffir_v1& ir) {
                   std::to_string(required_runtime_api_epoch) + "U};");
   append_line(output, 1U,
               "static constexpr std::uint32_t minimum_runtime_api_revision{" +
-                  std::to_string(minimum_runtime_api_revision) + "U};");
+                  std::to_string(optimized(ir) ? 1U : 0U) + "U};");
   append_line(output, 1U,
               "static constexpr std::uint32_t ffir_format_version{" +
                   std::to_string(ir.format_version) + "U};");
@@ -696,12 +694,10 @@ void append_metadata(std::string& output, const ffir_v1& ir) {
               "runtime\");");
   append_line(output, 0U,
               "static_assert(feedforge::decoder_implementation<");
-  append_line(output, 2U,
-              "feedforge::profile::portable_checked>,");
-  append_line(output, 2U,
-              "\"portable_checked must satisfy decoder_implementation\");");
+  append_line(output, 2U, "feedforge::profile::" + ir.pipeline.profile + ">,");
+  append_line(output, 2U, "\"" + ir.pipeline.profile + " must satisfy decoder_implementation\");");
   append_line(output, 0U,
-              "static_assert(feedforge::profile::portable_checked::variant_id ==");
+              "static_assert(feedforge::profile::" + ir.pipeline.profile + "::variant_id ==");
   append_line(output, 2U, "pipeline_metadata::profile_variant_id,");
   append_line(output, 2U,
               "\"generated profile variant does not match the runtime "
@@ -845,6 +841,145 @@ void append_events(std::string& output, const ffir_v1& ir) {
   append_line(output, 0U);
 }
 
+// A route uses two bytes for varying offsets. Constant offsets stay immediate
+// operands. Require identical representations AND logical types in projection
+// order, regardless of the event names, tags or the schema's field names.
+[[nodiscard]] std::optional<std::vector<std::size_t>> shared_offsets(const ffir_v1& ir) {
+  const auto& events = ir.pipeline.events;
+  if (events.size() < 2U) {
+    return std::nullopt;
+  }
+  const auto& fields = events.front().fields;
+  for (const auto& event : events) {
+    if (event.fields.size() != fields.size() ||
+        find_message(ir, event.source_discriminator)->size > 255U) {
+      return std::nullopt;
+    }
+  }
+  std::vector<std::size_t> varying;
+  for (std::size_t i = 0; i < fields.size(); ++i) {
+    const auto& first = fields[i];
+    bool fixed = true;
+    for (const auto& event : events) {
+      const auto& field = event.fields[i];
+      if (field.physical != physical_kind::unsigned_integer || field.width != first.width ||
+          field.logical != first.logical || field.scale != first.scale) {
+        return std::nullopt;
+      }
+      fixed = fixed && field.offset == first.offset;
+    }
+    if (!fixed) {
+      if (varying.size() == 2U) {
+        return std::nullopt;
+      }
+      varying.push_back(i);
+    }
+  }
+  return varying;
+}
+
+void append_shared_prefix(std::string& output, const ffir_v1& ir) {
+  const auto varying = shared_offsets(ir);
+  if (!varying) {
+    return;
+  }
+  const auto& events = ir.pipeline.events;
+  const auto& fields = events.front().fields;
+  output += R"(  using route_type = feedforge::profile::detail::replay_route;
+  static constexpr auto routes = [] {
+    std::array<route_type, 256> table{};
+    for (const auto& msg : pipeline_metadata::known_messages) {
+      if (msg.size <= 255U) {
+        table[std::to_integer<std::uint8_t>(msg.discriminator)].length =
+            static_cast<std::uint8_t>(msg.size);
+      }
+    }
+)";
+  for (const auto& event : events) {
+    const auto entry = "table[" + byte_literal(event.source_discriminator) + "]";
+    append_line(output, 2U, entry + ".selected = true;");
+    for (std::size_t j = 0; j < varying->size(); ++j) {
+      append_line(output, 2U,
+                  entry + ".offsets[" + std::to_string(j) +
+                      "] = " + std::to_string(event.fields[(*varying)[j]].offset) + "U;");
+    }
+  }
+  output += R"(    return table;
+  }();
+  static constexpr auto skips = [] {
+    std::array<std::uint8_t, 256> table{};
+    for (std::size_t i = 0; i < table.size(); ++i) {
+      if (!routes[i].selected) {
+        table[i] = routes[i].length;
+      }
+    }
+    return table;
+  }();
+  const auto visit = [&sink](std::uint8_t tag, const std::byte* body,
+                             [[maybe_unused]] route_type route) noexcept {
+)";
+  std::string arguments;
+  std::size_t slot = 0;
+  for (std::size_t i = 0; i < fields.size(); ++i) {
+    const auto& field = fields[i];
+    const std::string offset = slot < varying->size() && (*varying)[slot] == i
+                                   ? "route.offsets[" + std::to_string(slot++) + "]"
+                                   : std::to_string(field.offset) + "U";
+    const auto name = "value" + std::to_string(i);
+    const auto load = "feedforge::profile::replay_checked::load_unsigned<" +
+                      std::to_string(field.width) + "U>(body + " + offset + ")";
+    append_line(output, 2U,
+                "const " + *cpp_type(field) + " " + name + "{static_cast<" +
+                    *unsigned_cpp_type(field.width) + ">(" + load + ")};");
+    if (i != 0U) {
+      arguments += ", ";
+    }
+    arguments += name;
+  }
+  append_line(output, 2U, "switch (tag) {");
+  for (const auto& event : events) {
+    // The prefix checks route.selected, so only the final selected tag remains.
+    append_line(output, 3U,
+                &event == &events.back()
+                    ? "default: {"
+                    : "case " + byte_literal(event.source_discriminator) + ": {");
+    append_line(output, 4U,
+                "::" + ir.pipeline.cpp_namespace + "::" + event.event + " event{" + arguments +
+                    "};");
+    append_line(output, 4U, "return sink(event);");
+    append_line(output, 3U, "}");
+  }
+  output += R"(    }
+  };
+  position = feedforge::profile::detail::replay_prefix(input, routes, skips, summary, visit);
+  if (summary.status == feedforge::replay_status::stopped) {
+    return summary;
+  }
+)";
+}
+
+void append_skip_table(std::string& output, const ffir_v1& ir) {
+  append_line(output, 2U, "static constexpr auto sizes = [] {");
+  append_line(output, 3U, "std::array<std::uint16_t, 256> table{};");
+  for (const auto& msg : ir.schema.messages) {
+    if (std::ranges::find(ir.pipeline.events, msg.discriminator,
+                          &ffir_event_v1::source_discriminator) == ir.pipeline.events.end()) {
+      append_line(output, 3U,
+                  "table[" + byte_literal(msg.discriminator) + "] = " + std::to_string(msg.size) +
+                      "U;");
+    }
+  }
+  append_line(output, 3U, "return table;");
+  append_line(output, 2U, "}();");
+  append_line(output, 2U, "const auto expected_size = sizes[discriminator];");
+  append_line(output, 2U, "if (expected_size == 0U) {");
+  append_outcome(output, 3U,
+                 ir.pipeline.unknown_messages == "skip" ? "unknown_skipped"
+                                                        : "unknown_message_type",
+                 "message_type", "std::uint16_t{0U}", "actual_size");
+  append_line(output, 2U, "}");
+}
+
 void append_decoder(std::string& output, const ffir_v1& ir) {
   append_line(output, 0U,
               "template <feedforge::decoder_implementation Implementation>");
@@ -940,29 +1075,29 @@ void append_decoder(std::string& output, const ffir_v1& ir) {
     append_line(output, 2U, "}");
     append_line(output, 0U);
 
-    append_line(output, 2U, "std::uint16_t expected_size{};");
-    append_line(output, 2U, "switch (discriminator) {");
-    for (const ffir_message_v1& message : ir.schema.messages) {
-      const auto selected =
-          std::ranges::find(ir.pipeline.events, message.discriminator,
-                            &ffir_event_v1::source_discriminator);
-      if (selected != ir.pipeline.events.end()) {
-        continue;
+    if (optimized(ir)) {
+      append_skip_table(output, ir);
+    } else {
+      append_line(output, 2U, "std::uint16_t expected_size{};");
+      append_line(output, 2U, "switch (discriminator) {");
+      for (const ffir_message_v1& message : ir.schema.messages) {
+        const auto selected = std::ranges::find(ir.pipeline.events, message.discriminator,
+                                                &ffir_event_v1::source_discriminator);
+        if (selected != ir.pipeline.events.end()) {
+          continue;
+        }
+        append_line(output, 3U, "case " + byte_literal(message.discriminator) + ":");
+        append_line(output, 4U,
+                    "expected_size = std::uint16_t{" + std::to_string(message.size) + "U};");
+        append_line(output, 4U, "break;");
       }
-      append_line(output, 3U,
-                  "case " + byte_literal(message.discriminator) + ":");
-      append_line(output, 4U,
-                  "expected_size = std::uint16_t{" +
-                      std::to_string(message.size) + "U};");
-      append_line(output, 4U, "break;");
+      append_line(output, 3U, "default:");
+      append_outcome(output, 4U,
+                     ir.pipeline.unknown_messages == "skip" ? "unknown_skipped"
+                                                            : "unknown_message_type",
+                     "message_type", "std::uint16_t{0U}", "actual_size");
+      append_line(output, 2U, "}");
     }
-    append_line(output, 3U, "default:");
-    append_outcome(
-        output, 4U,
-        ir.pipeline.unknown_messages == "skip" ? "unknown_skipped"
-                                                : "unknown_message_type",
-        "message_type", "std::uint16_t{0U}", "actual_size");
-    append_line(output, 2U, "}");
     append_line(output, 0U);
     append_line(
         output, 2U,
@@ -977,10 +1112,10 @@ void append_decoder(std::string& output, const ffir_v1& ir) {
   append_line(output, 1U, "}");
   append_line(output, 0U, "};");
   append_line(output, 0U);
-  append_line(
-      output, 0U,
-      "using decoder = "
-      "basic_decoder<feedforge::profile::portable_checked>;");
+  append_line(output, 0U,
+              "using decoder = "
+              "basic_decoder<feedforge::profile::" +
+                  ir.pipeline.profile + ">;");
   append_line(output, 0U);
 }
 
@@ -996,6 +1131,9 @@ void append_replay(std::string& output, const ffir_v1& ir) {
     append_line(output, 1U, "decoder message_decoder{};");
     append_line(output, 1U, "feedforge::replay_summary summary{};");
     append_line(output, 1U, "std::size_t position{};");
+    if (optimized(ir)) {
+      append_shared_prefix(output, ir);
+    }
     append_line(output, 0U);
     append_line(output, 1U, "for (;;) {");
     append_line(output, 2U,

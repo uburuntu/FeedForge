@@ -224,6 +224,8 @@ if(TARGET FeedForge::compiler)
       LABELS hardening
       TIMEOUT 30
   )
+
+  include(fixtures/hardening/replay_profiles.cmake)
 endif()
 
 set(_feedforge_consumer_kinds canonical)
@@ -413,6 +415,10 @@ list(
 
 foreach(_source IN LISTS _feedforge_test_sources)
   file(RELATIVE_PATH _relative_source "${CMAKE_CURRENT_SOURCE_DIR}" "${_source}")
+  if(_relative_source STREQUAL "integration/replay_checked.cpp" AND
+     NOT TARGET FeedForge::compiler)
+    continue()
+  endif()
   if(_relative_source STREQUAL "integration/conformance_bundle.cpp" AND
      NOT TARGET feedforge_conformance_bundle_assets)
     continue()
@@ -472,7 +478,18 @@ foreach(_source IN LISTS _feedforge_test_sources)
     )
     feedforge_strict_runtime_test("${_target}")
   endif()
+  if(_test_name STREQUAL "integration.replay_checked")
+    foreach(_projection IN ITEMS matches reordered mixed)
+      feedforge_link_replay_pair("${_target}" "${_projection}")
+    endforeach()
+    feedforge_strict_runtime_test("${_target}")
+    set_tests_properties("${_test_name}" PROPERTIES LABELS "integration;differential")
+  endif()
   if(_test_name STREQUAL "hardening.allocation")
+    if(TARGET FeedForge::compiler)
+      target_link_libraries("${_target}" PRIVATE FeedForge::generated::matches_replay_checked)
+      target_compile_definitions("${_target}" PRIVATE FEEDFORGE_TEST_REPLAY_CHECKED=1)
+    endif()
     set_tests_properties(
       "${_test_name}"
       PROPERTIES LABELS "allocation;hardening"

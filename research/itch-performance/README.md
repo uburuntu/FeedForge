@@ -96,6 +96,8 @@ Three checks limit what we can conclude.
 
 ## Verify or rerun
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 From the repository root with Python 3.11+ on Linux, the standard library is sufficient for the archived study. No compiler, network access or external plotting library is needed to check the figures.
 
 ```sh

@@ -15,22 +15,40 @@ study. The callback, host, compiler and unit of measurement vary across studies.
 | What if every message triggers a callback? | [Dense decoding](itch-dense/README.md) · [Assembly](itch-dense/LOWERING.md) · [Callback sensitivity](itch-dense/CONSUMER.md) |
 | Does prefetch reduce burst p99? | [Queued updates](itch-latency/README.md) · [Changing symbol locality](itch-locality/README.md) · [Recurring keys](itch-locality/RETENTION.md) |
 
-## Check the evidence offline
+## Verify the v1.0 studies
 
-From the repository root, use Python 3.11+ to verify the dispatch archive
-or rebuild a report from the recorded trials.
+The historical archives fingerprint the compiler, runtime, canonical headers
+and fixtures. To run today's validators against the original inputs, start
+in a Git clone with Bash, tar and Python 3.11+. The helper reads the studies
+from HEAD and the measured sources from [4e7e085](https://github.com/uburuntu/FeedForge/tree/4e7e085da685c445cf75e65185516acc4af4a9ea).
+A full clone works offline. For a shallow clone missing that commit, fetch
+it once with the command printed by the helper.
 
 ```sh
+bash research/stage-history.sh
+cd out/itch-history
 python3 research/itch-comparison/dispatch/lab.py verify
 python3 research/itch-locality/publish.py --out out/locality
 ```
 
-Open `out/locality/FeedForge-Locality.html` in a browser. For the other
-reports, use `publish.py` in the corresponding directory (`report.py` for
-`itch-performance`) and choose a fresh output directory. The
-[evidence workflow](../.github/workflows/itch-evidence.yml) verifies all
-seven reports without collecting new timings.
+Use the staged directory as the root for verification. Open
+`out/locality/FeedForge-Locality.html` there. The other six reports use
+`publish.py` in the study directory (`report.py` for `itch-performance`).
+Reuse the staged copy or pass a fresh destination to `stage-history.sh`
+when HEAD changes. The [evidence workflow](../.github/workflows/itch-evidence.yml)
+runs the same checks without collecting timings.
 
-To collect new data, follow the study's own protocol and pinned revision.
-The [release benchmark](../docs/benchmarking.md) has a separate corpus,
-measurement procedure and qualification rules.
+## Repeat a historical collection
+
+Timing collectors check for a clean Git checkout. Use a separate worktree
+for the original [M5 pilot](itch-comparison/dispatch/WORKFLOW.md#collect-on-an-m5)
+or the pinned revision specified by the study. From your clone's root, run
+
+```sh
+git worktree add --detach ../FeedForge-itch-v1 4e7e085da685c445cf75e65185516acc4af4a9ea
+cd ../FeedForge-itch-v1
+```
+
+Follow the study's collection steps there. The original M5 pilot covers
+dispatch and six decoder paths. The [release benchmark](../docs/benchmarking.md)
+has a separate corpus, measurement procedure and qualification rules.

@@ -98,6 +98,8 @@ The moving pointer depends on one byte of the current prefix. The full high-byte
 
 ## Verify or reproduce
 
+> [Prepare the v1.0 sources](../README.md#verify-the-v10-studies) before running these commands. Use a clean historical worktree for new timings.
+
 From this directory with Python 3.11+ and the standard library, verify the bundled archive and regenerate the offline explorer.
 
 ```sh

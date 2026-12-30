@@ -95,7 +95,7 @@ The runtime is protocol- and pipeline-independent. It supplies:
 - the allocation-free, I/O-free `binary_file_cursor` and caller-buffered
   `chunked_binary_file_cursor`;
 - sink and decoder-implementation concepts; and
-- the authoritative `profile::portable_checked` implementation.
+- the `profile::portable_checked` and `profile::replay_checked` implementations.
 
 The runtime does not know schema message names, projected event sets, or user
 sinks. Generated events own decoded values; borrowed frame spans remain tied to
@@ -111,11 +111,32 @@ allocation, or another implementation profile.
 
 ### Profiles and backend variants
 
-A profile is one cohesive implementation choice, not a public mix-and-match
-list of load, validation, dispatch, and delivery policies. FeedForge defines only
-`feedforge::profile::portable_checked`, with variant ID
-`portable_checked.v1`: portable byte-assembly loads, exact-size validation,
-switch dispatch, and direct stack-event delivery.
+The two canonical pipelines use `portable_checked.v1`, with byte assembly,
+exact-size validation and switch dispatch. To select `replay_checked.v1`,
+change the [pipeline profile](pipeline-format.md#choosing-a-profile).
+Neither profile needs CPU feature detection.
+
+- **Field loads.** The replay profile uses exact-width copies and endian
+  conversion where supported, with byte assembly as the portable fallback.
+  Six-byte timestamps use a four-byte and a two-byte read. No load requires
+  alignment or reads outside the validated payload.
+- **Partial projections.** After the selected cases, the decoder consults
+  a 256-entry table of 16-bit known lengths. A zero entry delegates to the
+  configured unknown policy. This preserves validation of unselected frames
+  even when their lengths exceed 255 bytes.
+- **Shared loads.** For single-span partial replay, the compiler looks for
+  two or more selected events with identical ordered integer types, widths
+  and scales, at most two varying offsets and sizes up to 255 bytes. It emits
+  a tag-indexed route with a length, selection bit and those offsets. Once
+  the tag and length agree, it loads the common fields and constructs the
+  correct typed event. After a skip, a smaller table scans consecutive skips.
+  No callback or state update is deferred.
+- **Fallback.** The fast loop requires 257 available bytes, enough for any
+  short payload and its prefix. At the first marker, unsupported length,
+  unknown tag, mismatch or short tail, the checked loop resumes at the
+  unconsumed prefix. Ineligible shapes and chunked input use ordinary
+  per-message dispatch. They retain the profile's field loads and applicable
+  skip table.
 
 The generated `basic_decoder<Implementation>` seam permits a same-source-shape
 implementation satisfying `feedforge::decoder_implementation`. Any variant that
