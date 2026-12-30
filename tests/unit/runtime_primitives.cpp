@@ -174,7 +174,7 @@ static_assert(feedforge::decoder_implementation<fast>);
 static_assert(fast::load_unsigned<6>(sequence.data() + 2U) == UINT64_C(0x456789ABCDEF));
 static_assert(feedforge::runtime_api_epoch == 1);
 static_assert(feedforge::runtime_api_revision == 1);
-static_assert(feedforge::version_string == "1.1.0");
+static_assert(feedforge::version_string == "1.2.0");
 
 }  // namespace
 
