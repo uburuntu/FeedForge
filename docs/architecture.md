@@ -137,6 +137,10 @@ Neither profile needs CPU feature detection.
   prefix, sink calls and fallback use the same control flow. Only the
   wrapper gets the inline request. The consumer decides how to implement
   its own sink. The compiler and build settings determine actual inlining.
+  With [`--visitor-symbols`](compiler-cli.md#choose-from-the-consumer-object),
+  `feedforgec` selects between these same two source forms using the
+  ordinary consumer object's symbol table. Selection adds one compile of
+  the consumer and no runtime branches, counters or calibration.
 - **Fallback.** The fast loop requires 257 available bytes, enough for any
   short payload and its prefix. At the first marker, unsupported length,
   unknown tag, mismatch or short tail, the checked loop resumes at the

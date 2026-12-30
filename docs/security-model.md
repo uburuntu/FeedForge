@@ -9,6 +9,11 @@ infrastructure.
 - Schema and pipeline TOML are untrusted compiler inputs. The compiler rejects
   unknown keys, invalid layouts, unsafe identifiers, aliases, and resources
   beyond the published [compiler limits](compiler-cli.md#compiler-limits).
+- Optional visitor symbol reports are bounded text. Their contents can
+  request one existing emission mode. The compiler never evaluates a report
+  as code or copies symbol names into generated C++. Use trusted build tools
+  and your own consumer object for the CMake probe. It invokes GNU `nm`
+  without executing the object.
 - Generated C++ is build input. Review and compile it with the same controls as
   other generated source; FeedForge does not execute it during generation.
 - Compiler output uses an exclusively created sibling temporary file followed

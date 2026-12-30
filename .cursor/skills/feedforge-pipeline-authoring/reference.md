@@ -117,7 +117,9 @@ build/feedforge-tools/src/feedforgec/feedforgec dump-ir \
   --output build/generated/pipeline.ffir.json
 ```
 
-The compiler does not create the CLI output's parent directory. Each invocation writes one output atomically and avoids changing an existing output when validation fails. `--output` must not name the schema or pipeline.
+The compiler does not create the CLI output's parent directory. Each invocation writes one output atomically and avoids changing an existing output when validation fails. `--output` must not name the schema, pipeline or optional symbol report.
+
+For eligible `replay_checked` pipelines, `compile` accepts either `--inline-visitor` (CMake `INLINE_VISITOR`) or `--visitor-symbols <file>` (CMake `VISITOR_PROBE <object-target>`). Both are optional. Use one final header per namespace. See the [v1.2 compiler guide](https://github.com/uburuntu/FeedForge/blob/v1.2.0/docs/compiler-cli.md#inlining-the-shared-visitor) for details.
 
 Successful `validate`, `compile`, and `dump-ir` commands produce no standard output or error text. `--help` and `--version` are standalone commands.
 

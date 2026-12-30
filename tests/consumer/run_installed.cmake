@@ -233,7 +233,8 @@ run_checked(
 )
 
 if(KIND STREQUAL "generated")
-  if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND GENERATOR MATCHES "^(Ninja|Unix Makefiles)$")
+  if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND CXX_POINTER_SIZE EQUAL 8 AND
+     GENERATOR MATCHES "^(Ninja|Unix Makefiles)$")
     find_program(_nm nm)
     execute_process(COMMAND "${_nm}" --version OUTPUT_VARIABLE _version)
     if(_version MATCHES "^GNU nm")

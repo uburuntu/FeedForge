@@ -244,6 +244,7 @@ foreach(_consumer_kind IN LISTS _feedforge_consumer_kinds)
       "-DKIND=${_consumer_kind}"
       "-DGENERATOR=${CMAKE_GENERATOR}"
       "-DCXX_COMPILER=${CMAKE_CXX_COMPILER}"
+      "-DCXX_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P}"
       "-DCONFIG=$<CONFIG>"
       -P
       "${CMAKE_CURRENT_SOURCE_DIR}/consumer/run_installed.cmake"
@@ -255,6 +256,10 @@ foreach(_consumer_kind IN LISTS _feedforge_consumer_kinds)
       TIMEOUT 180
   )
 endforeach()
+if(TARGET FeedForge::compiler)
+  # The generated consumer now includes a Release probe build and a flag-only rebuild.
+  set_tests_properties(consumer.installed_generated PROPERTIES TIMEOUT 300)
+endif()
 
 function(feedforge_strict_runtime_test target)
   if(MSVC)
