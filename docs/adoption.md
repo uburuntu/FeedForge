@@ -69,68 +69,11 @@ target_link_libraries(
 )
 ```
 
-Minimal `main.cpp` with every required typed sink overload:
-
-```cpp
-#include <feedforge/generated/nasdaq/itch50_order_events.hpp>
-
-#include <array>
-#include <cstddef>
-
-namespace events =
-    feedforge::generated::nasdaq::itch50_order_events;
-
-struct sink {
-  feedforge::flow operator()(events::add_order const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::add_order_mpid const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::order_executed const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(
-      events::order_executed_with_price const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::order_cancel const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::order_delete const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::order_replace const&) noexcept {
-    return accept();
-  }
-  feedforge::flow operator()(events::trade const&) noexcept {
-    return accept();
-  }
-
-  unsigned calls{};
-
- private:
-  feedforge::flow accept() noexcept {
-    ++calls;
-    return feedforge::flow::continue_;
-  }
-};
-
-static_assert(events::sink_for_all_selected_events<sink>);
-
-int main() {
-  constexpr std::array input{std::byte{0}, std::byte{0}};
-  sink destination;
-  const feedforge::replay_summary result =
-      events::replay_binary_file(input, destination);
-  return result.status == feedforge::replay_status::complete ? 0 : 1;
-}
-```
-
-The source checkout's copyable template is under `examples/consumer-template`;
-an installed copy is under
-`${FeedForge_DOC_DIR}/examples/consumer-template`. Configure, build, and run the
-source copy from the FeedForge checkout's parent directory:
+The [consumer template](../examples/consumer-template/main.cpp) handles an
+add order and continues replay for the other event types. Each overload must
+be `noexcept` and return `feedforge::flow`. The installed template lives in
+`${FeedForge_DOC_DIR}/examples/consumer-template`. To run the source copy
+from the checkout's parent directory, use
 
 ```sh
 cmake -S FeedForge/examples/consumer-template \

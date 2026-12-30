@@ -102,7 +102,7 @@ python3 publish.py
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Locality.html` locally. Select the fast stream and change **All calls** to **All hot**. Inspect the matched pairs, then try the same comparison in the follow-up. The output includes six SVGs, timing tables and CSVs for process values, paired ratios and routing by phase position. [CI](../../.github/workflows/itch-locality.yml) verifies the evidence and tests C++ state transitions without timing a CI runner.
+Open `results/report/FeedForge-Locality.html` locally. Select the fast stream and change **All calls** to **All hot**. Inspect the matched pairs, then try the same comparison in the follow-up. The output includes six SVGs, timing tables and CSVs for process values, paired ratios and routing by phase position. [CI](../../.github/workflows/itch-evidence.yml) verifies the evidence and tests C++ state transitions without timing a CI runner.
 
 For fresh trials use a clean Git checkout on Linux x86-64 with SSSE3, RDTSCP, GCC and Clang with C++23 libraries and ASan/UBSan. Choose three distinct permitted CPUs. The [builder](native.py) checks pinned dependencies and generated headers. For this run we supplied `--cache ../itch-latency/results/build` to reuse sources and headers and rebuilt the probes. Without a cache it fetches pinned dependencies.
 

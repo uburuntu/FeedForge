@@ -85,7 +85,7 @@ python3 diagnose.py verify
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Dense.html` locally. Pick a compiler and workload, compare any two paths and expand the 24 trial pairs. Choose E, C or P in the field explorer to see where the payload offsets move. The folder also includes six SVGs, full timing tables and two CSVs with all primary process medians and paired comparisons. [GitHub Actions](../../.github/workflows/itch-dense.yml) rebuilds this report from recorded evidence without timing a shared CI runner.
+Open `results/report/FeedForge-Dense.html` locally. Pick a compiler and workload, compare any two paths and expand the 24 trial pairs. Choose E, C or P in the field explorer to see where the payload offsets move. The folder also includes six SVGs, full timing tables and two CSVs with all primary process medians and paired comparisons. [GitHub Actions](../../.github/workflows/itch-evidence.yml) rebuilds this report from recorded evidence without timing a shared CI runner.
 
 For fresh timings, start in a clean checkout on Linux x86-64 with SSSE3, Git, GNU binutils and GCC and Clang with C++23 libraries and sanitizer runtimes. The common target keeps the earlier SSSE3 baseline comparable. The [builder](emit.py) fetches pinned [itch-book and fixed-decimal](../itch-comparison/sources.json) and [toml++](../itch-comparison/codegen.py) sources. Choose three distinct allowed CPUs and new output directories. Run timing sessions sequentially without other builds or profiles.
 

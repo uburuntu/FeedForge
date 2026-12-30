@@ -109,27 +109,14 @@ struct showcase_sink {
     return feedforge::flow::continue_;
   }
 
-  feedforge::flow operator()(const order_events::add_order_mpid&) noexcept { return unexpected(); }
-
-  feedforge::flow operator()(const order_events::order_executed_with_price&) noexcept {
-    return unexpected();
-  }
-
-  feedforge::flow operator()(const order_events::order_cancel&) noexcept { return unexpected(); }
-
-  feedforge::flow operator()(const order_events::order_delete&) noexcept { return unexpected(); }
-
-  feedforge::flow operator()(const order_events::trade&) noexcept { return unexpected(); }
-
-  std::uint64_t events_seen{};
-  bool valid{true};
-
-private:
-  feedforge::flow unexpected() noexcept {
+  template <class Event> feedforge::flow operator()(const Event&) noexcept {
     valid = false;
     ++events_seen;
     return feedforge::flow::continue_;
   }
+
+  std::uint64_t events_seen{};
+  bool valid{true};
 };
 
 static_assert(order_events::sink_for_all_selected_events<showcase_sink>);

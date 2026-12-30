@@ -77,7 +77,7 @@ python3 publish.py
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Latency.html` locally. Choose a workload, compare two paths and inspect all twelve pairs. The same folder contains four CSVs, five SVGs and the full tables. [CI](../../.github/workflows/itch-latency.yml) verifies recorded results and tests deferred writes without timing the runner.
+Open `results/report/FeedForge-Latency.html` locally. Choose a workload, compare two paths and inspect all twelve pairs. The same folder contains four CSVs, five SVGs and the full tables. [CI](../../.github/workflows/itch-evidence.yml) verifies recorded results and tests deferred writes without timing the runner.
 
 For fresh measurements use a clean Git checkout on Linux x86-64 with SSSE3, RDTSCP, GCC and Clang with C++23 libraries and sanitizer runtimes, and three allowed guest CPUs. Substitute your CPU IDs and use new directories. The [builder](build_probe.py) fetches pinned dependencies and checks [generated header hashes](../itch-dense/headers.json). For this run we reused those sources and headers from `--cache ../itch-dense/results/build` and rebuilt the probes.
 

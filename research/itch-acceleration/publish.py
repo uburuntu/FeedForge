@@ -10,8 +10,8 @@ import sys
 
 import suite
 from suite import B, E, REFS, HERE, check
-sys.path.insert(0, str(suite.PERF))
-from report import Chart, CARD, RULE, TEXT, GREEN, GOLD, DIM, BLUE
+sys.path.insert(0, str(HERE.parent))
+from dashboard import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, compiler_labels, render_html
 
 PROJECT = {"switch": "FeedForge · shipped", "book": "groovg / itch-book",
            "jump": "JumpCodeFrog / itch50-decoder", "overlay": "itchcpp · lazy views",
@@ -210,11 +210,7 @@ def collection(archive, tag):
     result = suite.verify(archive)
     raw = E.read_zip(archive)
     plan = json.loads(raw["plan.json"])
-    versions = {}
-    for cc in CC:
-        version = plan["build"]["compilers"][cc]["version"]
-        nums = re.findall(r"\b(\d+\.\d+)(?:\.\d+)?\b", version)
-        versions[cc] = ("GCC" if cc == "gcc" else "Clang") + (" " + nums[-1] if nums else "")
+    versions = compiler_labels(plan["build"]["compilers"], CC)
     svgs = dict(peers=peers(result["packed"], versions), effects=effects(result["packed"], versions),
                 batch=batch(result["batch"], versions), prefetch=prefetch(result["prefetch"], versions))
     tables = views(result, raw)
@@ -280,10 +276,7 @@ def generate(archive, out):
         figures["replication"] = replication(data)
         embedded.append('<h2>Across collections</h2><figure data-section="replication">'
                         + figures["replication"] + '</figure>')
-    payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = (HERE / "view.html.in").read_text().replace("@@figures@@", "\n".join(embedded))
-    page = page.replace("@@data@@", payload)
-    check("@@" not in page, "Incomplete explorer")
+    page = render_html(HERE, data, figures="\n".join(embedded))
     if out is None:
         check(not archive, "Specify --out for custom collections")
         check(scorecard(data) == (HERE / "PEERS.md").read_text(), "Peer tables changed")

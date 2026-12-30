@@ -107,7 +107,7 @@ python3 publish.py
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Sparse.html` to change the baseline, examine all 18 matched trials, switch between workloads and inspect the replay assembly. `blocks.csv` contains process medians and flags. `comparisons.csv` has the three session ratios for every control. `profiles.csv` holds instruction counts and modeled branches. The [GitHub workflow](../../.github/workflows/itch-sparse.yml) rebuilds the report from the raw data without timing hosted runners.
+Open `results/report/FeedForge-Sparse.html` to change the baseline, examine all 18 matched trials, switch between workloads and inspect the replay assembly. `blocks.csv` contains process medians and flags. `comparisons.csv` has the three session ratios for every control. `profiles.csv` holds instruction counts and modeled branches. The [GitHub workflow](../../.github/workflows/itch-evidence.yml) rebuilds the report from the raw data without timing hosted runners.
 
 To generate the experimental headers and run a new comparison, use a clean Linux x86-64 checkout with SSSE3, Git, GCC, Clang, C++23 libraries, sanitizer runtimes, GNU binutils and Valgrind with Callgrind. The build downloads pinned sources for [itch-book and fixed-decimal](../itch-comparison/sources.json) and [toml++](../itch-comparison/codegen.py). The [emitter patch](emitter.patch) applies inside a temporary copy. Choose three permitted logical CPUs and fresh output folders.
 

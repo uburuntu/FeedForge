@@ -1,6 +1,6 @@
 # SIMD and software prefetching in an ITCH decoder
 
-[Ten-path comparison](PEERS.md) · [Protocol](PROTOCOL.md) · [Replication](REPLICATION.md) · [Download a workflow report](https://github.com/uburuntu/FeedForge/actions/workflows/itch-acceleration.yml) · [Verify or rerun](#verify-or-rerun) · [FeedForge](../../README.md)
+[Ten-path comparison](PEERS.md) · [Protocol](PROTOCOL.md) · [Replication](REPLICATION.md) · [Download a workflow report](https://github.com/uburuntu/FeedForge/actions/workflows/itch-evidence.yml) · [Verify or rerun](#verify-or-rerun) · [FeedForge](../../README.md)
 
 **The most useful optimization depended on what the decoder knew about the next record.** In mixed replay, a single shuffle can extract two fields once the decoder knows the current message type. In a batch of executions, two records can share a vector. With an index, a decoder knows future addresses early enough to issue useful prefetches.
 
@@ -132,7 +132,7 @@ python3 publish.py
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Acceleration.html` offline. Select a run, compiler, workload and control. The block view shows the underlying times and instruction evidence. The `A` and `B` folders contain `estimates.csv` and `blocks.csv`. CSV controls are itch-book, specialized scalar and no hint respectively. MAD is a fraction. The [GitHub workflow](../../.github/workflows/itch-acceleration.yml) checks the published charts and exports the report without timing a hosted runner.
+Open `results/report/FeedForge-Acceleration.html` offline. Select a run, compiler, workload and control. The block view shows the underlying times and instruction evidence. The `A` and `B` folders contain `estimates.csv` and `blocks.csv`. CSV controls are itch-book, specialized scalar and no hint respectively. MAD is a fraction. The [GitHub workflow](../../.github/workflows/itch-evidence.yml) checks the published charts and exports the report without timing a hosted runner.
 
 For a fresh run, use a clean Linux x86-64 checkout with SSSE3, AVX2, GNU objdump, Git, GCC and Clang with C++23 and sanitizer runtimes. The build fetches [pinned source revisions](../itch-comparison/sources.json) and [toml++](../itch-comparison/codegen.py), builds 160 packed replay executables plus the other probes and runs the correctness checks. Allow several minutes and choose fresh output directories. The example picks the last available logical CPU. Use an isolated core where possible.
 

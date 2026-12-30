@@ -1,8 +1,6 @@
 """Render the bounded replay experiment from verified raw distributions."""
 import argparse
 import csv
-import json
-import re
 from itertools import product
 from math import log
 from pathlib import Path
@@ -12,8 +10,8 @@ import sys
 import latency as lab
 from latency import CC, HERE, REFS, LANES, WIDTHS, PASSES, QUANTILES, tapes, check, estimate, paired, value
 
-sys.path.insert(0, str(lab.prior.PERF))
-from report import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD
+sys.path.insert(0, str(HERE.parent))
+from dashboard import Chart, CARD, TEXT, DIM, GREEN, BLUE, GOLD, compiler_labels, render_html
 
 LABEL = dict(switch="Shipped switch", book="itch-book", run_simd="Run + SSSE3", fused="Fused")
 COL = dict(switch=DIM, book=GOLD, run_simd=BLUE, fused=GREEN)
@@ -27,12 +25,8 @@ def cell(cc, case, loc, sink="activity", width=64):
     return lab.key((cc, case+"-"+loc, sink, width))
 
 
-def panel(n, h, title, subtitle, host):
-    f = Chart(n, h, title, subtitle)
-    tag = "LINUX   /   x86-64" + ("   /   VM" if host["hypervisor"] else "")
-    f.items = [s.replace("LINUX   /   x86-64   /   KVM", tag)
-               .replace(f"EXPERIMENT   0{n}", f"BURST LATENCY   /   0{n}") for s in f.items]
-    return f
+def panel(num, height, title, subtitle, host):
+    return Chart(num, height, title, subtitle, study="BURST LATENCY", host=host)
 
 
 def heat(v):
@@ -311,11 +305,7 @@ def exports(out, runs, prefix):
 def main(archive, fifo, out):
     plan, summary = lab.verify(archive)
     runs = summary["runs"]
-    ver = {}
-    for cc in CC:
-        desc = plan["build"]["tools"][cc]["version"]
-        versions = re.findall(r"\b(\d+\.\d+)(?:\.\d+)?\b", desc)
-        ver[cc] = ("Clang" if cc == "clang" else "GCC")+(" "+versions[-1] if versions else "")
+    ver = compiler_labels(plan["build"]["tools"], CC)
     host = plan["sessions"][0]["host"]
     figures = {func.__name__: func(runs, ver, host) for func in (overview, locality, pressure, sizes)}
     extra = None
@@ -339,10 +329,8 @@ def main(archive, fifo, out):
         data = dict(main=runs, extra=extra, refs=REFS, ver=ver, pop=POP, lanes=LABEL,
                     metrics=METRIC, host=host["model"], revision=plan["revision"],
                     cpus=[s["host"]["cpu"] for s in plan["sessions"]])
-        payload = json.dumps(data, separators=(",",":"),allow_nan=False).replace("<","\\u003c")
-        template = (HERE/"view.html.in").read_text()
         gallery = "".join(f'<figure data-chart="{k}">{v}</figure>' for k,v in figures.items())
-        (out/"FeedForge-Latency.html").write_text(template.replace("@@charts@@",gallery).replace("@@data@@",payload))
+        (out / "FeedForge-Latency.html").write_text(render_html(HERE, data, charts=gallery))
     print("Verified", sum(len(v) for r in runs for group in r.values() for v in group.values()),
           "primary processes and",len(figures),"figures")
 

@@ -87,7 +87,7 @@ td,th{padding:10px 9px}.figure{border-radius:7px}.controls{gap:8px}.status{font-
 <div id="aside"><b>How to read the three collections</b>All three used the same KVM guest, binaries, inputs and schedules. After seeing noise in the initial run, we repeated the complete suite on two other logical CPUs. Each belongs to a different guest-reported L1 data cache group. Placement on physical cores is unknown. Keep the runs separate.</div>
 </main>
 <footer><span>AMD EPYC 9V74 guest · C++23 · No hardware counter access</span><a href="https://github.com/uburuntu/FeedForge">FeedForge on GitHub ↗</a></footer>
-<script type="application/json" id="archive">__RESULTS__</script>
+<script type="application/json" id="archive">@@data@@</script>
 <script>
 const records=JSON.parse(document.querySelector("#archive").textContent);
 const by=id=>document.getElementById(id), value=id=>by(id).value;

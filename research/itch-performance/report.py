@@ -3,80 +3,21 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-from html import escape
 import json
 import math
 from pathlib import Path
 from statistics import median
+import sys
 
 import lab
 
-NAVY = "#0c192a"
-CARD = "#112338"
-RULE = "#30435a"
-TEXT = "#f4f7fc"
-DIM = "#b1c2d8"
-GREEN = "#66ecd0"
-BLUE = "#92b7ff"
-GOLD = "#ffbe7b"
-GREY = "#adbbd0"
-W = 1320
+sys.path.insert(0, str(lab.HERE.parent))
+from dashboard import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, GREY, NAVY, render_html
+
 FAMILIES = {"gcc": "GCC 14.2", "clang": "Clang 19.1"}
 READERS = dict(stock="Stock", split42="4 + 2", split24="2 + 4", overlap44="4 + 4")
 METHODS = {"switch": ("Switch", BLUE), "table": ("Size table", GREEN), "touch": ("Length + tag", GOLD)}
 OFFSETS = [0, 1, 56, 58, 59, 60, 61, 62, 63]
-
-
-class Chart:
-    def __init__(self, num, h, title, desc):
-        self.name = "panel" + str(num)
-        self.height = h
-        self.items = [f'<svg xmlns="http://www.w3.org/2000/svg" role="img" width="{W}" height="{h}" '
-                      f'viewBox="0 0 {W} {h}" aria-labelledby="{self.name}-t {self.name}-d">',
-                      f'<title id="{self.name}-t">{escape(title)}</title>',
-                      f'<desc id="{self.name}-d">{escape(desc)}</desc>']
-        self.rect(0, 0, W, h, NAVY, 22)
-        tag = f"EXPERIMENT   0{num}" if num else "THREE  COLLECTIONS"
-        self.txt(44, 48, f"FEEDFORGE    /    ITCH  5.0      +      {tag}", 18, GREEN, bold=True)
-        self.txt(W-44, 48, "LINUX   /   x86-64   /   KVM", 17, DIM, "end", mono=True)
-        self.txt(42, 106, title, 42, bold=True)
-        self.txt(44, 149, desc, 22, DIM)
-
-    def txt(self, x, y, text, size=19, color=TEXT, align="start", *, bold=False, mono=False):
-        font = "DejaVu Sans Mono,monospace" if mono else "Liberation Sans,Arial,sans-serif"
-        self.items.append(f'<text x="{x:.2f}" y="{y:.2f}" fill="{color}" text-anchor="{align}" '
-                          f'font-family="{font}" font-size="{size}" font-weight="{700 if bold else 400}">'
-                          f'{escape(str(text))}</text>')
-
-    def rect(self, x, y, w, h, color, r=0):
-        self.items.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
-                          f'rx="{r}" fill="{color}"/>')
-
-    def line(self, x, y, u, v, color=RULE, width=1, dash=""):
-        self.path([(x, y), (u, v)], color, width, dash)
-
-    def path(self, points, color, width=3.6, dash=""):
-        coords = " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
-        d = f' stroke-dasharray="{dash}"' if dash else ""
-        self.items.append(f'<polyline points="{coords}" stroke="{color}" stroke-width="{width}" '
-                          f'fill="none" stroke-linejoin="round" stroke-linecap="round"{d}/>')
-
-    def dot(self, x, y, color, r=5):
-        self.items.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{color}" '
-                          f'stroke="{CARD}" stroke-width="1.5"/>')
-
-    def key(self, x, y, label, color, dash=""):
-        self.line(x, y-6, x+36, y-6, color, 3.6, dash)
-        if not dash:
-            self.dot(x+18, y-6, color)
-        self.txt(x+48, y, label, 19, TEXT, bold=True)
-
-    def foot(self, note):
-        self.line(44, self.height-68, W-44, self.height-68)
-        self.txt(44, self.height-28, note, 18, DIM)
-
-    def finish(self):
-        return "\n".join(self.items + ["</svg>\n"])
 
 
 def heat(ratio):
@@ -363,9 +304,7 @@ def render(runs, out):
             (folder / (name+".svg")).write_text(body, encoding="utf-8")
     (out / "replication.svg").write_text(stability(runs), encoding="utf-8")
     runs[3]["replication"] = stability(runs)
-    template = (lab.HERE / "view.html.in").read_text()
-    payload = json.dumps(runs, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
-    (out / "FeedForge-Performance.html").write_text(template.replace("__RESULTS__", payload), encoding="utf-8")
+    (out / "FeedForge-Performance.html").write_text(render_html(lab.HERE, runs), encoding="utf-8")
 
 
 def main():

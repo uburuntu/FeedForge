@@ -104,8 +104,8 @@ sink stop, and exact replay counters.
 
 ### Independent differential oracle
 
-The test-only oracle under [`tests/reference`](../tests/reference) is a second,
-standard-library-only transcription of all 23 message layouts. It does not use
+The [test oracle](https://github.com/uburuntu/FeedForge/tree/main/tests/reference)
+independently implements all 23 layouts using only the standard library. It avoids
 FeedForge wire loaders, generated metadata, or the canonical schema. Its sink
 adapter compares every projected field with hard-coded protocol offsets and
 checks both continue and stop outcomes. Boundary patterns, deterministic
@@ -300,8 +300,8 @@ publish latency or throughput claims.
 The 1.0 release gate applies to one clean candidate commit and includes:
 
 - the full Debug and Release compiler/runtime suites with warnings as errors and
-  the default non-throwing toml++ ABI, plus the complete suite and generated
-  check with `FEEDFORGE_TOML_EXCEPTIONS=ON`;
+  `FEEDFORGE_TOML_EXCEPTIONS=OFF`, plus the complete `compiler-exceptions`
+  suite and generated-byte check with it set to `ON`;
 - Clang ASan+UBSan for the full applicable suite, the separate C++20
   no-exceptions/no-RTTI runtime gate, allocation checks, and all seven
   deterministic standalone arbitrary-input tests;
@@ -315,14 +315,9 @@ The 1.0 release gate applies to one clean candidate commit and includes:
 - release-blocking hosted `C++ security analysis`, `CI required`, and
   `Fuzz required` results attached to the exact candidate SHA.
 
-Passing the no-exceptions runtime target does not establish compiler coverage.
-The normal and sanitizer compiler suites use `FEEDFORGE_TOML_EXCEPTIONS=OFF`;
-the distinct `compiler-exceptions` suite repeats the full compiler/runtime and
-generated-byte gates with it set to `ON`. The frontend, validation, lowering,
-emission, CLI, and atomic-output tests must pass in the applicable compiler
-configurations. Likewise, standalone arbitrary-input tests do not replace
-libFuzzer campaigns, and an in-tree install test does not replace the clean
-archive consumer.
+The sanitizer suite uses the default non-throwing toml++ ABI. Both compiler
+configurations cover the frontend, validation, lowering, emission, CLI and
+atomic output. The separate no-exceptions/no-RTTI gate covers runtime code.
 
 ## CI and platform policy
 

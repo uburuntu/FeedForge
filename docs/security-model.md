@@ -8,7 +8,7 @@ infrastructure.
 
 - Schema and pipeline TOML are untrusted compiler inputs. The compiler rejects
   unknown keys, invalid layouts, unsafe identifiers, aliases, and resources
-  beyond the published [compiler limits](compiler-limits.md).
+  beyond the published [compiler limits](compiler-cli.md#compiler-limits).
 - Generated C++ is build input. Review and compile it with the same controls as
   other generated source; FeedForge does not execute it during generation.
 - Compiler output uses an exclusively created sibling temporary file followed

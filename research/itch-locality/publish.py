@@ -2,9 +2,7 @@
 
 import argparse
 import csv
-import json
 import math
-import re
 import sys
 from itertools import product
 from pathlib import Path
@@ -12,11 +10,11 @@ from statistics import median
 
 import experiment as lab
 import recheck
-from experiment import HERE, ARCHIVE, CC, LANES, CELLS, SIZE, QUANTILES, PASSES, streams
+from experiment import HERE, ARCHIVE, CC, LANES, CELLS, SIZE, QUANTILES, streams
 from experiment import paired, estimate, value, check, n
 
-sys.path.insert(0, str(lab.prior.PERF))
-from report import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, NAVY
+sys.path.insert(0, str(HERE.parent))
+from dashboard import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, compiler_labels, render_html
 
 LABEL = dict(
     direct="Direct",
@@ -66,15 +64,7 @@ COLOR.update(five=BLUE, retain=GOLD)
 
 
 def panel(num, height, title, subtitle, host):
-    chart = Chart(num, height, title, subtitle)
-    tag = "LINUX   /   x86-64" + ("   /   VM" if host["hypervisor"] else "")
-    chart.items = [
-        s.replace("LINUX   /   x86-64   /   KVM", tag).replace(
-            f"EXPERIMENT   0{num}", f"LOCALITY   /   0{num}"
-        )
-        for s in chart.items
-    ]
-    return chart
+    return Chart(num, height, title, subtitle, study="LOCALITY", host=host)
 
 
 def heat(ratio):
@@ -681,10 +671,7 @@ def main(archive, out, follow):
     plan, summary = lab.verify(archive)
     runs = summary["runs"]
     host = plan["sessions"][0]["host"]
-    ver = {}
-    for cc, desc in plan["build"]["tools"].items():
-        versions = re.findall(r"\b(\d+\.\d+)(?:\.\d+)?\b", desc["version"])
-        ver[cc] = ("Clang" if cc == "clang" else "GCC") + (" " + versions[-1] if versions else "")
+    ver = compiler_labels(plan["build"]["tools"])
     refs = plan["build"]["refs"]
     route = routes(refs)
     figs = {func.__name__: func(runs, ver, host) for func in (overview, phases, cost, guardrails)}
@@ -727,16 +714,12 @@ def main(archive, out, follow):
                 paths={l: LABEL[l] for l in recheck.LANES},
                 cpus=[v["host"]["cpu"] for v in study["sessions"]],
             )
-        payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
-        template = (HERE / "view.html.in").read_text()
         gallery = "".join(
             "<figure>" + figs[k] + "</figure>"
             for k in ("overview", "phases", "learning", "retention", "cost", "guardrails")
             if k in figs
         )
-        (out / "FeedForge-Locality.html").write_text(
-            template.replace("@@data@@", payload).replace("@@charts@@", gallery)
-        )
+        (out / "FeedForge-Locality.html").write_text(render_html(HERE, data, charts=gallery))
     else:
         if more:
             check((HERE / "RETENTION.md").read_text() == script, "Follow-up drift")

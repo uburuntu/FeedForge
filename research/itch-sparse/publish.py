@@ -2,17 +2,15 @@
 import argparse
 import csv
 from itertools import product
-import json
 import math
 from pathlib import Path
-import re
 from statistics import median
 import sys
 
 import bench
 from bench import a, E, HERE, check, measure
-sys.path.insert(0, str(bench.PERF))
-from report import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD
+sys.path.insert(0, str(HERE.parent))
+from dashboard import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, compiler_labels, render_html
 
 NAMES = dict(switch="Shipped switch", book="itch-book", table="Size table",
              gate="Skip gate", offset="Offset loop", cursor="Pointer loop")
@@ -23,12 +21,8 @@ SHUFFLED = tuple(case for case in measure.DATES if case.endswith("shuffled"))
 LEAD = tuple(f"{cc}/matches/{k}" for k in SHUFFLED for cc in a.CC)
 
 
-def fig(index, h, title, subtitle, host):
-    chart = Chart(index, h, title, subtitle)
-    label = "LINUX   /   x86-64" + ("   /   VM" if host["hypervisor"] else "")
-    chart.items = [s.replace("LINUX   /   x86-64   /   KVM", label)
-                   .replace(f"EXPERIMENT   0{index}", f"SPARSE REPLAY   /   0{index}") for s in chart.items]
-    return chart
+def fig(num, height, title, subtitle, host):
+    return Chart(num, height, title, subtitle, study="SPARSE REPLAY", host=host)
 
 
 def shade(v):
@@ -249,10 +243,7 @@ def export(folder, plan, summary, profile):
 def render(archive, out):
     plan, summary, profile = bench.verify(archive)
     host = plan["runs"][0]["host"]
-    version = {}
-    for cc in a.CC:
-        nums = re.findall(r"\b(\d+\.\d+)(?:\.\d+)?\b", plan["build"]["compilers"][cc]["version"])
-        version[cc] = ("Clang" if cc == "clang" else "GCC") + (" "+nums[-1] if nums else "")
+    version = compiler_labels(plan["build"]["compilers"], a.CC)
     figs = dict(comparison=primary(summary, version, host), sessions=stability(summary, version, host),
                 dispatch=mechanism(profile, version, host), workloads=grid(summary, version, host))
     md = tables(summary, version)
@@ -272,12 +263,7 @@ def render(archive, out):
                     revision=plan["revision"], asm=assembly, profile=profile,
                     inputs={f"{p}/{c}": {k: a.REFS[c][p]["reference"][k] for k in ("frames", "events", "bytes")}
                             for _, p, c in measure.CELLS})
-        page = (HERE / "view.html.in").read_text()
-        for label, svg in figs.items():
-            page = page.replace("@@"+label+"@@", svg)
-        body = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-        page = page.replace("@@data@@", body)
-        check("@@" not in page, "Unexpanded template")
+        page = render_html(HERE, data, **figs)
         (out / "FeedForge-Sparse.html").write_bytes(page.encode())
         (out / "RESULTS.md").write_text(md)
     print("Verified 3,024 process records, 24 branch profiles, four charts and all replay tables.")

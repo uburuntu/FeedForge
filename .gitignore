@@ -1,5 +1,6 @@
 /build/
 /out/
+/research/itch-*/results/
 /cmake-build-*/
 /CMakeUserPresets.json
 /compile_commands.json

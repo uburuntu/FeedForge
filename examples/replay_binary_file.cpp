@@ -78,44 +78,7 @@ namespace order_events =
 struct counting_sink {
   std::uint64_t events_seen{};
 
-  feedforge::flow operator()(const order_events::add_order&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(const order_events::add_order_mpid&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(
-      const order_events::order_executed&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(
-      const order_events::order_executed_with_price&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(const order_events::order_cancel&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(const order_events::order_delete&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(const order_events::order_replace&) noexcept {
-    ++events_seen;
-    return feedforge::flow::continue_;
-  }
-
-  feedforge::flow operator()(const order_events::trade&) noexcept {
+  template <class Event> feedforge::flow operator()(const Event&) noexcept {
     ++events_seen;
     return feedforge::flow::continue_;
   }

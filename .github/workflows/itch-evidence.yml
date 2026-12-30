@@ -5,24 +5,37 @@ on:
   push:
     branches: [main]
     paths:
-      - "research/itch-performance/**"
+      - "research/**"
       - ".github/workflows/itch-evidence.yml"
   pull_request:
     paths:
-      - "research/itch-performance/**"
+      - "research/**"
       - ".github/workflows/itch-evidence.yml"
 
 permissions:
   contents: read
 
+# Later studies reuse inputs, validation and rendering from earlier ones.
+# Verify every archive offline. No hosted runner supplies timing data.
 jobs:
   verify:
-    name: Rebuild ITCH figures from measured records
+    name: Reproduce ${{ matrix.report }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {study: performance, report: Performance, script: report.py, suites: "timestamp footprint tails"}
+          - {study: acceleration, report: Acceleration, suites: "packed batch prefetch"}
+          - {study: sparse, report: Sparse}
+          - {study: adaptive, report: Adaptive}
+          - {study: dense, report: Dense}
+          - {study: latency, report: Latency}
+          - {study: locality, report: Locality}
     defaults:
       run:
-        working-directory: research/itch-performance
+        working-directory: research/itch-${{ matrix.study }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,11 +43,48 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.11"
-      - name: Check controls, archive validation and paired statistics
+      - name: Test the study and its subexperiments
+        env:
+          SUITES: ${{ matrix.suites || '' }}
         run: |
-          for study in timestamp footprint tails; do
-            python3 -m unittest discover -s "$study" -q
+          python3 -m unittest -q
+          for suite in $SUITES; do
+            python3 -m unittest discover -s "$suite" -q
           done
-          python3 -m unittest -q test_lab
-      - name: Verify three collections and all four published SVGs
-        run: python3 report.py
+      - name: Check queued updates under ASan and UBSan
+        if: matrix.study == 'latency'
+        run: |
+          mkdir -p results/check
+          cp pending.hpp test_pending.cpp results/check/
+          python3 -c 'import lookahead, pathlib; pathlib.Path("results/check/activity.hpp").write_text(lookahead.transform()["activity.hpp"])'
+          for config in 8:0 8:1 16:1; do
+            g++ -O1 -std=c++23 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie \
+              -DFF_DEPTH=${config%:*} -DFF_HINT=${config#*:} results/check/test_pending.cpp -o results/check/verify
+            results/check/verify
+          done
+      - name: Check policy transitions under sanitizers and replay routing decisions
+        if: matrix.study == 'locality'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import native
+          directory = Path("results/check")
+          native.includes(directory)
+          native.test(directory, "g++")
+          PY
+          python3 experiment.py verify
+          python3 recheck.py verify
+      - name: Verify instruction profiles
+        if: matrix.study == 'adaptive' || matrix.study == 'dense'
+        run: python3 diagnose.py verify
+      - name: Verify published figures and rebuild the offline explorer
+        env:
+          SCRIPT: ${{ matrix.script || 'publish.py' }}
+        run: |
+          python3 "$SCRIPT"
+          python3 "$SCRIPT" --out results/report
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: FeedForge-${{ matrix.report }}
+          path: research/itch-${{ matrix.study }}/results/report/
+          if-no-files-found: error

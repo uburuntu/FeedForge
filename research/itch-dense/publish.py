@@ -2,17 +2,16 @@
 import argparse
 import csv
 from itertools import product
-import json
-from math import ceil, floor, log
+from math import ceil, floor
 from pathlib import Path
-import re
 from statistics import median
 import sys
 
 import dense as lab
-from dense import HERE, a, c, d, check, REFS
-sys.path.insert(0, str(lab.prior.PERF))
-from report import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD
+from dense import HERE, c, d, check, REFS
+sys.path.insert(0, str(HERE.parent))
+from dashboard import Chart, CARD, RULE, TEXT, DIM, GREEN, BLUE, GOLD, compiler_labels, render_html
+from dashboard import replay_shade as shade
 
 LABELS = dict(switch="Shipped switch", cursor="Sparse cursor", run="Run", run_simd="Run + SSSE3",
               book="itch-book", split="Split", shared="Shared", fused="Fused")
@@ -33,16 +32,8 @@ GROUPS = {"All selected": DENSE, "Sparse matches": (*DATES, "flat"),
 KEYS = ["/".join(t) for t in d.CELLS]
 
 
-def fig(n, h, title, subtitle, host):
-    f = Chart(n, h, title, subtitle)
-    label = "LINUX   /   x86-64" + ("   /   VM" if host["hypervisor"] else "")
-    f.items = [s.replace("LINUX   /   x86-64   /   KVM", label)
-               .replace(f"EXPERIMENT   0{n}", f"DENSE MATCHES   /   0{n}") for s in f.items]
-    return f
-def shade(v):
-    f = min(abs(log(v))/.45, 1)**.7
-    dest = (5, 108, 96) if v < 1 else (134, 69, 42)
-    return "#" + "".join(f"{round(x+(y-x)*f):02x}" for x, y in zip((30, 50, 72), dest))
+def fig(num, height, title, subtitle, host):
+    return Chart(num, height, title, subtitle, study="DENSE MATCHES", host=host)
 
 
 def ns(runs, key, lane):
@@ -353,24 +344,15 @@ def export_html(out, plan, runs, versions, figures):
                 colors=COLORS, runs=runs, compared=compared, wire=wire,
                 model=plan["runs"][0]["host"]["model"], cpus=[r["host"]["cpu"] for r in plan["runs"]],
                 revision=plan["revision"])
-    template = (HERE / "view.html.in").read_text()
-    template = template.replace("@@extras@@", "".join(
-        '<figure data-fig="'+k+'">'+figures[k]+'</figure>' for k in ("callbacks", "machine") if k in figures))
-    for name, svg in figures.items():
-        template = template.replace("@@"+name+"@@", svg)
-    payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
-    page = template.replace("@@data@@", payload)
-    check("@@" not in page, "Unexpanded placeholder")
+    extras = "".join(f'<figure data-fig="{k}">{figures[k]}</figure>'
+                     for k in ("callbacks", "machine") if k in figures)
+    page = render_html(HERE, data, extras=extras, **figures)
     (out / "FeedForge-Dense.html").write_text(page)
 
 
 def render(plan, summary, archive, out=None):
     host = plan["runs"][0]["host"]
-    versions = {}
-    for cc in CC:
-        text = plan["build"]["compilers"][cc]["version"]
-        matches = re.findall(r"\b(\d+\.\d+)(?:\.\d+)?\b", text)
-        versions[cc] = ("GCC" if cc == "gcc" else "Clang")+(" "+matches[-1] if matches else "")
+    versions = compiler_labels(plan["build"]["compilers"], CC)
     runs = summary["runs"]
     figures = {f.__name__: f(runs, versions, host) for f in (overview, populations, sessions, effects)}
     # Separate native and simulator archives. Also support publishing a fresh

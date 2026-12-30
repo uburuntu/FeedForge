@@ -190,6 +190,16 @@ python3 benchmarks/benchmark.py compare \
   --output-csv build/bench/results/comparison.csv
 ```
 
+The Make wrapper takes the same series paths and a space-separated list of
+targets. For example, to compare just the all-types decode case, run
+
+```sh
+make bench-compare \
+  BENCH_BASELINE=build/bench/results/baseline/series.json \
+  BENCH_CANDIDATE=build/bench/results/candidate/series.json \
+  BENCH_TARGETS='decode_one/itch50_all/all_types'
+```
+
 ## Evidence and privacy
 
 Preserve all seven raw `run-*.json` and `run-*.csv` files, all seven
@@ -222,10 +232,15 @@ session-specific even when its captured bytes are content-addressed. Download
 all assets after publication, verify both checksum manifests, and compare every
 downloaded byte with the local staged asset.
 
-No generated timing data is committed. The
-[v0.6 evaluation guide](v0.6-benchmark-evaluation.md) and its release assets
-retain the observed baseline series. This contract document defines the method
-and claim boundary for any later fresh evidence; it does not claim that such a
-series exists. Current deliberate limitations include no hardware counters,
-cache flushing, real-feed frequency model, thread-contention model, or macOS
-affinity control.
+## v0.6 baseline
+
+The [v0.6.0 release](https://github.com/uburuntu/FeedForge/releases/tag/v0.6.0)
+introduced the 16-case contract 2 baseline. Keep timing results with the
+release assets and their host, toolchain, hashes and uncertainty. Contract 1
+has different workloads and counters, so it cannot measure a v0.6 speedup.
+Frame-aligned and one-byte chunks test API behavior. Neither models packet
+arrival, live traffic or contention. This method does not flush caches,
+collect hardware counters or set macOS affinity.
+
+The [decoder studies](https://github.com/uburuntu/FeedForge/tree/main/research)
+archive their own experimental workloads and measurements separately.

@@ -124,7 +124,7 @@ python3 diagnose.py verify
 python3 publish.py --out results/report
 ```
 
-Open `results/report/FeedForge-Adaptive.html` locally. Select a workload, compiler and input. Compare any two paths, inspect individual pairs or experiment with modeled window decisions. The HTML contains all its data. The same directory contains the four SVGs, full Markdown tables and CSVs of process medians, paired ratios, policy counters and window sensitivity. The [GitHub workflow](../../.github/workflows/itch-adaptive.yml) regenerates this artifact without running new timings on a shared CI runner.
+Open `results/report/FeedForge-Adaptive.html` locally. Select a workload, compiler and input. Compare any two paths, inspect individual pairs or experiment with modeled window decisions. The HTML contains all its data. The same directory contains the four SVGs, full Markdown tables and CSVs of process medians, paired ratios, policy counters and window sensitivity. The [GitHub workflow](../../.github/workflows/itch-evidence.yml) regenerates this artifact without running new timings on a shared CI runner.
 
 To collect again, use a clean Linux x86-64 checkout with SSSE3, Git, GNU binutils, GCC and Clang with C++23 libraries and sanitizer runtimes. The build uses pinned [itch-book and fixed-decimal](../itch-comparison/sources.json) and [toml++](../itch-comparison/codegen.py) checkouts. Select three distinct guest CPUs allowed by your environment and choose fresh output directories.
 

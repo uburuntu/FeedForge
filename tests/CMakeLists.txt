@@ -254,46 +254,63 @@ foreach(_consumer_kind IN LISTS _feedforge_consumer_kinds)
   )
 endforeach()
 
+function(feedforge_strict_runtime_test target)
+  if(MSVC)
+    target_compile_options("${target}" PRIVATE /WX)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
+    target_compile_options("${target}" PRIVATE -Werror -fno-exceptions -fno-rtti)
+  endif()
+endfunction()
+
 set(_feedforge_generated_standards 20)
 if(TARGET FeedForge::compiler)
   list(APPEND _feedforge_generated_standards 23)
 endif()
 foreach(_standard IN LISTS _feedforge_generated_standards)
-  set(_target "feedforge_test_generated_cpp${_standard}")
-  add_executable(
-    "${_target}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/golden/generated_semantics.cpp"
+  set(_generated "feedforge_test_generated_cpp${_standard}")
+  set(_canonical "feedforge_test_canonical_headers_cpp${_standard}")
+
+  add_executable("${_generated}" golden/generated_semantics.cpp)
+  target_link_libraries("${_generated}" PRIVATE FeedForge::runtime)
+
+  add_executable("${_canonical}" integration/generated_headers_compile.cpp)
+  target_link_libraries(
+    "${_canonical}" PRIVATE
+      FeedForge::generated::itch50_all
+      FeedForge::generated::itch50_order_events
   )
-  set_target_properties(
-    "${_target}"
-    PROPERTIES
-      CXX_EXTENSIONS OFF
-      CXX_STANDARD "${_standard}"
-      CXX_STANDARD_REQUIRED YES
-  )
-  target_include_directories(
-    "${_target}"
-    PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/golden"
-  )
-  target_link_libraries("${_target}" PRIVATE FeedForge::runtime)
-  feedforge_configure_project_target("${_target}")
-  if(MSVC)
-    target_compile_options("${_target}" PRIVATE /WX)
-  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
-    target_compile_options(
-      "${_target}"
-      PRIVATE
-        -Werror
-        -fno-exceptions
-        -fno-rtti
-    )
-  endif()
-  add_test(NAME "compiler.generated_cpp${_standard}" COMMAND "${_target}")
+
+  foreach(_target IN ITEMS "${_generated}" "${_canonical}")
+    set_property(TARGET "${_target}" PROPERTY CXX_STANDARD "${_standard}")
+    feedforge_configure_project_target("${_target}")
+    feedforge_strict_runtime_test("${_target}")
+  endforeach()
+
+  add_test(NAME "compiler.generated_cpp${_standard}" COMMAND "${_generated}")
+  add_test(NAME "integration.canonical_headers_cpp${_standard}" COMMAND "${_canonical}")
   set_tests_properties(
     "compiler.generated_cpp${_standard}"
+    "integration.canonical_headers_cpp${_standard}"
     PROPERTIES TIMEOUT 30
   )
 endforeach()
+
+if(TARGET feedforge_test_canonical_headers_cpp20 AND
+   TARGET feedforge_test_canonical_headers_cpp23)
+  add_test(
+    NAME integration.generated_layout_cpp20_cpp23
+    COMMAND
+      "${CMAKE_COMMAND}"
+      "-DCPP20=$<TARGET_FILE:feedforge_test_canonical_headers_cpp20>"
+      "-DCPP23=$<TARGET_FILE:feedforge_test_canonical_headers_cpp23>"
+      -P
+      "${CMAKE_CURRENT_SOURCE_DIR}/integration/compare_generated_layouts.cmake"
+  )
+  set_tests_properties(
+    integration.generated_layout_cpp20_cpp23
+    PROPERTIES TIMEOUT 30
+  )
+endif()
 
 function(feedforge_expect_generated_compile_failure name source)
   if(MSVC)
@@ -453,17 +470,7 @@ foreach(_source IN LISTS _feedforge_test_sources)
       "${_test_name}"
       PROPERTIES LABELS "hardening;differential"
     )
-    if(MSVC)
-      target_compile_options("${_target}" PRIVATE /WX)
-    elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
-      target_compile_options(
-        "${_target}"
-        PRIVATE
-          -Werror
-          -fno-exceptions
-          -fno-rtti
-      )
-    endif()
+    feedforge_strict_runtime_test("${_target}")
   endif()
   if(_test_name STREQUAL "hardening.allocation")
     set_tests_properties(
@@ -580,60 +587,5 @@ if(FEEDFORGE_ENABLE_RTSAN AND FEEDFORGE_RTSAN_SUPPORTED)
     PROPERTIES
       LABELS "hardening;rtsan"
       TIMEOUT 30
-  )
-endif()
-
-foreach(_standard IN LISTS _feedforge_generated_standards)
-  set(_target "feedforge_test_canonical_headers_cpp${_standard}")
-  add_executable(
-    "${_target}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/integration/generated_headers_compile.cpp"
-  )
-  set_target_properties(
-    "${_target}"
-    PROPERTIES
-      CXX_EXTENSIONS OFF
-      CXX_STANDARD "${_standard}"
-      CXX_STANDARD_REQUIRED YES
-  )
-  target_link_libraries(
-    "${_target}"
-    PRIVATE
-      FeedForge::generated::itch50_all
-      FeedForge::generated::itch50_order_events
-  )
-  feedforge_configure_project_target("${_target}")
-  if(MSVC)
-    target_compile_options("${_target}" PRIVATE /WX)
-  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
-    target_compile_options(
-      "${_target}"
-      PRIVATE
-        -Werror
-        -fno-exceptions
-        -fno-rtti
-    )
-  endif()
-  add_test(NAME "integration.canonical_headers_cpp${_standard}" COMMAND "${_target}")
-  set_tests_properties(
-    "integration.canonical_headers_cpp${_standard}"
-    PROPERTIES TIMEOUT 30
-  )
-endforeach()
-
-if(TARGET feedforge_test_canonical_headers_cpp20 AND
-   TARGET feedforge_test_canonical_headers_cpp23)
-  add_test(
-    NAME integration.generated_layout_cpp20_cpp23
-    COMMAND
-      "${CMAKE_COMMAND}"
-      "-DCPP20=$<TARGET_FILE:feedforge_test_canonical_headers_cpp20>"
-      "-DCPP23=$<TARGET_FILE:feedforge_test_canonical_headers_cpp23>"
-      -P
-      "${CMAKE_CURRENT_SOURCE_DIR}/integration/compare_generated_layouts.cmake"
-  )
-  set_tests_properties(
-    integration.generated_layout_cpp20_cpp23
-    PROPERTIES TIMEOUT 30
   )
 endif()

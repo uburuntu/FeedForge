@@ -65,12 +65,10 @@ if(FEEDFORGE_CONSUMER_ACQUISITION STREQUAL "package")
       docs/schema-audit.md
       docs/schema-format.md
       docs/testing.md
-      docs/vcpkg.md)
-    if(NOT EXISTS "${FeedForge_DOC_DIR}/${_doc}")
-      message(FATAL_ERROR "installed FeedForge document is missing: ${_doc}")
-    endif()
-  endforeach()
-  foreach(_linked_file IN ITEMS
+      docs/vcpkg.md
+      assets/feedforge-map.svg
+      assets/feedforge-demo.gif
+      research/itch-acceleration/figures/peers.svg
       .github/workflows/ci.yml
       .github/workflows/fuzz-smoke.yml
       CMakePresets.json
@@ -78,11 +76,8 @@ if(FEEDFORGE_CONSUMER_ACQUISITION STREQUAL "package")
       pipelines/order_events.toml
       schemas/nasdaq/totalview_itch_5_0.toml
       schemas/sources.lock.toml)
-    if(NOT EXISTS "${FeedForge_DOC_DIR}/${_linked_file}")
-      message(
-        FATAL_ERROR
-        "installed FeedForge documentation link target is missing: ${_linked_file}"
-      )
+    if(NOT EXISTS "${FeedForge_DOC_DIR}/${_doc}")
+      message(FATAL_ERROR "installed FeedForge document or link target is missing: ${_doc}")
     endif()
   endforeach()
   file(

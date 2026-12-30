@@ -403,7 +403,7 @@ mapping is:
   unsigned ASCII discriminator order and uses `fields = ["*"]`.
 - [`order_events.toml`](../pipelines/order_events.toml) contains exactly the
   eight projections defined by the
-  [pipeline format](pipeline-format.md#canonical-v01-pipelines), in the listed
+  [pipeline format](pipeline-format.md#canonical-pipelines), in the listed
   member order.
 - The 2023 `O` message is present in the schema, all-message pipeline, and a
   dedicated positive/negative fixture manifest.

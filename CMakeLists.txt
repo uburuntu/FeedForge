@@ -380,42 +380,36 @@ install(
   DESTINATION "${_feedforge_package_dir}"
   COMPONENT Development
 )
+# Preserve source-relative links in the installed docs, including README figures.
+set(_feedforge_doc_dir "${CMAKE_INSTALL_DATADIR}/doc/feedforge")
 install(
-  FILES
-    LICENSE
-    README.md
-    RELEASE_NOTES.md
-    CONTRIBUTING.md
-    SECURITY.md
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge"
+  FILES LICENSE README.md RELEASE_NOTES.md CONTRIBUTING.md SECURITY.md CMakePresets.json
+  DESTINATION "${_feedforge_doc_dir}"
   COMPONENT Development
 )
 install(
-  DIRECTORY docs/
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge/docs"
-  COMPONENT Development
-)
-# Preserve source-relative links in the installed documentation bundle.
-install(
-  FILES CMakePresets.json
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge"
+  DIRECTORY docs pipelines schemas
+  DESTINATION "${_feedforge_doc_dir}"
   COMPONENT Development
 )
 install(
-  DIRECTORY
-    pipelines
-    schemas
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge"
+  FILES assets/feedforge-map.svg assets/feedforge-demo.gif
+  DESTINATION "${_feedforge_doc_dir}/assets"
+  COMPONENT Development
+)
+install(
+  FILES research/itch-acceleration/figures/peers.svg
+  DESTINATION "${_feedforge_doc_dir}/research/itch-acceleration/figures"
   COMPONENT Development
 )
 install(
   DIRECTORY tests/fixtures/itch50
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge/tests/fixtures"
+  DESTINATION "${_feedforge_doc_dir}/tests/fixtures"
   COMPONENT Development
 )
 install(
   DIRECTORY .github/workflows
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge/.github"
+  DESTINATION "${_feedforge_doc_dir}/.github"
   COMPONENT Development
 )
 install(
@@ -430,6 +424,6 @@ install(
 )
 install(
   DIRECTORY examples/consumer-template
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/feedforge/examples"
+  DESTINATION "${_feedforge_doc_dir}/examples"
   COMPONENT Development
 )

@@ -67,6 +67,7 @@ CLANG_TIDY ?= $(if $(strip $(LLVM_PREFIX)),$(LLVM_PREFIX)/bin/clang-tidy,clang-t
 RUN_CLANG_TIDY ?= $(if $(strip $(LLVM_PREFIX)),$(LLVM_PREFIX)/bin/run-clang-tidy,run-clang-tidy)
 GIT_CLANG_FORMAT ?= $(if $(strip $(LLVM_PREFIX)),$(LLVM_PREFIX)/bin/git-clang-format,git-clang-format)
 
+override LLVM_CMAKE_ARGS = -DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
 LLVM_DEV_DIR ?= $(BUILD_ROOT)/dev-llvm
 LLVM_SANITIZER_DIR ?= $(BUILD_ROOT)/sanitizers-llvm
 RTSAN_BUILD_DIR ?= $(BUILD_ROOT)/rtsan-llvm
@@ -78,6 +79,8 @@ ASAN_DETECT_LEAKS ?= $(if $(filter Darwin,$(UNAME_S)),0,1)
 ASAN_OPTIONS ?= detect_leaks=$(ASAN_DETECT_LEAKS):abort_on_error=1
 UBSAN_OPTIONS ?= print_stacktrace=1:halt_on_error=1
 
+override FUZZ_TARGETS := fuzz-binary-file fuzz-decode-one fuzz-differential-decode fuzz-replay \
+	fuzz-compiler-schema fuzz-compiler-pipeline fuzz-compiler-compile
 FUZZ_SECONDS ?= 15
 FUZZ_SEED ?= 300
 FUZZ_MAX_LEN ?= 4096
@@ -115,21 +118,24 @@ FORMAT_PATHS := include src tests fuzz benchmarks examples
 FORMAT_EXTENSIONS := h,hpp,c,cc,cpp,cxx
 FORMAT_EXCLUDES := ':(exclude)tests/golden/synthetic_pipeline.hpp'
 
-define announce
-@set -eu; \
-	mode="$(COLOR)"; \
+define select_color
+mode="$(COLOR)"; \
 	if test -n "$${NO_COLOR:-}"; then mode=never; fi; \
 	case "$$mode" in \
-		always) printf '\033[1;36m==>\033[0m %s\n' "$(1)" ;; \
-		never) printf '==> %s\n' "$(1)" ;; \
-		auto) \
-			if test -t 1 && test "$${TERM:-dumb}" != dumb; then \
-				printf '\033[1;36m==>\033[0m %s\n' "$(1)"; \
-			else \
-				printf '==> %s\n' "$(1)"; \
-			fi ;; \
+		always) use_color=1 ;; \
+		never) use_color=0 ;; \
+		auto) if test -t 1 && test "$${TERM:-dumb}" != dumb; then use_color=1; else use_color=0; fi ;; \
 		*) printf 'COLOR must be auto, always, or never\n' >&2; exit 2 ;; \
 	esac
+endef
+
+define announce
+@set -eu; $(select_color); \
+	if test "$$use_color" = 1; then \
+		printf '\033[1;36m==>\033[0m %s\n' "$(1)"; \
+	else \
+		printf '==> %s\n' "$(1)"; \
+	fi
 endef
 
 define require_llvm
@@ -147,25 +153,28 @@ define guard_build_output
 	-P "$(ROOT)/cmake/FeedForgeOutputGuard.cmake"
 endef
 
-define run_fuzzer
+# The executable and corpus for fuzz-decode-one are fuzz_decode_one and decode_one.
+define run_fuzzers
 @set -eu; \
 	case "$(FUZZ_SECONDS)" in ''|*[!0-9]*) \
 		printf 'FUZZ_SECONDS must be a positive integer\n' >&2; exit 2 ;; esac; \
 	test "$(FUZZ_SECONDS)" -gt 0 || { printf 'FUZZ_SECONDS must be positive\n' >&2; exit 2; }; \
-	work="$(FUZZ_RUN_ROOT)/$(1)/corpus"; \
-	artifacts="$(FUZZ_RUN_ROOT)/$(1)/artifacts"; \
-	mkdir -p "$$work" "$$artifacts"; \
-	printf 'Fuzzing %s for %ss (seed %s)\n' "$(1)" "$(FUZZ_SECONDS)" "$(FUZZ_SEED)"; \
-	ASAN_OPTIONS="$(ASAN_OPTIONS)" UBSAN_OPTIONS="$(UBSAN_OPTIONS)" \
-		"$(FUZZ_BIN_DIR)/fuzz_$(1)" \
-		"$$work" "$(FUZZ_SEED_DIR)/$(1)" \
-		-seed="$(FUZZ_SEED)" \
-		-max_total_time="$(FUZZ_SECONDS)" \
-		-max_len="$(FUZZ_MAX_LEN)" \
-		-timeout="$(FUZZ_TIMEOUT)" \
-		-verbosity=0 \
-		-print_final_stats=1 \
-		-artifact_prefix="$$artifacts/"
+	for target in $(subst -,_,$(patsubst fuzz-%,%,$(1))); do \
+		work="$(FUZZ_RUN_ROOT)/$$target/corpus"; \
+		artifacts="$(FUZZ_RUN_ROOT)/$$target/artifacts"; \
+		mkdir -p "$$work" "$$artifacts"; \
+		printf 'Fuzzing %s for %ss (seed %s)\n' "$$target" "$(FUZZ_SECONDS)" "$(FUZZ_SEED)"; \
+		ASAN_OPTIONS="$(ASAN_OPTIONS)" UBSAN_OPTIONS="$(UBSAN_OPTIONS)" \
+			"$(FUZZ_BIN_DIR)/fuzz_$$target" \
+			"$$work" "$(FUZZ_SEED_DIR)/$$target" \
+			-seed="$(FUZZ_SEED)" \
+			-max_total_time="$(FUZZ_SECONDS)" \
+			-max_len="$(FUZZ_MAX_LEN)" \
+			-timeout="$(FUZZ_TIMEOUT)" \
+			-verbosity=0 \
+			-print_final_stats=1 \
+			-artifact_prefix="$$artifacts/"; \
+	done
 endef
 
 .PHONY: \
@@ -176,8 +185,7 @@ endef
 	conformance-bundle generated-check generated-refresh compiler validate pipeline-compile pipeline-ir \
 	demo replay replay-empty \
 	llvm-dev llvm-sanitizers rtsan \
-	fuzz-build fuzz-binary-file fuzz-decode-one fuzz-differential-decode fuzz-replay \
-	fuzz-compiler-schema fuzz-compiler-pipeline fuzz-compiler-compile fuzz-smoke \
+	fuzz-build $(FUZZ_TARGETS) fuzz-smoke \
 	bench-smoke bench-correctness bench-run bench-validate bench-compare \
 	release-assets release-assets-check install install-runtime \
 	lint format-check format-changed tidy linux-smoke \
@@ -186,15 +194,7 @@ endef
 ##@ Start here
 
 help: ## Show the project command catalog (default)
-	@set -eu; \
-	mode="$(COLOR)"; \
-	if test -n "$${NO_COLOR:-}"; then mode=never; fi; \
-	case "$$mode" in \
-		always) use_color=1 ;; \
-		never) use_color=0 ;; \
-		auto) if test -t 1 && test "$${TERM:-dumb}" != dumb; then use_color=1; else use_color=0; fi ;; \
-		*) printf 'COLOR must be auto, always, or never\n' >&2; exit 2 ;; \
-	esac; \
+	@set -eu; $(select_color); \
 	awk -v color="$$use_color" 'BEGIN { FS = ":.*##"; \
 		if (color) { bold="\033[1m"; cyan="\033[36m"; dim="\033[2m"; reset="\033[0m" } \
 		printf "\n%sFeedForge%s\n", bold, reset; \
@@ -302,18 +302,12 @@ test: build ## Configure, build, and test PRESET
 	@$(CTEST) --preset "$(PRESET)" $(CTEST_ARGS)
 
 check: test ## Alias for the complete PRESET configure/build/test chain
-	@:
 
 quick: ## Run the focused fast suite
 	+@$(MAKE) --no-print-directory check PRESET=fast
 
 dev: ## Run the full Debug suite and verify committed generated headers
-	+@$(MAKE) --no-print-directory check PRESET=dev
-	+@$(MAKE) --no-print-directory generated-check GENERATE_PRESET=dev
-
 release: ## Run the full Release suite and verify committed generated headers
-	+@$(MAKE) --no-print-directory check PRESET=release
-	+@$(MAKE) --no-print-directory generated-check GENERATE_PRESET=release
 
 sanitizers: ## Run the shared Clang ASan+UBSan preset
 	$(call announce,Configuring sanitizers)
@@ -323,14 +317,16 @@ sanitizers: ## Run the shared Clang ASan+UBSan preset
 		$(CTEST) --preset sanitizers $(CTEST_ARGS)
 
 compiler-exceptions: ## Run the full compiler suite with the exception-enabled toml++ ABI
-	+@$(MAKE) --no-print-directory check PRESET=compiler-exceptions
-	+@$(MAKE) --no-print-directory generated-check GENERATE_PRESET=compiler-exceptions
-
 compiler-off: ## Validate strict C++20 runtime and committed headers without feedforgec
-	+@$(MAKE) --no-print-directory check PRESET=compiler-off
-
 no-exceptions-rtti: ## Validate generated/runtime code with exceptions and RTTI disabled
-	+@$(MAKE) --no-print-directory check PRESET=no-exceptions-rtti
+
+dev release compiler-exceptions:
+	+@$(MAKE) --no-print-directory check PRESET=$@
+	$(call announce,Checking committed generated headers)
+	@$(CMAKE_BUILD) --preset "$@" --target check-generated $(PARALLEL)
+
+compiler-off no-exceptions-rtti:
+	+@$(MAKE) --no-print-directory check PRESET=$@
 
 verify: ## Run the complete portable local correctness matrix (not hosted CI)
 	$(call announce,Running the portable local verification matrix)
@@ -357,16 +353,12 @@ verify-all: ## Extend verify with LLVM, RTSan, fuzz, formatting, and benchmarks
 ##@ Focused tests
 
 test-allocation: ## Run the allocation-free hot-path test
-	+@$(MAKE) --no-print-directory build PRESET=dev
-	@$(CTEST) --test-dir "$(BUILD_ROOT)/dev" --output-on-failure -L allocation $(CTEST_ARGS)
-
 test-arbitrary-input: ## Run deterministic arbitrary-input harnesses
-	+@$(MAKE) --no-print-directory build PRESET=dev
-	@$(CTEST) --test-dir "$(BUILD_ROOT)/dev" --output-on-failure -L arbitrary-input $(CTEST_ARGS)
-
 test-installed: ## Run installed canonical and generated consumer tests
+
+test-allocation test-arbitrary-input test-installed:
 	+@$(MAKE) --no-print-directory build PRESET=dev
-	@$(CTEST) --test-dir "$(BUILD_ROOT)/dev" --output-on-failure -L installed $(CTEST_ARGS)
+	@$(CTEST) --test-dir "$(BUILD_ROOT)/dev" --output-on-failure -L $(@:test-%=%) $(CTEST_ARGS)
 
 ##@ Generation and replay
 
@@ -467,8 +459,7 @@ replay-empty: ## Replay a valid empty complete BinaryFILE session
 llvm-dev: ## Run the full suite with explicitly selected upstream LLVM
 	$(require_llvm)
 	$(call announce,Running full upstream LLVM suite)
-	@$(CMAKE) --preset dev -B "$(LLVM_DEV_DIR)" \
-		-DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
+	@$(CMAKE) --preset dev -B "$(LLVM_DEV_DIR)" $(LLVM_CMAKE_ARGS)
 	@$(CMAKE_BUILD) "$(LLVM_DEV_DIR)" $(PARALLEL) $(BUILD_ARGS)
 	@$(CTEST) --test-dir "$(LLVM_DEV_DIR)" --output-on-failure $(CTEST_ARGS)
 	@$(CMAKE_BUILD) "$(LLVM_DEV_DIR)" --target check-generated $(PARALLEL)
@@ -476,8 +467,7 @@ llvm-dev: ## Run the full suite with explicitly selected upstream LLVM
 llvm-sanitizers: ## Run ASan+UBSan with explicitly selected upstream LLVM
 	$(require_llvm)
 	$(call announce,Running upstream LLVM sanitizers)
-	@$(CMAKE) --preset sanitizers -B "$(LLVM_SANITIZER_DIR)" \
-		-DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
+	@$(CMAKE) --preset sanitizers -B "$(LLVM_SANITIZER_DIR)" $(LLVM_CMAKE_ARGS)
 	@$(CMAKE_BUILD) "$(LLVM_SANITIZER_DIR)" $(PARALLEL) $(BUILD_ARGS)
 	@ASAN_OPTIONS="$(ASAN_OPTIONS)" UBSAN_OPTIONS="$(UBSAN_OPTIONS)" \
 		$(CTEST) --test-dir "$(LLVM_SANITIZER_DIR)" --output-on-failure $(CTEST_ARGS)
@@ -485,8 +475,7 @@ llvm-sanitizers: ## Run ASan+UBSan with explicitly selected upstream LLVM
 rtsan: ## Build and run the isolated RealtimeSanitizer smoke target
 	$(require_llvm)
 	$(call announce,Running RealtimeSanitizer smoke)
-	@$(CMAKE) --preset rtsan -B "$(RTSAN_BUILD_DIR)" \
-		-DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
+	@$(CMAKE) --preset rtsan -B "$(RTSAN_BUILD_DIR)" $(LLVM_CMAKE_ARGS)
 	@$(CMAKE_BUILD) "$(RTSAN_BUILD_DIR)" --target feedforge_test_rtsan_smoke $(PARALLEL)
 	@$(CTEST) --test-dir "$(RTSAN_BUILD_DIR)" --output-on-failure --no-tests=error \
 		-R '^hardening\.rtsan_smoke$$'
@@ -496,39 +485,22 @@ rtsan: ## Build and run the isolated RealtimeSanitizer smoke target
 fuzz-build: ## Configure and build all seven libFuzzer targets
 	$(require_llvm)
 	$(call announce,Building libFuzzer targets)
-	@$(CMAKE) --preset fuzz -B "$(FUZZ_BUILD_DIR)" \
-		-DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
+	@$(CMAKE) --preset fuzz -B "$(FUZZ_BUILD_DIR)" $(LLVM_CMAKE_ARGS)
 	@$(CMAKE_BUILD) "$(FUZZ_BUILD_DIR)" $(PARALLEL) $(BUILD_ARGS)
 
-fuzz-binary-file: fuzz-build ## Run bounded BinaryFILE cursor fuzzing
-	$(call run_fuzzer,binary_file)
+fuzz-binary-file: ## Run bounded BinaryFILE cursor fuzzing
+fuzz-decode-one: ## Run bounded all-message decode fuzzing
+fuzz-differential-decode: ## Run bounded independent differential decode fuzzing
+fuzz-replay: ## Run bounded strict replay fuzzing
+fuzz-compiler-schema: ## Run bounded compiler schema fuzzing
+fuzz-compiler-pipeline: ## Run bounded compiler pipeline fuzzing
+fuzz-compiler-compile: ## Run bounded compiler lowering and emission fuzzing
 
-fuzz-decode-one: fuzz-build ## Run bounded all-message decode fuzzing
-	$(call run_fuzzer,decode_one)
-
-fuzz-differential-decode: fuzz-build ## Run bounded independent differential decode fuzzing
-	$(call run_fuzzer,differential_decode)
-
-fuzz-replay: fuzz-build ## Run bounded strict replay fuzzing
-	$(call run_fuzzer,replay)
-
-fuzz-compiler-schema: fuzz-build ## Run bounded compiler schema fuzzing
-	$(call run_fuzzer,compiler_schema)
-
-fuzz-compiler-pipeline: fuzz-build ## Run bounded compiler pipeline fuzzing
-	$(call run_fuzzer,compiler_pipeline)
-
-fuzz-compiler-compile: fuzz-build ## Run bounded compiler lowering and emission fuzzing
-	$(call run_fuzzer,compiler_compile)
+$(FUZZ_TARGETS): fuzz-build
+	$(call run_fuzzers,$@)
 
 fuzz-smoke: fuzz-build ## Run all seven bounded fuzz targets sequentially
-	$(call run_fuzzer,binary_file)
-	$(call run_fuzzer,decode_one)
-	$(call run_fuzzer,differential_decode)
-	$(call run_fuzzer,replay)
-	$(call run_fuzzer,compiler_schema)
-	$(call run_fuzzer,compiler_pipeline)
-	$(call run_fuzzer,compiler_compile)
+	$(call run_fuzzers,$(FUZZ_TARGETS))
 
 ##@ Benchmarks
 
@@ -713,8 +685,7 @@ format-changed: ## Format changed non-generated C++ lines; requires CONFIRM=form
 tidy: ## Run upstream LLVM clang-tidy without modifying files
 	$(require_llvm)
 	@command -v "$(RUN_CLANG_TIDY)" >/dev/null 2>&1 || { printf 'run-clang-tidy not found.\n' >&2; exit 2; }
-	@$(CMAKE) --preset dev -B "$(LLVM_DEV_DIR)" \
-		-DCMAKE_CXX_COMPILER="$(LLVM_CXX)" -DFEEDFORGE_WARNINGS_AS_ERRORS=ON $(CMAKE_ARGS)
+	@$(CMAKE) --preset dev -B "$(LLVM_DEV_DIR)" $(LLVM_CMAKE_ARGS)
 	@$(CMAKE_BUILD) "$(LLVM_DEV_DIR)" $(PARALLEL) $(BUILD_ARGS)
 	@$(CMAKE) -E make_directory "$$(dirname "$(TIDY_LOG)")"
 	@set -eu; \
