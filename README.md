@@ -56,7 +56,7 @@ make pipeline-compile PIPELINE=pipelines/matches.toml \
   GENERATED_OUTPUT=build/itch50_matches.hpp
 ```
 
-The new profile validates skipped messages with a length table. When the
+The replay profile validates skipped messages with a length table. When the
 selected events project compatible fields, it reads those values once before
 choosing the typed callback. [The compiler checks eligibility](docs/architecture.md#profiles-and-backend-variants).
 Short tails and unsupported records return to the ordinary checked loop.
@@ -75,16 +75,32 @@ tests ran on a shared Linux VM with over 50% stolen CPU time. The
 [longer batches][sustained] show how sensitive the results are to timing
 conditions. Measure your own callback and input mix before switching.
 
-**Does the callback change the result?** In a [follow-up on Clang 19][callbacks],
-inlining the generated visitor cut median paired time by 30.7% for
-event-specific arithmetic and 36.5% for per-symbol updates against v1.1. Both beat itch-book
-in all three session medians. Four of eight uniform cases missed the 5%
-preservation limit, so [`--inline-visitor`](docs/compiler-cli.md#inlining-the-shared-visitor)
-is opt-in on `main`. Existing pipelines keep their v1.1 code generation.
-The shared VM flagged timing noise in 99% of processes. Treat the
-magnitudes as exploratory.
+## Does the callback change the result?
 
-[Callback study and chart][callbacks] · [Profile comparison and raw trials][integration] · [Four-project comparison][peers] · [All experiments][studies]
+Yes. In one [Clang profile][callbacks], a larger callback left a separate
+visitor call on **393,195 of 393,216** fully selected frames. Forcing
+inlining eliminated those calls, but it changed the uniform loop too.
+
+**New in v1.2** — [`VISITOR_PROBE`](docs/adoption.md#choosing-a-replay-visitor)
+lets the build inspect your optimized consumer before generating the final
+header. It costs one extra compilation. The decoder does no sampling at
+runtime. You can also [request inlining directly](docs/compiler-cli.md#inlining-the-shared-visitor).
+Existing pipelines keep the ordinary visitor.
+
+[![Adaptive replay time relative to v1.1 and itch-book on 26 callback and input combinations](research/itch-visitor/visitor.svg)][visitor]
+
+In the [v1.2 study][visitor], both uniform builds matched the v1.1
+executables byte for byte. On fully selected Clang inputs, the adaptive
+build used **20.0% less time for varied arithmetic** and **32.4% less
+for stateful updates** than v1.1 in the median paired comparison.
+It took 13.7% and 21.5% less time than itch-book, respectively.
+
+Neither larger callback cleared the strict lead criteria against both
+controls. Even identical uniform binaries missed the 5% timing limit in
+six of eight cases. This shared VM measures synthetic replay throughput
+with considerable noise. Treat the ratios as exploratory.
+
+[Adaptive results and raw data][visitor] · [Callback profiles][callbacks] · [v1.1 replay trials][integration] · [Four-project comparison][peers] · [All experiments][studies]
 
 ## Documentation
 
@@ -104,3 +120,4 @@ magnitudes as exploratory.
 [integration]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-integration
 [sustained]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-integration/SUSTAINED.md
 [callbacks]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-callbacks
+[visitor]: https://github.com/uburuntu/FeedForge/tree/v1.2.0/research/itch-visitor

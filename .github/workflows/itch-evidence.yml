@@ -45,6 +45,11 @@ jobs:
           python3 sparse.py
           python3 figure.py
           python3 profile_loops.py verify
+      - name: Verify adaptive visitor decisions, paired measurements and chart
+        working-directory: research/itch-visitor
+        run: |
+          python3 -m unittest -q
+          python3 analyze_visitor.py
 
   verify:
     name: Reproduce ${{ matrix.report }}

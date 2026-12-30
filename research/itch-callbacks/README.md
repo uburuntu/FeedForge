@@ -121,6 +121,11 @@ python3 profile_loops.py verify
 python3 figure.py
 ```
 
+For the following **historical** build and recheck commands, use
+[68be392](https://github.com/uburuntu/FeedForge/tree/68be392de1ecb88f9a6abf43682fe9c61cb721b2).
+The [v1.2 study](../itch-visitor/README.md) rechecks these linked binaries
+with the updated version strings.
+
 The measured compiler enabled Inline unconditionally for eligible
 projections. The final compiler reproduces the two measured headers
 with the option off and on. We also matched all twelve linked FeedForge

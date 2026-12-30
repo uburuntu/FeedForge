@@ -6,6 +6,7 @@ study. The callback, host, compiler and unit of measurement vary across studies.
 
 | Question | Start here |
 |---|---|
+| Can the build choose the visitor for my sink? | [v1.2 decision matrix](itch-visitor/README.md) · [26 paired comparisons](itch-visitor/RESULTS.md) · [Method](itch-visitor/PROTOCOL.md) |
 | What if the callback changes? | [Visitor inlining](itch-callbacks/README.md) · [Branch and instruction profiles](itch-callbacks/PROFILES.md) · [Paired trials](itch-callbacks/RESULTS.md) |
 | Should I switch from `portable_checked` to `replay_checked`? | [v1.1 profile comparison](itch-integration/README.md) · [Emitted code](itch-integration/LOWERING.md) · [Paired results](itch-integration/RESULTS.md) |
 | How do four open-source APIs compare on the same fields? | [Adapter contracts](itch-comparison/README.md) · [Ten replay paths](itch-acceleration/PEERS.md) |
@@ -16,6 +17,13 @@ study. The callback, host, compiler and unit of measurement vary across studies.
 | What happens when selection rates change? | [Adaptive dispatch](itch-adaptive/README.md) · [Transitions](itch-adaptive/TRANSITION.md) |
 | What if every message triggers a callback? | [Dense decoding](itch-dense/README.md) · [Assembly](itch-dense/LOWERING.md) · [Callback sensitivity](itch-dense/CONSUMER.md) |
 | Does prefetch reduce burst p99? | [Queued updates](itch-latency/README.md) · [Changing symbol locality](itch-locality/README.md) · [Recurring keys](itch-locality/RETENTION.md) |
+
+## Verify the v1.2 visitor study
+
+Run `python3 research/itch-visitor/analyze_visitor.py` with Python 3.11+
+to check the raw observations, executable identities, results and chart.
+See [reproduction](itch-visitor/README.md#reproduce) to regenerate
+from archived symbols or run the benchmark.
 
 ## Verify the v1.1 profile comparison
 

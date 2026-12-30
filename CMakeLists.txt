@@ -404,6 +404,11 @@ install(
   COMPONENT Development
 )
 install(
+  FILES research/itch-visitor/visitor.svg
+  DESTINATION "${_feedforge_doc_dir}/research/itch-visitor"
+  COMPONENT Development
+)
+install(
   DIRECTORY tests/fixtures/itch50
   DESTINATION "${_feedforge_doc_dir}/tests/fixtures"
   COMPONENT Development
