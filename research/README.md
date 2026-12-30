@@ -6,6 +6,7 @@ study. The callback, host, compiler and unit of measurement vary across studies.
 
 | Question | Start here |
 |---|---|
+| What if the callback changes? | [Visitor inlining](itch-callbacks/README.md) · [Branch and instruction profiles](itch-callbacks/PROFILES.md) · [Paired trials](itch-callbacks/RESULTS.md) |
 | Should I switch from `portable_checked` to `replay_checked`? | [v1.1 profile comparison](itch-integration/README.md) · [Emitted code](itch-integration/LOWERING.md) · [Paired results](itch-integration/RESULTS.md) |
 | How do four open-source APIs compare on the same fields? | [Adapter contracts](itch-comparison/README.md) · [Ten replay paths](itch-acceleration/PEERS.md) |
 | When is a lookup cheaper than a switch? | [Nine selection rates](itch-comparison/dispatch/README.md) · [Native arm64 replication](itch-comparison/dispatch/WORKFLOW.md#collect-on-an-m5) |

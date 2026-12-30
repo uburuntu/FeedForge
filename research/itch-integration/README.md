@@ -50,6 +50,9 @@ against that path. All three missed the session limit. This run supports
 trying `replay_checked` for selective matches. Measure the actual consumer
 before changing an existing pipeline.
 
+The [callback follow-up](../itch-callbacks/README.md) isolates the
+generated visitor call and retests both observers against these exact binaries.
+
 ## Do longer trials change the conclusion?
 
 The [follow-up](SUSTAINED.md) raised the batch target from 6 to 50 ms
@@ -162,7 +165,7 @@ with the fix produced byte-identical generated headers and matched all eight
 Replay executable hashes across Clang and GCC. That check applies to these
 exact Linux builds. The original timing archive remains unchanged.
 
-With the release sources and the recorded toolchains, rebuild the compiler
+With the `v1.1.0` tag checked out and the recorded toolchains, rebuild the compiler
 and run the check from the repository root.
 
 ```sh

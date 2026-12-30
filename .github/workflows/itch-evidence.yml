@@ -37,6 +37,14 @@ jobs:
           python3 figure.py
           python3 sustain.py
           python3 diagnose.py verify
+      - name: Verify callback comparisons and linked profiles
+        working-directory: research/itch-callbacks
+        run: |
+          python3 -m unittest -q
+          python3 compare.py
+          python3 sparse.py
+          python3 figure.py
+          python3 profile_loops.py verify
 
   verify:
     name: Reproduce ${{ matrix.report }}

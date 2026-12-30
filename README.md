@@ -75,7 +75,16 @@ tests ran on a shared Linux VM with over 50% stolen CPU time. The
 [longer batches][sustained] show how sensitive the results are to timing
 conditions. Measure your own callback and input mix before switching.
 
-[Profile comparison and raw trials][integration] · [Four-project comparison][peers] · [All experiments][studies]
+**Does the callback change the result?** In a [follow-up on Clang 19][callbacks],
+inlining the generated visitor cut median paired time by 30.7% for
+event-specific arithmetic and 36.5% for per-symbol updates against v1.1. Both beat itch-book
+in all three session medians. Four of eight uniform cases missed the 5%
+preservation limit, so [`--inline-visitor`](docs/compiler-cli.md#inlining-the-shared-visitor)
+is opt-in on `main`. Existing pipelines keep their v1.1 code generation.
+The shared VM flagged timing noise in 99% of processes. Treat the
+magnitudes as exploratory.
+
+[Callback study and chart][callbacks] · [Profile comparison and raw trials][integration] · [Four-project comparison][peers] · [All experiments][studies]
 
 ## Documentation
 
@@ -94,3 +103,4 @@ conditions. Measure your own callback and input mix before switching.
 [narrow]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-comparison/narrow.toml
 [integration]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-integration
 [sustained]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-integration/SUSTAINED.md
+[callbacks]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-callbacks
