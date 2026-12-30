@@ -7,6 +7,6 @@
 
 namespace feedforge::compiler {
 
-[[nodiscard]] result<std::string> emit_cpp(const ffir_v1& ir);
+[[nodiscard]] result<std::string> emit_cpp(const ffir_v1& ir, bool inline_visitor = false);
 
 }  // namespace feedforge::compiler

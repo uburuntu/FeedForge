@@ -1,7 +1,7 @@
 include_guard(GLOBAL)
 
 function(feedforge_generate)
-  set(_options)
+  set(_options INLINE_VISITOR)
   set(_one_value_args NAME SCHEMA PIPELINE OUTPUT)
   cmake_parse_arguments(PARSE_ARGV 0 FF "${_options}" "${_one_value_args}" "")
 
@@ -183,6 +183,11 @@ function(feedforge_generate)
     list(APPEND _generator_dependencies ${FeedForge_GENERATOR_INPUTS})
   endif()
 
+  set(_compile_options "")
+  if(FF_INLINE_VISITOR)
+    list(APPEND _compile_options --inline-visitor)
+  endif()
+
   add_custom_command(
     OUTPUT "${_output}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${_output_directory}"
@@ -191,6 +196,7 @@ function(feedforge_generate)
       --schema "${_schema}"
       --pipeline "${_pipeline}"
       --output "${_output}"
+      ${_compile_options}
     DEPENDS ${_generator_dependencies}
     COMMENT "Generating FeedForge pipeline ${FF_NAME}"
     VERBATIM

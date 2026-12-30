@@ -878,11 +878,8 @@ void append_events(std::string& output, const ffir_v1& ir) {
   return varying;
 }
 
-void append_shared_prefix(std::string& output, const ffir_v1& ir) {
-  const auto varying = shared_offsets(ir);
-  if (!varying) {
-    return;
-  }
+void append_shared_prefix(std::string& output, const ffir_v1& ir,
+                          const std::vector<std::size_t>& varying, const bool inline_visitor) {
   const auto& events = ir.pipeline.events;
   const auto& fields = events.front().fields;
   output += R"(  using route_type = feedforge::profile::detail::replay_route;
@@ -898,10 +895,10 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
   for (const auto& event : events) {
     const auto entry = "table[" + byte_literal(event.source_discriminator) + "]";
     append_line(output, 2U, entry + ".selected = true;");
-    for (std::size_t j = 0; j < varying->size(); ++j) {
+    for (std::size_t j = 0; j < varying.size(); ++j) {
       append_line(output, 2U,
                   entry + ".offsets[" + std::to_string(j) +
-                      "] = " + std::to_string(event.fields[(*varying)[j]].offset) + "U;");
+                      "] = " + std::to_string(event.fields[varying[j]].offset) + "U;");
     }
   }
   output += R"(    return table;
@@ -915,23 +912,32 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
     }
     return table;
   }();
-  struct visitor {
+)";
+  // The wrapper owns the inline request. It leaves the consumer's sink alone.
+  if (inline_visitor) {
+    output += R"(  struct visitor {
     Sink& receiver;
 
     FEEDFORGE_FORCE_INLINE feedforge::flow operator()(
         std::uint8_t tag, const std::byte* body, [[maybe_unused]] route_type route) const noexcept {
 )";
+  } else {
+    output += R"(  const auto visit = [&sink](std::uint8_t tag, const std::byte* body,
+                             [[maybe_unused]] route_type route) noexcept {
+)";
+  }
+  const auto depth = inline_visitor ? 3U : 2U;
   std::string arguments;
   std::size_t slot = 0;
   for (std::size_t i = 0; i < fields.size(); ++i) {
     const auto& field = fields[i];
-    const std::string offset = slot < varying->size() && (*varying)[slot] == i
+    const std::string offset = slot < varying.size() && varying[slot] == i
                                    ? "route.offsets[" + std::to_string(slot++) + "]"
                                    : std::to_string(field.offset) + "U";
     const auto name = "value" + std::to_string(i);
     const auto load = "feedforge::profile::replay_checked::load_unsigned<" +
                       std::to_string(field.width) + "U>(body + " + offset + ")";
-    append_line(output, 3U,
+    append_line(output, depth,
                 "const " + *cpp_type(field) + " " + name + "{static_cast<" +
                     *unsigned_cpp_type(field.width) + ">(" + load + ")};");
     if (i != 0U) {
@@ -939,24 +945,29 @@ void append_shared_prefix(std::string& output, const ffir_v1& ir) {
     }
     arguments += name;
   }
-  append_line(output, 3U, "switch (tag) {");
+  append_line(output, depth, "switch (tag) {");
   for (const auto& event : events) {
     // The prefix checks route.selected, so only the final selected tag remains.
-    append_line(output, 4U,
+    append_line(output, depth + 1U,
                 &event == &events.back()
                     ? "default: {"
                     : "case " + byte_literal(event.source_discriminator) + ": {");
-    append_line(output, 5U,
+    append_line(output, depth + 2U,
                 "::" + ir.pipeline.cpp_namespace + "::" + event.event + " event{" + arguments +
                     "};");
-    append_line(output, 5U, "return receiver(event);");
-    append_line(output, 4U, "}");
+    append_line(output, depth + 2U,
+                inline_visitor ? "return receiver(event);" : "return sink(event);");
+    append_line(output, depth + 1U, "}");
   }
-  output += R"(      }
-    }
-  };
-  position = feedforge::profile::detail::replay_prefix(input, routes, skips, summary, visitor{sink});
-  if (summary.status == feedforge::replay_status::stopped) {
+  append_line(output, depth, "}");
+  if (inline_visitor) {
+    append_line(output, 2U, "}");
+  }
+  append_line(output, 1U, "};");
+  output +=
+      "  position = feedforge::profile::detail::replay_prefix(input, routes, skips, summary, ";
+  output += inline_visitor ? "visitor{sink});\n" : "visit);\n";
+  output += R"(  if (summary.status == feedforge::replay_status::stopped) {
     return summary;
   }
 )";
@@ -1123,7 +1134,9 @@ void append_decoder(std::string& output, const ffir_v1& ir) {
   append_line(output, 0U);
 }
 
-void append_replay(std::string& output, const ffir_v1& ir) {
+void append_replay(std::string& output, const ffir_v1& ir,
+                   const std::optional<std::vector<std::size_t>>& offsets,
+                   const bool inline_visitor) {
   append_line(output, 0U, "template <class Sink>");
   append_line(output, 1U,
               "requires sink_for_all_selected_events<Sink>");
@@ -1135,8 +1148,8 @@ void append_replay(std::string& output, const ffir_v1& ir) {
     append_line(output, 1U, "decoder message_decoder{};");
     append_line(output, 1U, "feedforge::replay_summary summary{};");
     append_line(output, 1U, "std::size_t position{};");
-    if (optimized(ir)) {
-      append_shared_prefix(output, ir);
+    if (offsets) {
+      append_shared_prefix(output, ir, *offsets, inline_visitor);
     }
     append_line(output, 0U);
     append_line(output, 1U, "for (;;) {");
@@ -1496,18 +1509,25 @@ void append_footer(std::string& output, const ffir_v1& ir) {
 
 }  // namespace
 
-result<std::string> emit_cpp(const ffir_v1& ir) {
+result<std::string> emit_cpp(const ffir_v1& ir, const bool inline_visitor) {
   if (auto valid = validate_ir(ir); !valid) {
     return std::unexpected(std::move(valid.error()));
   }
 
+  const bool partial = ir.pipeline.events.size() != ir.schema.messages.size();
+  const auto offsets = optimized(ir) && partial ? shared_offsets(ir) : std::nullopt;
+  if (inline_visitor && !offsets) {
+    return std::unexpected(emitter_problem(
+        "ffir.pipeline", "--inline-visitor requires a partial replay_checked pipeline with "
+                         "compatible integer projections for shared loads"));
+  }
   std::string output;
   output.reserve(8192U + ir.pipeline.events.size() * 2048U);
   append_header(output, ir);
   append_metadata(output, ir);
   append_events(output, ir);
   append_decoder(output, ir);
-  append_replay(output, ir);
+  append_replay(output, ir, offsets, inline_visitor);
   append_chunked_replay(output);
   append_footer(output, ir);
   if (output.size() > limits::rendered_bytes) {

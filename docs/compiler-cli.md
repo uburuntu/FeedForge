@@ -5,7 +5,7 @@ commands are silent on success.
 
 ```text
 feedforgec validate --schema <file> [--pipeline <file>]
-feedforgec compile --schema <file> --pipeline <file> --output <file>
+feedforgec compile --schema <file> --pipeline <file> --output <file> [--inline-visitor]
 feedforgec dump-ir --schema <file> --pipeline <file> --output <file>
 feedforgec --version
 feedforgec --help
@@ -23,6 +23,30 @@ or `MoveFileExW` on Windows. A failed validation, emission, or write leaves an
 existing destination unchanged and removes compiler-owned temporary files.
 This is normal-operation atomicity, not a filesystem transaction or a power
 failure durability guarantee.
+
+## Inlining the shared visitor
+
+On the development branch, `--inline-visitor` asks the C++ compiler to
+inline the generated bridge between the checked replay loop and a typed
+sink. Try it when disassembly shows a separate visitor call for each
+selected frame. From the source tree with `feedforgec` on your path, run
+
+```sh
+feedforgec compile --schema schemas/nasdaq/totalview_itch_5_0.toml \
+  --pipeline pipelines/matches.toml --inline-visitor --output matches.hpp
+```
+
+The flag applies only to `compile`. It requires a partial `replay_checked`
+projection eligible for [shared loads](architecture.md#profiles-and-backend-variants).
+An ineligible projection returns `FFEMIT001` and leaves an existing output
+untouched. The equivalent [CMake keyword](adoption.md) is `INLINE_VISITOR`.
+
+The flag does not change FFIR, pipeline fingerprints, runtime requirements
+or callback order. Use consistent generation options for each namespace
+across translation units. For side-by-side tests, use separate binaries
+or distinct namespaces. The [callback study](https://github.com/uburuntu/FeedForge/tree/main/research/itch-callbacks)
+found a benefit on two Clang sinks and mixed results on sparse workloads.
+The v1.1 release predates this option.
 
 ## Exit status
 

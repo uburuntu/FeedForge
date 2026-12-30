@@ -1,5 +1,6 @@
 #include <feedforge/generated/nasdaq/itch50_all.hpp>
 #if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
+#include <feedforge/generated/matches_inline_visitor.hpp>
 #include <feedforge/generated/matches_portable_checked.hpp>
 #include <feedforge/generated/matches_replay_checked.hpp>
 #endif
@@ -182,9 +183,14 @@ void exercise_replay(const std::span<const std::byte> input) noexcept {
 #if defined(FEEDFORGE_TEST_REPLAY_CHECKED)
     // The standalone harness also builds without feedforgec.
     using matches = observing_sink<true>;
+    const auto expected =
+        replay<matches>(input, stop, matches_portable_checked::replay_binary_file<matches>);
     require_same_observation(
         replay<matches>(input, stop, matches_replay_checked::replay_binary_file<matches>),
-        replay<matches>(input, stop, matches_portable_checked::replay_binary_file<matches>));
+        expected);
+    require_same_observation(
+        replay<matches>(input, stop, matches_inline_visitor::replay_binary_file<matches>),
+        expected);
 #endif
   }
 }

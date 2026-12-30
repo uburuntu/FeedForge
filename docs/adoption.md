@@ -195,6 +195,12 @@ the schema's strong C++ types. Pipeline TOML cannot contain C++, computed or
 renamed fields, expressions, changed wire layout, or an unselected-message
 policy other than `"skip"`.
 
+For a `replay_checked` pipeline that supports
+[shared field loads](architecture.md#profiles-and-backend-variants), add the
+optional `INLINE_VISITOR` keyword to `feedforge_generate()` to pass
+`--inline-visitor` to the compiler. Generation fails for ineligible pipelines.
+Omit the keyword to keep the v1.1 behavior.
+
 ### Custom output contract
 
 Omitting `OUTPUT` is the simplest path and always creates

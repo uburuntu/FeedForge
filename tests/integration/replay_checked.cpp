@@ -1,10 +1,12 @@
 #include "reference/itch50_oracle.hpp"
 #include "replay_checks.hpp"
 
+#include <feedforge/generated/matches_inline_visitor.hpp>
 #include <feedforge/generated/matches_portable_checked.hpp>
 #include <feedforge/generated/matches_replay_checked.hpp>
 #include <feedforge/generated/mixed_portable_checked.hpp>
 #include <feedforge/generated/mixed_replay_checked.hpp>
+#include <feedforge/generated/reordered_inline_visitor.hpp>
 #include <feedforge/generated/reordered_portable_checked.hpp>
 #include <feedforge/generated/reordered_replay_checked.hpp>
 
@@ -50,20 +52,24 @@ struct trace {
   friend bool operator==(const trace&, const trace&) = default;
 };
 
-using replay = feedforge::replay_summary (*)(bytes, trace&) noexcept;
-struct pair {
+template <class Sink> struct comparison {
+  using replay = feedforge::replay_summary (*)(bytes, Sink&) noexcept;
   replay baseline;
   replay candidate;
 };
 
-// Shared loads, a compatible reordered subset with unknown-message skips, and
-// mismatched field types that require falling back to per-event loads.
-constexpr std::array comparisons{pair{matches_portable_checked::replay_binary_file<trace>,
-                                      matches_replay_checked::replay_binary_file<trace>},
-                                 pair{reordered_portable_checked::replay_binary_file<trace>,
-                                      reordered_replay_checked::replay_binary_file<trace>},
-                                 pair{mixed_portable_checked::replay_binary_file<trace>,
-                                      mixed_replay_checked::replay_binary_file<trace>}};
+// Both full and reordered projections can share loads. Exercise each with
+// the original visitor and the explicitly inlined one.
+template <class Sink>
+constexpr std::array comparisons{
+    comparison<Sink>{matches_portable_checked::replay_binary_file<Sink>,
+                     matches_replay_checked::replay_binary_file<Sink>},
+    comparison<Sink>{matches_portable_checked::replay_binary_file<Sink>,
+                     matches_inline_visitor::replay_binary_file<Sink>},
+    comparison<Sink>{reordered_portable_checked::replay_binary_file<Sink>,
+                     reordered_replay_checked::replay_binary_file<Sink>},
+    comparison<Sink>{reordered_portable_checked::replay_binary_file<Sink>,
+                     reordered_inline_visitor::replay_binary_file<Sink>}};
 
 void compare(bytes input, std::size_t stop_at = 0U) {
   // Place the final available byte against the ASan redzone, even when the
@@ -71,14 +77,20 @@ void compare(bytes input, std::size_t stop_at = 0U) {
   const auto storage = std::make_unique<std::byte[]>(input.size() + 1U);
   std::copy(input.begin(), input.end(), storage.get() + 1U);
   const bytes unaligned{storage.get() + 1U, input.size()};
-  for (const auto& [baseline, candidate] : comparisons) {
+  const auto check = [&](comparison<trace> pair) {
     trace expected{stop_at};
     trace actual{stop_at};
-    const auto reference = baseline(unaligned, expected);
-    const auto result = candidate(unaligned, actual);
+    const auto reference = pair.baseline(unaligned, expected);
+    const auto result = pair.candidate(unaligned, actual);
     feedforge::test::check_replay_summary(result, reference);
     FEEDFORGE_CHECK(actual == expected);
+  };
+  for (const auto& pair : comparisons<trace>) {
+    check(pair);
   }
+  // Mixed field types use the ordinary per-event decoder.
+  check({mixed_portable_checked::replay_binary_file<trace>,
+         mixed_replay_checked::replay_binary_file<trace>});
 }
 
 void frame(tape& data, std::byte tag, std::size_t length) {
@@ -134,14 +146,16 @@ struct activity {
     FEEDFORGE_CHECK(event.stock_locate.value < rows.size());
     auto& state = rows[event.stock_locate.value];
     const auto id = event.match_number.value;
+    // Field three holds shares or the tracking number for reordered events.
+    const auto& [first, second, third, fourth] = event;
     if constexpr (Event::source_discriminator == std::byte{'E'}) {
-      state.executed += event.executed_shares.value;
+      state.executed += third.value;
       state.sequence = std::rotl(state.sequence, 13) + id;
     } else if constexpr (Event::source_discriminator == std::byte{'C'}) {
-      state.priced += event.executed_shares.value;
+      state.priced += third.value;
       state.sequence = std::rotl(state.sequence ^ id, 19);
     } else {
-      state.traded += event.shares.value;
+      state.traded += third.value;
       state.sequence = std::rotl(state.sequence + id, 5);
     }
     state.last_ns = event.timestamp.value;
@@ -162,26 +176,28 @@ void check_stateful_resume() {
     data[offset + 3U] = std::byte{};
     data[offset + 4U] = static_cast<std::byte>(i % 2U);
   }
-  activity uninterrupted;
-  const auto full = matches_portable_checked::replay_binary_file(data, uninterrupted);
-  FEEDFORGE_CHECK(full.status == feedforge::replay_status::incomplete);
-  FEEDFORGE_CHECK(uninterrupted.calls == 12U);
-  for (std::size_t stop = 1U; stop <= uninterrupted.calls; ++stop) {
-    activity expected{stop};
-    activity actual{stop};
-    const auto reference = matches_portable_checked::replay_binary_file(data, expected);
-    const auto result = matches_replay_checked::replay_binary_file(data, actual);
-    feedforge::test::check_replay_summary(result, reference);
-    FEEDFORGE_CHECK(result.status == feedforge::replay_status::stopped);
-    FEEDFORGE_CHECK(actual == expected);
-    const auto rest = bytes{data}.subspan(static_cast<std::size_t>(result.bytes_consumed));
-    const auto remainder = matches_portable_checked::replay_binary_file(rest, expected);
-    const auto tail = matches_replay_checked::replay_binary_file(rest, actual);
-    feedforge::test::check_replay_summary(tail, remainder);
-    FEEDFORGE_CHECK(tail.status == feedforge::replay_status::incomplete);
-    FEEDFORGE_CHECK(actual == expected);
-    FEEDFORGE_CHECK(actual.calls == uninterrupted.calls);
-    FEEDFORGE_CHECK(actual.rows == uninterrupted.rows);
+  for (const auto& [baseline, candidate] : comparisons<activity>) {
+    activity uninterrupted;
+    const auto full = baseline(data, uninterrupted);
+    FEEDFORGE_CHECK(full.status == feedforge::replay_status::incomplete);
+    FEEDFORGE_CHECK(uninterrupted.calls == 12U || uninterrupted.calls == 8U);
+    for (std::size_t stop = 1U; stop <= uninterrupted.calls; ++stop) {
+      activity expected{stop};
+      activity actual{stop};
+      const auto reference = baseline(data, expected);
+      const auto result = candidate(data, actual);
+      feedforge::test::check_replay_summary(result, reference);
+      FEEDFORGE_CHECK(result.status == feedforge::replay_status::stopped);
+      FEEDFORGE_CHECK(actual == expected);
+      const auto rest = bytes{data}.subspan(static_cast<std::size_t>(result.bytes_consumed));
+      const auto remainder = baseline(rest, expected);
+      const auto tail = candidate(rest, actual);
+      feedforge::test::check_replay_summary(tail, remainder);
+      FEEDFORGE_CHECK(tail.status == feedforge::replay_status::incomplete);
+      FEEDFORGE_CHECK(actual == expected);
+      FEEDFORGE_CHECK(actual.calls == uninterrupted.calls);
+      FEEDFORGE_CHECK(actual.rows == uninterrupted.rows);
+    }
   }
 }
 
@@ -209,7 +225,10 @@ void check_lengths() {
       frame(data, tag, length);
       const auto payload = bytes{data}.last(length);
       check_payload<matches_portable_checked::decoder, matches_replay_checked::decoder>(payload);
+      check_payload<matches_portable_checked::decoder, matches_inline_visitor::decoder>(payload);
       check_payload<reordered_portable_checked::decoder, reordered_replay_checked::decoder>(
+          payload);
+      check_payload<reordered_portable_checked::decoder, reordered_inline_visitor::decoder>(
           payload);
       check_payload<mixed_portable_checked::decoder, mixed_replay_checked::decoder>(payload);
       frame(data, std::byte{'P'}, 44U);

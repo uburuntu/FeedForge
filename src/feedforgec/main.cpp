@@ -35,6 +35,7 @@ struct options {
   std::string schema;
   std::string pipeline;
   std::string output;
+  bool inline_visitor{};
 };
 
 [[nodiscard]] compiler::diagnostic usage_error(std::string message) {
@@ -47,7 +48,7 @@ void print_help(std::ostream& output) {
          << "Usage:\n"
          << "  feedforgec validate --schema <file> [--pipeline <file>]\n"
          << "  feedforgec compile --schema <file> --pipeline <file> "
-            "--output <file>\n"
+            "--output <file> [--inline-visitor]\n"
          << "  feedforgec dump-ir --schema <file> --pipeline <file> "
             "--output <file>\n"
          << "  feedforgec --version\n"
@@ -96,7 +97,15 @@ void print_help(std::ostream& output) {
   for (int index = 2; index < argc; ++index) {
     const std::string_view flag{argv[index]};
     compiler::result<void> parsed_option{};
-    if (flag == "--schema") {
+    if (flag == "--inline-visitor") {
+      if (parsed.action != command::compile) {
+        return std::unexpected(usage_error("--inline-visitor requires compile"));
+      }
+      if (parsed.inline_visitor) {
+        return std::unexpected(usage_error("duplicate option '--inline-visitor'"));
+      }
+      parsed.inline_visitor = true;
+    } else if (flag == "--schema") {
       parsed_option = read_path(index, flag, parsed.schema);
     } else if (flag == "--pipeline") {
       parsed_option = read_path(index, flag, parsed.pipeline);
@@ -195,7 +204,7 @@ int run(const options& parsed) {
 
   std::string rendered;
   if (parsed.action == command::compile) {
-    auto rendered_cpp = compiler::emit_cpp(ir);
+    auto rendered_cpp = compiler::emit_cpp(ir, parsed.inline_visitor);
     if (!rendered_cpp) {
       compiler::diagnostic problem = std::move(rendered_cpp.error());
       problem.path = compiler::normalise_source_path(parsed.output);

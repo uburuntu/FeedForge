@@ -480,7 +480,7 @@ foreach(_source IN LISTS _feedforge_test_sources)
   endif()
   if(_test_name STREQUAL "integration.replay_checked")
     foreach(_projection IN ITEMS matches reordered mixed)
-      feedforge_link_replay_pair("${_target}" "${_projection}")
+      feedforge_link_replay_profiles("${_target}" "${_projection}")
     endforeach()
     feedforge_strict_runtime_test("${_target}")
     set_tests_properties("${_test_name}" PROPERTIES LABELS "integration;differential")
@@ -541,6 +541,10 @@ feedforge_add_standalone_fuzz_smoke(
 )
 
 if(TARGET feedforge_compiler_frontend)
+  feedforge_link_replay_profiles(feedforge_test_arbitrary_input_replay matches)
+  target_compile_definitions(
+    feedforge_test_arbitrary_input_replay PRIVATE FEEDFORGE_TEST_REPLAY_CHECKED=1
+  )
   foreach(_compiler_fuzzer IN ITEMS schema pipeline compile)
     feedforge_add_standalone_fuzz_smoke(
       "compiler_${_compiler_fuzzer}"

@@ -80,7 +80,7 @@ version, schema and pipeline fingerprints, profile/variant identity, and a
 do-not-edit notice. It excludes generation time, user, host, random IDs, and
 absolute paths.
 
-For semantically identical inputs, profile, and compiler version, output must
+For identical semantics, profile, generation options and compiler version, output must
 be byte-identical across working directories and machines. Generated source is
 never edited by hand. See [the generated API contract](generated-api.md).
 
@@ -131,6 +131,12 @@ Neither profile needs CPU feature detection.
   the tag and length agree, it loads the common fields and constructs the
   correct typed event. After a skip, a smaller table scans consecutive skips.
   No callback or state update is deferred.
+- **Visitor inlining.** [`--inline-visitor`](compiler-cli.md#inlining-the-shared-visitor)
+  replaces the generated lambda with a local function object carrying
+  `FEEDFORGE_FORCE_INLINE` on its call operator. The switch, checked
+  prefix, sink calls and fallback use the same control flow. Only the
+  wrapper gets the inline request. The consumer decides how to implement
+  its own sink. The compiler and build settings determine actual inlining.
 - **Fallback.** The fast loop requires 257 available bytes, enough for any
   short payload and its prefix. At the first marker, unsupported length,
   unknown tag, mismatch or short tail, the checked loop resumes at the

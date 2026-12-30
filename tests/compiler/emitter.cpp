@@ -323,7 +323,15 @@ void test_replay_lowering() {
     ir.pipeline.fingerprint = compiler::sha256_hex(compiler::canonical_pipeline_semantics_json(ir));
     const auto header = compiler::emit_cpp(ir);
     check(header.has_value(), "valid replay profile");
+    const auto inlined = compiler::emit_cpp(ir, true);
+    check(inlined.has_value() == shared, "inline request requires a shared visitor");
+    if (inlined) {
+      check_contains(*inlined, "FEEDFORGE_FORCE_INLINE feedforge::flow operator()",
+                     "inline only the generated visitor");
+    }
     if (header) {
+      check(header->find("struct visitor {") == std::string::npos,
+            "ordinary replay preserves the original lambda");
       check_contains(*header, "minimum_runtime_api_revision{1U}",
                      "replay needs runtime revision 1");
       check_contains(*header, " = 512U;", "skip table preserves long lengths");
