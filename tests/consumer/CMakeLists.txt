@@ -68,7 +68,7 @@ if(FEEDFORGE_CONSUMER_ACQUISITION STREQUAL "package")
       docs/vcpkg.md
       assets/feedforge-map.svg
       assets/feedforge-demo.gif
-      research/itch-acceleration/figures/peers.svg
+      research/itch-integration/figures/overview.svg
       .github/workflows/ci.yml
       .github/workflows/fuzz-smoke.yml
       CMakePresets.json

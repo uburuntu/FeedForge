@@ -398,8 +398,8 @@ install(
   COMPONENT Development
 )
 install(
-  FILES research/itch-acceleration/figures/peers.svg
-  DESTINATION "${_feedforge_doc_dir}/research/itch-acceleration/figures"
+  FILES research/itch-integration/figures/overview.svg
+  DESTINATION "${_feedforge_doc_dir}/research/itch-integration/figures"
   COMPONENT Development
 )
 install(

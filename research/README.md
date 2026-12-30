@@ -1,11 +1,12 @@
 # ITCH decoder experiments
 
 [FeedForge](../README.md) ships a checked C++20 decoder. These studies test
-alternatives on synthetic, in-memory inputs. Compare paths **within** a
+the released profiles and experimental alternatives on synthetic, in-memory inputs. Compare paths **within** a
 study. The callback, host, compiler and unit of measurement vary across studies.
 
 | Question | Start here |
 |---|---|
+| Should I switch from `portable_checked` to `replay_checked`? | [v1.1 profile comparison](itch-integration/README.md) · [Emitted code](itch-integration/LOWERING.md) · [Paired results](itch-integration/RESULTS.md) |
 | How do four open-source APIs compare on the same fields? | [Adapter contracts](itch-comparison/README.md) · [Ten replay paths](itch-acceleration/PEERS.md) |
 | When is a lookup cheaper than a switch? | [Nine selection rates](itch-comparison/dispatch/README.md) · [Native arm64 replication](itch-comparison/dispatch/WORKFLOW.md#collect-on-an-m5) |
 | What can the timer resolve? | [Six-byte timestamps, working sets and timing overhead](itch-performance/README.md) |
@@ -14,6 +15,18 @@ study. The callback, host, compiler and unit of measurement vary across studies.
 | What happens when selection rates change? | [Adaptive dispatch](itch-adaptive/README.md) · [Transitions](itch-adaptive/TRANSITION.md) |
 | What if every message triggers a callback? | [Dense decoding](itch-dense/README.md) · [Assembly](itch-dense/LOWERING.md) · [Callback sensitivity](itch-dense/CONSUMER.md) |
 | Does prefetch reduce burst p99? | [Queued updates](itch-latency/README.md) · [Changing symbol locality](itch-locality/README.md) · [Recurring keys](itch-locality/RETENTION.md) |
+
+## Verify the v1.1 profile comparison
+
+Python 3.11+ can verify the three recorded sessions and the published chart
+offline, including in the source archives. From the root, run
+
+```sh
+python3 research/itch-integration/study.py verify
+python3 research/itch-integration/figure.py
+python3 research/itch-integration/sustain.py
+python3 research/itch-integration/diagnose.py verify
+```
 
 ## Verify the v1.0 studies
 

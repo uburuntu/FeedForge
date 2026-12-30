@@ -18,6 +18,26 @@ permissions:
 # Later studies reuse inputs, validation and rendering from earlier ones.
 # Verify every archive offline. No hosted runner supplies timing data.
 jobs:
+  integration:
+    name: Verify replay profile evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Check schedule, raw records, comparisons and chart
+        working-directory: research/itch-integration
+        run: |
+          python3 -m unittest -q
+          python3 study.py verify
+          python3 figure.py
+          python3 sustain.py
+          python3 diagnose.py verify
+
   verify:
     name: Reproduce ${{ matrix.report }}
     runs-on: ubuntu-24.04

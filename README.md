@@ -11,7 +11,7 @@ and the [fields you want](pipelines/order_events.toml). The resulting header
 validates BinaryFILE records in memory and calls your sink with typed events.
 The decoder allocates no heap memory per message.
 
-[Run the demo](#from-schema-to-decoded-events) · [Integrate the decoder](docs/adoption.md) · [Compare four projects][peers] · [Browse the experiments][studies]
+[Run the demo](#from-schema-to-decoded-events) · [Integrate the decoder](docs/adoption.md) · [Compare replay profiles](#which-replay-profile-should-i-use) · [Browse the experiments][studies]
 
 The diagram follows a [31-byte test payload](tests/fixtures/itch50/13_order_executed.toml)
 through a [four-field projection][narrow]. Each bar represents one byte.
@@ -44,27 +44,38 @@ and replay call. FeedForge supports offline replay, including caller-buffered
 chunks. Live networking, order books and exchange certification are outside
 [its scope](docs/compatibility.md).
 
-## How does FeedForge compare with other ITCH decoders?
+## Which replay profile should I use?
 
-On a synthetic mix where only **2.62%** of frames triggered a callback,
-the shipped decoder took about **3× as long as itch-book** with GCC.
-How cheaply can we validate the frames we skip?
+Both committed headers use `portable_checked`. For repeated replay of a
+small set of event types, try **`replay_checked`** in your pipeline TOML.
+With a C++23 host compiler, generate the [matches example](pipelines/matches.toml)
+and use the resulting C++20 header in your application.
 
-[![Time per input frame for FeedForge, itch-book, itch50-decoder and itchcpp on orders and sparse matches](research/itch-acceleration/figures/peers.svg)][peers]
+```sh
+make pipeline-compile PIPELINE=pipelines/matches.toml \
+  GENERATED_OUTPUT=build/itch50_matches.hpp
+```
 
-The [four-project comparison][peers] measured framing, decoding and a common
-consumer over 1,048,576 valid synthetic frames per input. Each path had to
-produce the same ordered fields. [Error handling differs across APIs][apis].
+The new profile validates skipped messages with a length table. When the
+selected events project compatible fields, it reads those values once before
+choosing the typed callback. [The compiler checks eligibility](docs/architecture.md#profiles-and-backend-variants).
+Short tails and unsupported records return to the ordinary checked loop.
 
-| Experiment | Where it helped | Where it lost ground |
-|---|---|---|
-| [Skip runs of unselected frames][sparse] | A 256-byte length table cut time by 16–24% against itch-book on shuffled sparse matches. | Broad orders took 10–26% longer than the shipped decoder. |
-| [Share loads across message types][dense] | On 100% selected shuffled matches, Clang took 49.5% less time than itch-book across 24 pairs. | Changing the callback arithmetic narrowed the lead to 16.1%. |
-| [Adapt prefetch to symbol locality][locality] | With widely scattered keys, p99 for 64-frame bursts fell 47–48% against direct writes. | When locality flipped every four calls, Clang's overall p99 fell 38% but hot-phase p99 rose 17.5%. |
+[![Replay time compared with the default profile and itch-book under GCC and Clang](research/itch-integration/figures/overview.svg)][integration]
 
-These are separate experiments on shared Linux x86-64 VMs. The experimental
-paths live under `research/`. The [study index][studies] links the protocols,
-raw evidence and offline reports.
+On Clang 19, `replay_checked` won **71 of 72** paired runs against the
+default and **60 of 72** against itch-book across the three primary
+matches workloads. Each used the same callback arithmetic for every
+selected event. Switching to event-specific arithmetic put itch-book
+ahead on the same fully selected bytes.
+
+Keep the default for general use. On GCC 14, replaying shuffled orders
+took 9.5% longer in the median comparison. These synthetic throughput
+tests ran on a shared Linux VM with over 50% stolen CPU time. The
+[longer batches][sustained] show how sensitive the results are to timing
+conditions. Measure your own callback and input mix before switching.
+
+[Profile comparison and raw trials][integration] · [Four-project comparison][peers] · [All experiments][studies]
 
 ## Documentation
 
@@ -80,8 +91,6 @@ raw evidence and offline reports.
 
 [studies]: https://github.com/uburuntu/FeedForge/tree/main/research
 [peers]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-acceleration/PEERS.md
-[apis]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-comparison
 [narrow]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-comparison/narrow.toml
-[sparse]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-sparse
-[dense]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-dense
-[locality]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-locality
+[integration]: https://github.com/uburuntu/FeedForge/tree/main/research/itch-integration
+[sustained]: https://github.com/uburuntu/FeedForge/blob/main/research/itch-integration/SUSTAINED.md
