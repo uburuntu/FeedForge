@@ -26,28 +26,29 @@ struct replay_checked {
   [[nodiscard]] static constexpr std::uint64_t load_unsigned(const std::byte* first) noexcept {
     if constexpr (Width == 6U) {
       return (load_unsigned<4>(first) << 16U) | load_unsigned<2>(first + 4U);
-    }
+    } else {
 #if defined(__GNUC__) || defined(__clang__)
-    if (!std::is_constant_evaluated()) {
-      if constexpr (Width == 2U || Width == 4U || Width == 8U) {
-        using value_type =
-            std::conditional_t<Width == 2U, std::uint16_t,
-                               std::conditional_t<Width == 4U, std::uint32_t, std::uint64_t>>;
-        value_type v{};
-        std::memcpy(&v, first, sizeof v);
-        if constexpr (std::endian::native == std::endian::big) {
-          return v;
-        } else if constexpr (Width == 2U) {
-          return __builtin_bswap16(v);
-        } else if constexpr (Width == 4U) {
-          return __builtin_bswap32(v);
-        } else {
-          return __builtin_bswap64(v);
+      if (!std::is_constant_evaluated()) {
+        if constexpr (Width == 2U || Width == 4U || Width == 8U) {
+          using value_type =
+              std::conditional_t<Width == 2U, std::uint16_t,
+                                 std::conditional_t<Width == 4U, std::uint32_t, std::uint64_t>>;
+          value_type v{};
+          std::memcpy(&v, first, sizeof v);
+          if constexpr (std::endian::native == std::endian::big) {
+            return v;
+          } else if constexpr (Width == 2U) {
+            return __builtin_bswap16(v);
+          } else if constexpr (Width == 4U) {
+            return __builtin_bswap32(v);
+          } else {
+            return __builtin_bswap64(v);
+          }
         }
       }
-    }
 #endif
-    return wire::load_unsigned<Width>(first);
+      return wire::load_unsigned<Width>(first);
+    }
   }
 };
 
