@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>FeedForge | Burst service time</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:32px;background:#081423;color:#eff5ff;font:16px/1.5 system-ui,sans-serif;--dim:#b4c4da;--rule:#2b4159;--green:#66ecd0;--blue:#9dbeff;--gold:#ffbe7b}
+header,nav,.flex,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 22px;border-bottom:1px solid var(--rule)}header strong{font-size:18px}header span,small,.label{font:14px/1.5 monospace;color:var(--dim)}
+.logo{color:var(--green);font-weight:800;margin-right:10px;letter-spacing:-.08em}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 14px}
+p{max-width:86ch;color:var(--dim);margin:10px 0 20px}
+nav{justify-content:flex-start;border-bottom:1px solid var(--rule);gap:4px;margin-bottom:20px}
+button,select{font:inherit;cursor:pointer;background:#14283e;color:inherit;border-radius:7px;padding:8px 12px;border:1px solid #385069}
+nav button{border:none;border-radius:0;border-bottom:3px solid transparent;background:none;color:var(--dim);font-weight:600;padding:12px 20px}
+button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#11273a}
+button:hover,select:hover{background:#213951}*:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.flex{justify-content:flex-start;background:#0f2033;border-radius:12px;padding:16px 18px;gap:14px}
+label{font-size:13px;color:var(--dim);font-weight:550}
+select{display:block;color:white;font-size:15px;font-weight:400;margin-top:5px;max-width:100%}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:26px 0 0}
+#condition{margin:5px 0 16px;font-size:15px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;border-bottom:1px solid #23384f}th{font-size:13px;color:var(--dim)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#081423;z-index:1}
+td:first-child{font-weight:550}tr.target,tr.target td:first-child{background:#172b43}
+td.track{width:19%;min-width:114px}i{display:block;height:10px;border-radius:3px}
+.rat{font:600 15px/1.4 monospace}td .blocks{display:flex;justify-content:flex-end;gap:3px}
+.blocks span{width:10px;height:16px;border-radius:2px;display:inline-block}
+.less{color:var(--green)}.more{color:var(--gold)}.same{color:var(--blue)}
+#note{font-size:14px;max-width:none;margin:13px 0 20px}
+details{border:1px solid var(--rule);border-radius:10px;margin:12px 0;padding:12px 18px}
+summary{cursor:pointer;color:var(--blue);font-weight:550}pre{max-height:400px;overflow:auto;font-size:13px}
+.actions{margin:35px 0 16px}.actions h2{margin:0}.actions button{font-size:14px}
+figure{margin:16px 0;overflow:auto}figure svg{display:block;width:100%;height:auto}figure.wide svg{min-width:1320px}
+footer{margin:32px 0;border-top:1px solid var(--rule);padding-top:16px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
+#controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+select{width:100%}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+article{background:#102338;border-radius:9px;padding:14px 16px;border-left:3px solid #366284}
+article strong{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.5;font-variant-numeric:tabular-nums}
+article span{color:var(--dim);font-size:14px}
+article small{font-size:13px}
+#facts{max-width:none;color:var(--dim);margin:7px 0 13px;font-size:15px}
+h2{margin-bottom:8px}
+#pairs{margin-top:17px}
+#note,#caution{font-size:14px;max-width:none}
+#caution{border-left:3px solid var(--gold);padding-left:12px}
+#summary td:first-child button{font-weight:650;border:none;padding:0;background:none;color:inherit}
+#summary td:first-child button:hover{text-decoration:underline}
+#summary td{padding:14px 10px}
+tr.target td:first-child{color:var(--green)}
+footer p{max-width:105ch}
+figure svg{min-width:800px}
+nav button{flex:0 1 auto}
+.actions{margin-top:30px}
+#dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#dots b{background:#11263a;border-radius:6px;display:inline-block;padding:7px 11px;font:15px monospace}
+#dots b:nth-child(4n+1){margin-left:14px}
+#dots b:first-of-type{margin-left:0}
+@media(max-width:880px){
+body{padding:16px}#controls,#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#controls{padding:10px}label,article small{font-size:12px}select{font-size:14px;padding:7px 5px}
+nav button{padding:9px 8px;font-size:14px;flex:1}article{padding:10px}
+article span{font-size:12px}article strong{font-size:22px}td,th,#summary td{padding:9px 7px;font-size:14px}
+td:first-child,th:first-child{white-space:normal;min-width:89px;max-width:111px}
+#dots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#dots b,#dots b:nth-child(4n+1){margin:0;font-size:13px;padding:6px}
+.track{display:none}h2{font-size:20px}details{padding:11px}
+}
+</style>
+<header><strong><span class="logo">///</span> FeedForge &nbsp; / &nbsp; ITCH 5.0</strong><span id="machine"></span></header>
+<main>
+<h1>How long does a burst take?</h1>
+<p>Explore the time to validate and replay a complete batch of synthetic records. Each call includes the application callback. Times exclude network, queueing and waiting for a batch to fill.</p>
+<nav id="tabs" aria-label="Experiment"></nav>
+<div id="controls" class="flex"></div>
+<section aria-live="polite">
+<div id="cards"></div>
+<h2 id="headline"></h2>
+<div id="facts"></div>
+<div class="scroll" tabindex="0"><table id="summary"></table></div>
+<p id="note">Each percentile covers a whole burst in ns. Plain measures ns per frame across a full pass without per-call clocks. Select a path to inspect its paired results.</p>
+<p id="caution"></p>
+<h2 id="compare"></h2>
+<div id="dots"></div>
+<p id="legend">Pairs in block order across sessions A, B and C. <span class="less">Green takes less time.</span> <span class="more">Amber takes more.</span> <span class="same">Blue is a tie.</span></p>
+</section>
+<details id="pairs"><summary>Inspect all 12 process pairs</summary>
+<div class="scroll" tabindex="0"><table id="trials"></table></div>
+<p>Each process uses its own clock calibration. Ratios use raw ticks for the same guest CPU. The plain and clock diagnostics describe the ordinary scans. Switch counts cover all scans.</p>
+</details>
+<div class="actions"><h2>Across workloads</h2><button id="zoom" aria-pressed="false">Enlarge charts</button></div>
+@@charts@@
+<footer>
+<h2>Reading the comparisons</h2>
+<p>Lower is better. Each displayed percentile is the median across three session medians of four process percentiles. The maximum keeps the worst observation. For the time ratio we pair corresponding blocks, exponentiate the median log ratio in each session and take the median across sessions. Dividing the displayed times may give a different answer.</p>
+<p>At 64 frames each process measures 65,536 calls. Empty brackets show timer overhead without subtracting it. The last 256 bytes of each call go through Fused’s ordinary checked decoder once fewer than 257 bytes remain at a frame start. The prefix share is calculated from exact frame sizes.</p>
+<p>Hot and wide inputs differ only in the stock locates of selected messages. Activity maintains a 64-byte row per locate. Fold updates four words without indexing that table. Each pressure sweep reads a word from every cache line of a separate 2 MiB buffer outside the clock. Cache misses were not measured.</p>
+<p>All three sessions ran on the same shared virtual machine. Individual tail samples can include scheduling interruptions. No timing outliers were discarded.</p>
+<small id="revision"></small>
+</footer>
+</main>
+<script type="application/json" id="data">@@data@@</script>
+<script>
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v
+const data=JSON.parse($('data').textContent), nf=(v,n=0)=>v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n})
+const color=v=>v===1?'same':v<1?'less':'more', ratio=v=>v.toFixed(3)+'×'
+const med=xs=>{let a=Array.from(xs).sort((x,y)=>x-y),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2}
+const head=keys=>'<thead><tr>'+keys.map(k=>'<th scope="col" class="'+(k==='Time'?'track':'')+'">'+k+'</th>').join('')+'</tr></thead><tbody>'
+const card=(title,amount,label,cls='')=>'<article><small>'+title+'</small><strong class="'+cls+'">'+amount+'</strong><span>'+label+'</span></article>'
+const tests=['Activity','Field fold','Memory pressure']
+if(data.extra)tests.push('Deferred updates')
+const labels={direct:'Direct',queue8:'Queue 8',hint8:'Hint 8',hint16:'Hint 16'}
+const s={tab:0,cc:'clang',rate:'dense',loc:'wide',m:'p99',size:'64',pop:'windows',lane:'fused',base:'book'}
+const names={dense:'100% selected',mixed:'50% selected',sparse:'2.62% selected'}
+const subset=(o,keys)=>Object.fromEntries(keys.map(k=>[k,o[k]]))
+txt('machine',data.host+'  /  Linux x86-64')
+txt('revision','Primary revision '+data.revision.slice(0,12)+'   /   guest CPUs '+data.cpus.join(', '))
+function control(id,label,options){
+ const box=document.createElement('label'),sel=document.createElement('select')
+ sel.id=id;box.append(label,sel)
+ for(let [k,n] of Object.entries(options))sel.add(new Option(n,k))
+ if(!Object.hasOwn(options,s[id]))s[id]=Object.keys(options)[0]
+ sel.value=s[id]
+ sel.onchange=()=>{
+  if(id==='base'&&sel.value===s.lane)s.lane=s.base
+  if(id==='lane'&&sel.value===s.base)s.base=s.lane
+  s[id]=sel.value;draw();$(id).focus({preventScroll:true})
+ }
+ $('controls').append(box)
+}
+function choose(i){
+ Object.assign(s,{tab:i,rate:'dense',size:'64',pop:i===2?'first':'windows',m:'p99',loc:'wide',lane:i===3?'hint8':'fused',base:i===3?'direct':'book'})
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('figure').forEach(f=>f.hidden=![['overview','sizes','locality'],['locality','overview'],['pressure'],['queue']][i].includes(f.dataset.chart))
+ draw()
+}
+function draw(){
+ const i=s.tab,lanes=i===3?labels:data.lanes,source=i===3?data.extra:data.main
+ $('controls').replaceChildren()
+ control('cc','Compiler',data.ver)
+ control('rate','Traffic',i===2?subset(names,['dense']):names)
+ control('loc','Stock locates',i===3&&s.rate!=='dense'?{wide:'Wide'}:{wide:'Wide',hot:'Hot'})
+ control('size','Frames per burst',i===0&&s.rate==='dense'?{16:'16',64:'64',256:'256'}:{64:'64'})
+ const tape=s.rate+'-'+s.loc,ref=data.refs[tape],shape=ref.shape[s.size]
+ const key=[s.cc,tape,i===1?'fold':'activity',s.size].join('/'),runs=source.map(r=>r[key])
+ const pops=i===2?['first','next','rest']:shape.no_callbacks?['windows','with','without']:['windows']
+ control('pop','Bursts',subset(data.pop,pops))
+ control('m','Statistic',subset(data.metrics,['p50','p90','p99','p999']))
+ control('lane','Inspect',lanes);control('base','Compare with',lanes)
+ const {lane,base,pop,m}=s
+ const ns=(r,q=m)=>r.ticks[pop][q]/r.scale
+ const agg=(l,fn)=>med(runs.map(run=>med(run[l].map(fn))))
+ const pairs=l=>runs.map(run=>run[l].map((r,j)=>r.ticks[pop][m]/run[base][j].ticks[pop][m]))
+ const compare=l=>med(pairs(l).map(row=>Math.exp(med(row.map(Math.log)))))
+ const vals=pairs(lane).flat(),v=compare(lane),n=131072/Number(s.size)
+ const count={windows:32*n,with:32*(n-shape.no_callbacks),without:32*shape.no_callbacks,first:n,next:n-1,rest:30*n+1}[pop]
+ const unit=data.metrics[m]
+ $('cards').innerHTML=card(unit+' per burst',nf(agg(lane,r=>ns(r)))+' ns',lanes[lane])
+   +card('Paired time',ratio(v),'vs '+lanes[base],color(v))
+   +card('Lower in',vals.filter(z=>z<1).length+' / 12',vals.filter(z=>z===1).length+' ties')
+   +card('Empty p50',nf(agg(lane,r=>r.ticks.clock.p50/r.scale),1)+' ns','Timer diagnostic')
+ txt('headline',data.ver[s.cc]+' · '+tests[i]+' · '+s.size+' frames')
+ txt('facts',nf(count)+' calls per process · '+nf(ref.touched)+' active keys · '+(i===1?'No state table':nf(ref.touched/16,1)+' KiB of active state')+' · '+(100*shape.fast_frames/131072).toFixed(1)+'% of frames eligible for Fused prefix')
+ const peak=Math.max(...Object.keys(lanes).map(l=>agg(l,r=>ns(r))))
+ let html=head(['Path','Time','p50','p90','p99','p99.9','Max','Plain',unit+' ratio'])
+ for (const [l,title] of Object.entries(lanes)){
+  const val=compare(l),maximum=Math.max(...runs.flatMap(run=>run[l].map(r=>ns(r,'max'))))
+  const tint=l===lane?'green':l===base?'gold':'blue'
+  html+='<tr class="'+(l===lane?'target':'')+'"><td><button data-path="'+l+'">'+title+'</button></td>'
+   +'<td class="track"><i style="background:var(--'+tint+');width:'+100*agg(l,r=>ns(r))/peak+'%"></i></td>'
+   +['p50','p90','p99','p999'].map(q=>'<td>'+nf(agg(l,r=>ns(r,q)))+'</td>').join('')
+   +'<td>'+nf(maximum)+'</td><td>'+nf(agg(l,r=>r.plain),2)+'</td><td class="rat '+color(val)+'">'+(l===base?'Base':ratio(val))+'</td></tr>'
+ }
+ $('summary').innerHTML=html+'</tbody>'
+ $('summary').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.path;if(k===s.base)s.base=s.lane;s.lane=k;draw()})
+ txt('caution',i===2?'The sweep finishes before the clock starts. First and second bursts have about 20 observations beyond the p99 rank per process, and only two beyond p99.9. Plain refers to the ordinary pass.':i===3?'All four paths use the same Fused decoder. Hints request a state row in advance. The fixed FIFO drains in order before the clock stops. This separate follow-up delays visibility within each call.':'The top '+nf(Math.floor(count*(1-({p50:.5,p90:.9,p99:.99,p999:.999})[m])+1e-8))+' observations per process lie above the '+unit+' rank. Equal tick values can span multiple ranks.')
+ txt('compare',lanes[lane]+' vs '+lanes[base]+' · '+unit)
+ $('dots').innerHTML=vals.map((r,j)=>'<b class="'+color(r)+'" title="'+'ABC'[j>>2]+' · block '+(j%4+1)+'">'+ratio(r)+'</b>').join('')
+ let rows=head(['Session','Block','Path ns','Base ns','Ratio','Clock p99','Plain','Switches'])
+ runs.forEach((run,t)=>run[lane].forEach((r,j)=>{
+  const v=vals[t*4+j]
+  rows+='<tr><td>'+'ABC'[t]+' · CPU '+data.cpus[t]+'</td><td>'+(j+1)+'</td><td>'+nf(ns(r),1)+'</td><td>'+nf(ns(run[base][j]),1)+'</td><td class="'+color(v)+'">'+ratio(v)+'</td><td>'+nf(r.ticks.clock.p99/r.scale,1)+'</td><td>'+nf(r.plain,2)+'</td><td>'+(r.context[0]+r.context[1])+'</td></tr>'
+ }))
+ $('trials').innerHTML=rows+'</tbody>'
+}
+tests.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);$('tabs').append(b)})
+$('zoom').onclick=function(){
+ const wide=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',wide)
+ this.textContent=wide?'Fit charts':'Enlarge charts';document.querySelectorAll('figure').forEach(f=>f.classList.toggle('wide',wide))
+}
+choose(0)
+</script>
+</html>

@@ -7,7 +7,7 @@
 
 **FeedForge compiles a wire schema and a list of requested fields into a checked C++20 decoder.** At runtime it reads Nasdaq TotalView-ITCH 5.0 records from memory, checks their lengths and calls your code with typed events. The per-message path needs no heap allocation.
 
-[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Dense matches](research/itch-dense/README.md) · [Use the C++ API](docs/generated-api.md)
+[Run the demo](#from-schema-to-decoded-events) · [Inside the decoder](research/itch-performance/README.md) · [Compare four projects](research/itch-acceleration/PEERS.md) · [Burst latency](research/itch-latency/README.md) · [Use the C++ API](docs/generated-api.md)
 
 The graphic follows a [synthetic test fixture](tests/fixtures/itch50/13_order_executed.toml) through the [four-field projection](research/itch-comparison/narrow.toml). Each bar is one payload byte. The decoder reads the colored fields and leaves the tracking and order reference numbers out of the event.
 
@@ -35,6 +35,42 @@ paths stay under `research/`. The public C++20 decoder is unchanged.
 [Full comparison and repeat](research/itch-acceleration/PEERS.md) ·
 [SIMD and software prefetching](research/itch-acceleration/README.md) ·
 [Methods and sources](research/itch-acceleration/PROTOCOL.md)
+
+### Does the throughput lead survive at p99?
+
+On a long, fully selected stream with a simple arithmetic callback, our
+experimental **Fused** decoder took [49.5% less time than itch-book](research/itch-dense/README.md)
+under Clang. We then timed complete **64-frame calls** that update counts,
+shares and the last match for each symbol. Fused beat itch-book at p99 in
+**8 of 12** dense, wide-key pairs, short of the nine we required.
+
+Changing only the stock locate bytes moved Fused p99 from **0.49 µs**
+with 64 active keys to **2.80 µs** with 56,749. Could we fetch the next
+state row while processing earlier updates?
+
+[![Prefetching state rows 16 updates ahead cut dense wide-key p99 by 17% under Clang and 22% under GCC. With hot keys it nearly doubled p99.](research/itch-latency/figures/queue.svg)](research/itch-latency/README.md)
+
+In a separate experiment, a 16-entry queue with prefetch reduced paired
+dense p99 by **17% under Clang** and **22% under GCC** on wide keys.
+It nearly doubled p99 on hot keys. Every queued update finished inside the
+timed call. A consumer that needs immediate writes cannot use this approach.
+
+These synthetic tests measure in-memory service time on a shared VM.
+The [study](research/itch-latency/README.md) includes the misses, the effect
+of competing memory traffic and the clock overhead. Open
+`out/latency/FeedForge-Latency.html` to explore all paired trials offline.
+
+```sh
+python3 research/itch-latency/publish.py --out out/latency
+```
+
+[Burst latency study](research/itch-latency/README.md) ·
+[Measurement protocol](research/itch-latency/PROTOCOL.md) ·
+[Full results](research/itch-latency/RESULTS.md) ·
+[Dense throughput study](research/itch-dense/README.md)
+
+<details>
+<summary>Earlier experiments with dense and sparse replay, adaptive dispatch, SIMD and prefetching</summary>
 
 ### What if every message needs a callback?
 
@@ -69,9 +105,6 @@ compilers or follow the byte offsets for each event.
 ```sh
 python3 research/itch-dense/publish.py --out out/dense
 ```
-
-<details>
-<summary>Earlier experiments with adaptive dispatch, SIMD, prefetching and sparse replay</summary>
 
 ### Can one decoder handle both extremes?
 

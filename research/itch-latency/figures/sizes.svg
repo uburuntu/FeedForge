@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1320" height="814" viewBox="0 0 1320 814" aria-labelledby="panel4-t panel4-d">
+<title id="panel4-t">Where does the fast path end?</title>
+<desc id="panel4-d">Dense activity   /   Fused on wide keys   /   complete calls at three buffer sizes</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="814.00" rx="22" fill="#0c192a"/>
+<text x="44.00" y="48.00" fill="#66ecd0" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700">FEEDFORGE    /    ITCH  5.0      +      BURST LATENCY   /   04</text>
+<text x="1276.00" y="48.00" fill="#b1c2d8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400">LINUX   /   x86-64   /   VM</text>
+<text x="42.00" y="106.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="42" font-weight="700">Where does the fast path end?</text>
+<text x="44.00" y="149.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="400">Dense activity   /   Fused on wide keys   /   complete calls at three buffer sizes</text>
+<polyline points="295.00,192.00 331.00,192.00" stroke="#66ecd0" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="313.00" cy="192.00" r="5" fill="#66ecd0" stroke="#112338" stroke-width="1.5"/>
+<text x="343.00" y="198.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Fast prefix</text>
+<polyline points="542.00,192.00 578.00,192.00" stroke="#ffbe7b" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560.00" cy="192.00" r="5" fill="#ffbe7b" stroke="#112338" stroke-width="1.5"/>
+<text x="590.00" y="198.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Checked fallback</text>
+<text x="44.00" y="249.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">16 frames</text>
+<rect x="295.00" y="230.00" width="777.00" height="22.00" rx="4" fill="#ffbe7b"/>
+<rect x="295.00" y="230.00" width="455.13" height="22.00" rx="4" fill="#66ecd0"/>
+<text x="1266.00" y="249.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">58.58% fast</text>
+<text x="44.00" y="297.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">64 frames</text>
+<rect x="295.00" y="278.00" width="777.00" height="22.00" rx="4" fill="#ffbe7b"/>
+<rect x="295.00" y="278.00" width="696.38" height="22.00" rx="4" fill="#66ecd0"/>
+<text x="1266.00" y="297.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">89.62% fast</text>
+<text x="44.00" y="345.00" fill="#f4f7fc" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700">256 frames</text>
+<rect x="295.00" y="326.00" width="777.00" height="22.00" rx="4" fill="#ffbe7b"/>
+<rect x="295.00" y="326.00" width="756.84" height="22.00" rx="4" fill="#66ecd0"/>
+<text x="1266.00" y="345.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">97.41% fast</text>
+<polyline points="44.00,380.00 1276.00,380.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Compiler</text>
+<text x="234.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Frames</text>
+<text x="416.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">p50 ns</text>
+<text x="586.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">p99 ns</text>
+<text x="752.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">p99.9 ns</text>
+<text x="949.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">Plain ns/frame</text>
+<text x="1165.00" y="422.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="19" font-weight="700">vs peer</text>
+<text x="44.00" y="464.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">Clang 19.1</text>
+<text x="282.00" y="464.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">16</text>
+<text x="493.00" y="464.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">441</text>
+<text x="659.00" y="464.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">927</text>
+<text x="843.00" y="464.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">23,308</text>
+<text x="1078.00" y="464.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">32.30</text>
+<text x="1257.00" y="464.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1.061×</text>
+<text x="282.00" y="508.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">64</text>
+<text x="493.00" y="508.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1,287</text>
+<text x="659.00" y="508.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">2,804</text>
+<text x="843.00" y="508.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">58,881</text>
+<text x="1078.00" y="508.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">23.37</text>
+<text x="1257.00" y="508.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">0.931×</text>
+<text x="282.00" y="552.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">256</text>
+<text x="493.00" y="552.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">4,938</text>
+<text x="659.00" y="552.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">28,231</text>
+<text x="843.00" y="552.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">158,908</text>
+<text x="1078.00" y="552.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">23.11</text>
+<text x="1257.00" y="552.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1.221×</text>
+<text x="44.00" y="612.00" fill="#92b7ff" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700">GCC 14.2</text>
+<text x="282.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">16</text>
+<text x="493.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">371</text>
+<text x="659.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">811</text>
+<text x="843.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">19,772</text>
+<text x="1078.00" y="612.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">24.04</text>
+<text x="1257.00" y="612.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1.042×</text>
+<text x="282.00" y="656.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">64</text>
+<text x="493.00" y="656.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1,282</text>
+<text x="659.00" y="656.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">2,845</text>
+<text x="843.00" y="656.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">56,141</text>
+<text x="1078.00" y="656.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">23.51</text>
+<text x="1257.00" y="656.00" fill="#ffbe7b" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">1.095×</text>
+<text x="282.00" y="700.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">256</text>
+<text x="493.00" y="700.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">3,971</text>
+<text x="659.00" y="700.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">16,636</text>
+<text x="843.00" y="700.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">112,717</text>
+<text x="1078.00" y="700.00" fill="#f4f7fc" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">18.50</text>
+<text x="1257.00" y="700.00" fill="#66ecd0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400">0.635×</text>
+<polyline points="44.00,746.00 1276.00,746.00" stroke="#30435a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.00" y="786.00" fill="#b1c2d8" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400">Plain measures whole passes without per-call clocks. The final column compares p99 with itch-book at the same width.</text>
+</svg>
